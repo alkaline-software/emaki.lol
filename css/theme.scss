@@ -368,7 +368,7 @@ main h2 :is(kbd, .kbd) { vertical-align: 0.2em; }
 // (the appearance, the source, the search). A glyph in a tile is 16.
 $tile: 30px;
 $tile-glyph: 16px;
-$nav-h: 60px;
+$nav-h: 56px;  // pingfan.org's
 
 // The frame, graphite with the accent's hue in both appearances, and on it four things, as
 // Kaku's has them: the name in the wordmark face and the accent's dark
@@ -2019,8 +2019,10 @@ main.content .types li + li { margin-top: 0; }
 
 // The footer is fixed at the window's foot on every page, as the navbar is
 // at its head, so it is always in view. The page leaves its height free
-// under the words, and the back-to-top button rises above it.
-$footer-h: 2.25rem;
+// under the words, and the back-to-top button rises above it. Its height
+// is pingfan.org's, 2.25rem on its 17px root, given in pixels so it holds
+// where this root steps to 16.
+$footer-h: 38.25px;
 
 body { padding-bottom: $footer-h; }
 #quarto-back-to-top { bottom: calc(#{$footer-h} + 1rem) !important; }
@@ -2059,15 +2061,34 @@ body { padding-bottom: $footer-h; }
     display: flex;
     align-items: center;
   }
-  // The copyright in the body's face, as words are; the rest of the
-  // footer is the chrome's.
-  .nav-footer-left { justify-content: flex-start; opacity: 0.75; white-space: nowrap; font-family: var(--font-words); }
-  .foot-org:hover { opacity: 1; text-decoration: underline; text-underline-offset: 0.2em; }
+  .nav-footer-left { justify-content: flex-start; white-space: nowrap; }
   .nav-footer-center { justify-content: center; }
   .nav-footer-right { justify-content: flex-end; }
 
   p { margin: 0; display: contents; }
   a { color: var(--paper); text-decoration: none; }
+}
+
+// The copyright in the body's face, as words are, with the studio's logo
+// before it; the rest of the footer is the chrome's.
+.foot-org {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-words);
+  opacity: 0.75;
+  transition: opacity 160ms var(--ease);
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 4px;
+    background: url("assets/team/alkaline.png") center / contain no-repeat;
+  }
+  &:hover { opacity: 1; }
+  &:hover > span { text-decoration: underline; text-underline-offset: 0.2em; }
 }
 
 // The name, as the navbar has it, with the icon before it.
@@ -2156,8 +2177,9 @@ html.js-rise .cards.rise.in > .card {
   .hero { padding-top: 0.75rem; }
   .hero-lede { font-size: 1.15rem; }
   .person { grid-template-columns: 2.75rem 1fr; column-gap: 0.85rem; }
-  // The year goes and the words shrink a step, so the left end fits its
-  // third from 360 wide and the name stays in the middle.
+  // The logo and the year go and the words shrink a step, so the left end
+  // fits its third from 360 wide and the name stays in the middle.
+  .foot-org::before { display: none; }
   .foot-year { display: none; }
   footer.footer .nav-footer { font-size: 0.75rem; padding-left: 0.75rem; padding-right: 0.75rem; }
   .person img { width: 2.75rem; height: 2.75rem; }

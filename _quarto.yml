@@ -29,7 +29,7 @@ website:
   # not rewrite the footer's paths for a page under docs/, so the icon is
   # drawn by the stylesheet and the way home is the site's root.
   page-footer:
-    left: "<a class='foot-org' href='https://github.com/alkaline-software'>©&nbsp;<span class='foot-year'>2026 </span>Alkaline Software</a>"
+    left: "<a class='foot-org' href='https://github.com/alkaline-software'><span>©&nbsp;<span class='foot-year'>2026 </span>Alkaline Software</span></a>"
     center: "<a class='foot-brand' href='/'>Emaki</a>"
     right: "<a class='foot-github i-github' href='https://github.com/alkaline-software/emaki' aria-label='Emaki on GitHub'></a>"
 
