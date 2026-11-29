@@ -384,7 +384,10 @@ $nav-h: 56px;  // pingfan.org's
     align-items: center;
     height: $nav-h;
   }
-  .navbar-brand { padding-top: 0; padding-bottom: 0; }
+  .navbar-brand { padding-top: 0; padding-bottom: 0; transition: opacity 160ms var(--ease); }
+  // The icon and the name are two links home, so they dim as one, as the
+  // footer's name does.
+  .navbar-brand-container:hover .navbar-brand { opacity: 0.85; }
 
   .navbar-title, .navbar-nav .nav-link, .navbar-brand, .aa-DetachedSearchButton, .bi {
     color: var(--paper) !important;
