@@ -370,6 +370,16 @@ $tile: 30px;
 $tile-glyph: 16px;
 $nav-h: 56px;  // pingfan.org's
 
+// Every link in the frame, the navbar's and the footer's, rests a little
+// quiet and comes to full under the pointer. The tiles and pills are
+// buttons and keep their fill.
+$frame-dim: 0.88;
+@mixin frame-link {
+  opacity: $frame-dim;
+  transition: opacity 160ms var(--ease);
+  &:hover, &:focus-visible { opacity: 1; }
+}
+
 // The frame, graphite with the accent's hue in both appearances, and on it four things, as
 // Kaku's has them: the name in the wordmark face and the accent's dark
 // shade, the version in the code face, and Docs and About.
@@ -384,10 +394,9 @@ $nav-h: 56px;  // pingfan.org's
     align-items: center;
     height: $nav-h;
   }
-  .navbar-brand { padding-top: 0; padding-bottom: 0; transition: opacity 160ms var(--ease); }
-  // The icon and the name are two links home, so they dim as one, as the
-  // footer's name does.
-  .navbar-brand-container:hover .navbar-brand { opacity: 0.85; }
+  .navbar-brand { padding-top: 0; padding-bottom: 0; @include frame-link; }
+  // The icon and the name are two links home, so they light as one.
+  .navbar-brand-container:hover .navbar-brand { opacity: 1; }
 
   .navbar-title, .navbar-nav .nav-link, .navbar-brand, .aa-DetachedSearchButton, .bi {
     color: var(--paper) !important;
@@ -409,10 +418,9 @@ $nav-h: 56px;  // pingfan.org's
   .navbar-nav .nav-link {
     font-size: 0.95rem;
     padding: 0.5rem 0.65rem;
-    opacity: 0.78;
-    transition: opacity 160ms var(--ease);
+    @include frame-link;
 
-    &:hover, &:focus, &.active { opacity: 1; }
+    &.active { opacity: 1; }
   }
 
   // The version: the app's latest, in the code face, a step smaller.
@@ -2079,8 +2087,7 @@ body { padding-bottom: $footer-h; }
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-words);
-  opacity: 0.75;
-  transition: opacity 160ms var(--ease);
+  @include frame-link;
 
   &::before {
     content: "";
@@ -2090,8 +2097,6 @@ body { padding-bottom: $footer-h; }
     border-radius: 4px;
     background: url("assets/team/alkaline.png") center / contain no-repeat;
   }
-  &:hover { opacity: 1; }
-  &:hover > span { text-decoration: underline; text-underline-offset: 0.2em; }
 }
 
 // The name, as the navbar has it, with the icon before it.
@@ -2104,7 +2109,7 @@ body { padding-bottom: $footer-h; }
   font-weight: 400;
   letter-spacing: 0.01em;
   color: var(--accent-on-frame) !important;
-  transition: opacity 160ms var(--ease);
+  @include frame-link;
 
   // The icon, from the sheet, which Quarto resolves for every page's depth.
   &::before {
@@ -2115,7 +2120,6 @@ body { padding-bottom: $footer-h; }
     border-radius: 4px;
     background: url("assets/emaki-icon.png") center / contain no-repeat;
   }
-  &:hover { opacity: 0.85; }
 }
 
 // The source, as a mark alone.
@@ -2125,12 +2129,9 @@ body { padding-bottom: $footer-h; }
   justify-content: center;
   width: 1.75rem;
   height: 1.75rem;
-  border-radius: 6px;
-  opacity: 0.75;
-  transition: opacity 160ms var(--ease), background 160ms var(--ease);
+  @include frame-link;
 
   &::before { @include glyph(1.1rem); }
-  &:hover { opacity: 1; background: var(--w-bg); }
 }
 
 /* ---- Motion ---- */
