@@ -2037,6 +2037,8 @@ $footer-h: 38.25px;
 
 body { padding-bottom: $footer-h; }
 #quarto-back-to-top { bottom: calc(#{$footer-h} + 1rem) !important; }
+// Quarto holds the page at least a window tall to push an in-flow footer to the foot (quarto-nav.js writes the height inline); this footer is fixed, so a short page would only scroll by the footer's room and hide the navbar.
+.quarto-container { min-height: 0 !important; }
 
 // One line in the frame, three parts of equal width: who and under what
 // license at the left, the icon and the name in the middle as the navbar
