@@ -6,7 +6,7 @@
 
 Since v0.4.0 the app has two panels, not four: the files panel at the chat's left and the terminal at its right, each with a button at an end of the strip over the chat. The outline is a drawer that slides out into the chat's left margin, and the agent CLI takes the chat's place (the CLI layout; the chat is the rendered layout), each from a seam in the chat's margin, a line down the margin with a knob halfway, shown while the pointer is near. The site's groups are the app's settings' two choices under Panels: Side panels, which the site calls Panels, and Margins. The app's code and its shortcuts still say "shell terminal"; the site says the Terminal Panel, or the terminal, as the person asked, and only the Shortcuts figure keeps the app's own label.
 
-The app's own repo is checked out beside this one, at `/Users/pingfan/Documents/GitHub/alkaline/emaki` (`../emaki` from here). Its `AGENTS.md` is what the app is and the rules it holds to; read it before writing about how the app behaves.
+The app's own repo is checked out beside this one, at `/Users/pingfan/Documents/alkaline/emaki` (`../emaki` from here). Its `AGENTS.md` is what the app is and the rules it holds to; read it before writing about how the app behaves.
 
 ## The standard
 
