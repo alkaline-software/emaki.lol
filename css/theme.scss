@@ -56,6 +56,7 @@ $border-radius-sm: 5px !default;
   --seal: #A8665B;
   --claude: #D97757;
   --codex: #5F9E6E;
+  --antigravity: #1A73E8;
   --git: #E8532F;
   --github: #8250DF;
 
@@ -89,7 +90,7 @@ $border-radius-sm: 5px !default;
 
   // The faces, each with one job (docs/design.md, The type).
   --font-words: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-ui: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-wordmark: Optima, "Avenir Next", Avenir, Belleza, sans-serif;
 
@@ -106,7 +107,7 @@ $border-radius-sm: 5px !default;
 }
 
 body.quarto-dark {
-  --page: #1A1918;
+  --page: #1F1E1D;
   --ink: #F3F1EA;
   --muted: #A09D94;
   --panel: #222120;
@@ -127,6 +128,7 @@ body.quarto-dark {
   --spark: #B5ADF4;
   --seal: #D49A90;
   --codex: #79B487;
+  --antigravity: #8AB4F8;
   --git: #F27D5F;
   --github: #A782F0;
 
@@ -168,6 +170,7 @@ $icons: download scroll github archive search book-open inbox terminal
   .i-#{$i} { --icon: url("assets/icons/#{$i}.svg"); }
 }
 .i-codex { --icon: url("assets/icons/agents/codex.svg"); }
+.i-antigravity { --icon: url("assets/icons/agents/antigravity.svg"); }
 
 @mixin glyph($size: 1.25rem) {
   content: "";
@@ -354,8 +357,18 @@ main h2 :is(kbd, .kbd) { vertical-align: 0.2em; }
 
 /* ---- The chrome's face ---- */
 
-// Everything that is a control or a label rather than a sentence.
-.navbar, .pill, kbd, .kbd, .chip, th, .nav-footer, #TOC, nav[role="doc-toc"],
+// A button's words: the chrome's face at the steps' titles' weight. Every
+// button with a word wears it: the pills, the download's pill and its
+// menu of installers, Back to top.
+@mixin button-face {
+  font-family: var(--font-ui);
+  font-weight: 600;
+}
+
+// Everything that is a control or a label rather than a sentence: Source
+// Sans 3, the words' serif's own sans and the app's first sans face. The
+// buttons with words wear it at 600 (`button-face`).
+.navbar, kbd, .kbd, .chip, th, .nav-footer, #TOC, nav[role="doc-toc"],
 .gh-widget-trigger,
 .gh-dropdown, .code-copy-button, .anchorjs-link {
   font-family: var(--font-ui);
@@ -993,6 +1006,8 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
   .emk-icon { fill: none; stroke-width: 1.2px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
   .emk-claude { fill: var(--claude); }
   .emk-codex { fill: var(--codex); }
+  .emk-antigravity { fill: var(--antigravity); }
+  .emk-github { fill: var(--github); }
   .emk-mark.lo { fill: var(--hl-lo); }
   .emk-mute .emk-mark { fill: var(--hl-mid); }
   .emk-fill-accent { fill: var(--accent); stroke: none; }
@@ -1381,6 +1396,10 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
+  // As wide as its longest row, whatever the control it hangs from: an
+  // absolute box is otherwise held to its containing block's width, and
+  // the step's narrow download broke "Apple silicon" over two lines.
+  width: max-content;
   min-width: 13.5rem;
   padding: 5px;
   background: var(--pop-bg);
@@ -1410,8 +1429,11 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
     border-radius: 8px;
     color: var(--ink) !important;
     text-decoration: none !important;
-    font-family: var(--font-ui);
+    // The buttons' face: the system's name at its weight, the chip and
+    // the kind at the words' own, in the muted ink.
+    @include button-face;
     font-size: 0.9rem;
+    white-space: nowrap;
     transition: background 160ms var(--ease);
 
     &::before { @include glyph(1.25rem); color: var(--muted); }
@@ -1419,8 +1441,8 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
     &[data-os="windows"]::before { --icon: url("assets/icons/os/windows.svg"); }
     &[data-os="linux"]::before { --icon: url("assets/icons/os/linux.svg"); }
 
-    strong { font-weight: 500; }
-    span { color: var(--muted); font-size: 0.8rem; }
+    strong { font-weight: 600; }
+    span { color: var(--muted); font-size: 0.85rem; font-weight: 400; }
     &:hover { background: var(--panel); }
 
     &.dl-here::after {
@@ -1502,6 +1524,7 @@ body { overflow-x: clip; }
 
 /* ---- Pills ---- */
 
+
 // A pill with an icon before its word, which is every button in the window
 // (`choice_pill`): filled with the accent for the one thing the page is for,
 // quiet for the rest.
@@ -1516,7 +1539,7 @@ body { overflow-x: clip; }
   background: transparent;
   color: var(--ink) !important;
   font-size: 0.95rem;
-  font-weight: 500;
+  @include button-face;
   text-decoration: none !important;
   transition: background 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
 
@@ -1671,6 +1694,53 @@ body { overflow-x: clip; }
   // words stay on one line, a little closer to the pill's edge than a
   // pill's own, so "Claude Code" fits its column whole.
   .pill { white-space: nowrap; padding: 0 0.6rem; }
+  // The agents are three buttons in one row, each its mark over its
+  // name on one line, so none is left alone on a row of two. The row is
+  // a container of its own (not the step, whose size container would
+  // restart the steps' counter in Safari). The names are in the
+  // buttons' face (`button-face`) and take a size from the row's width:
+  // "Claude Code" is 5.39em of it, so at any width it leaves about 10px
+  // clear at each side of its button. Too narrow
+  // for three (Get Started beside the docs' menu), they are full rows,
+  // one under another, as wide as step 1's download.
+  &.start-list {
+    display: block;
+    container: agents / inline-size;
+    > p {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.4rem;
+      margin: 0;
+    }
+    .pill {
+      flex-direction: column;
+      justify-content: flex-start;
+      height: auto;
+      padding: 0.85rem 0 0.75rem;
+      gap: 0.5rem;
+      border-radius: 0.85rem;
+      white-space: nowrap;
+      text-align: center;
+      line-height: 1.2;
+      font-size: clamp(0.66rem, calc(6.18cqi - 4.87px), 0.95rem);
+      &::before { width: 1.4rem; height: 1.4rem; }
+    }
+  }
+}
+@container agents (max-width: 15rem) {
+  .start-links.start-list {
+    > p { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+    .pill {
+      flex-direction: row;
+      justify-content: center;
+      height: 2.25rem;
+      padding: 0 0.6rem;
+      gap: 0.4rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      &::before { width: 1.1em; height: 1.1em; }
+    }
+  }
 }
 // The compact download fills its row as the pairs do, its pill taking
 // what the segment leaves.
@@ -1681,6 +1751,7 @@ body { overflow-x: clip; }
 }
 .pill.i-claude::before { color: var(--claude); }
 .pill.i-codex::before { color: var(--codex); }
+.pill.i-antigravity::before { color: var(--antigravity); }
 .pill.pill-git::before { color: var(--git); }
 .pill.pill-github::before { color: var(--github); }
 
@@ -1992,7 +2063,7 @@ main.content .types li + li { margin-top: 0; }
 // Back to top sits on the page, so it takes the page's own ink rather than
 // Bootstrap's near-black, which vanished in the dark appearance.
 #quarto-back-to-top {
-  font-family: var(--font-ui);
+  @include button-face;
   font-size: 0.8rem;
   color: var(--muted);
   background: var(--panel);

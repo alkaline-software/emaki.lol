@@ -56,7 +56,7 @@ Alkaline Software is a development team of two engineers and data scientists, [J
 - The file tree's icons are from [Catppuccin](https://github.com/catppuccin/vscode-icons).
 - The code colors are [Rosé Pine](https://rosepinetheme.com)'s hues, retinted for contrast.
 - The terminal keeps [Kaku](https://github.com/kakuapp)'s cream in the light appearance.
-- Every face the app carries is under the SIL Open Font License, and so are this site's: Source Serif 4, JetBrains Mono and Belleza.
+- Every face the app carries is under the SIL Open Font License, and so are this site's: Source Serif 4, Source Sans 3, JetBrains Mono and Belleza.
 - The site is made with [Quarto](https://quarto.org).
 
 ## License

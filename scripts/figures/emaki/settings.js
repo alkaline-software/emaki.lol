@@ -204,21 +204,59 @@ function copyable(parent, base, yc, value) {
   });
 }
 
-/** An agent's mark that can be signed in, as the app draws it on a connected computer: a pill, the mark with its warning and then Sign in; it flashes when pressed. */
-function signIn(parent, u, yc, agent) {
-  return control(parent, (c, add) => {
-    const p = pen(), u0 = u - 5, u1 = u + 27;
-    ring(p, u0, yc - 5.5, u1, yc + 5.5, 5.5, "emk-press");
-    ring(p, u0, yc - 5.5, u1, yc + 5.5, 5.5, "nf emk-btnline");
-    mark(p, agent, u, yc, 4.6, 1.6);
-    p.dot(u + 2.6, -(yc - 2.6), 1.5, "dot emk-fill-ochre", 1.8);
-    text(p, u + 5.5, yc, "Sign in", SS, "emk-text emk-lit", 1.6);
+/**
+ * A computer's Credentials, as the app draws them in its row: a pill, the
+ * key and an arrow, which slides a drawer out to its right and turns the
+ * arrow round; the drawer holds the three agents' marks and GitHub's,
+ * each on a round plate with a badge at its top right, a tick while it
+ * is signed in there and a warning's mark while not, and one not
+ * installed pale. A mark that can be signed in from here is a button,
+ * which flashes when pressed; the Antigravity CLI is signed in on that
+ * computer's own screen and presses nothing. Shut, the pill wears a
+ * warning's dot while one waits to be signed in. `marks` is a list of
+ * [key, name, state]: "in", "out" or "none".
+ */
+function credentials(parent, u, yc, marks, open0) {
+  const made = [];
+  const sp = spring(open0 ? 1 : 0, { k: 160, c: 22, eps: 0.002 });
+  const waits = marks.some(([, , st]) => st === "out");
+  made.push(control(parent, (c, add) => {
+    const p = pen(), u1 = u + 17;
+    ring(p, u, yc - 5.5, u1, yc + 5.5, 5.5, "emk-press");
+    ring(p, u, yc - 5.5, u1, yc + 5.5, 5.5, "nf emk-btnline");
+    p.mark(u + 5.5, -yc, MARKS.key, 5, "nf emk-icon", 1.6);
+    line(p, [[u + 11, yc - 2], [u + 13, yc], [u + 11, yc + 2]], "nf emk-ico", 1.6);
+    line(p, [[u + 13, yc - 2], [u + 11, yc], [u + 13, yc + 2]], "nf emk-ico", 1.6);
+    p.dot(u1 - 2, -(yc - 4), 1.5, "dot emk-fill-ochre", 1.8);
+    const [wash, , , shut, opened, dot] = add(p);
+    const fl = press();
+    c.springs.push(fl, sp);
+    c.frame = () => {
+      wash.el.style.opacity = fl.x;
+      shut.el.style.opacity = 1 - sp.x;
+      opened.el.style.opacity = sp.x;
+      dot.el.style.opacity = waits ? 1 - sp.x : 0;
+    };
+    c.hits.push({ r: box(u, yc - 5.5, u1, yc + 5.5), act: () => { flash(fl); sp.t = sp.t > 0.5 ? 0 : 1; return sp.t ? "Credentials" : ""; } });
+  }));
+  marks.forEach(([k, name, st], i) => made.push(control(parent, (c, add) => {
+    const p = pen(), mu = u + 26 + i * 12;
+    ring(p, mu - 5, yc - 5, mu + 5, yc + 5, 5, "emk-press");
+    if (st === "out" && k !== "antigravity") ring(p, mu - 5, yc - 5, mu + 5, yc + 5, 5, "nf emk-btnline");
+    mark(p, k, mu, yc, 5, 1.6);
+    if (st !== "none") p.dot(mu + 3.6, -(yc - 3.6), 1.5, "dot emk-fill-" + (st === "in" ? "sage" : "ochre"), 1.8);
     const [wash] = add(p);
     const fl = press();
     c.springs.push(fl);
-    c.frame = () => { wash.el.style.opacity = fl.x; };
-    c.hits.push({ r: box(u0, yc - 5.5, u1, yc + 5.5), act: () => { flash(fl); return "Signing in to " + (agent === "claude" ? "Claude Code" : "Codex"); } });
-  });
+    c.frame = () => {
+      wash.el.style.opacity = fl.x;
+      c.g.style.opacity = sp.x * (st === "none" ? 0.3 : 1);
+      c.g.style.transform = `translateX(${((1 - sp.x) * -8).toFixed(2)}px)`;
+    };
+    c.live = () => sp.x > 0.5;
+    if (st === "out" && k !== "antigravity") c.hits.push({ r: box(mu - 5, yc - 5, mu + 5, yc + 5), act: () => { flash(fl); return "Signing in to " + name; } });
+  })));
+  return made;
 }
 
 /** A round button with its icon alone, as the app's bin, pencil and cross: it flashes when pressed; `off`, pale and pressing nothing. */
@@ -419,7 +457,7 @@ function pane() {
 /** The window's commands and the raw editor's, as Settings, Shortcuts lists them, with their keys as the Mac has them (shortcuts.rs). */
 const SHORTCUTS = [
   [
-    ["Sessions", [["Search", "⌘K"], ["New Session", "⌘N"], ["New Session Here", "⌘T"], ["Choose Folder…", "⌘O"], ["New Branch…", "⌘⇧N"], ["All Sessions", "⌘L"], ["Agents", "⌘E"], ["Reopen Tab", "⌘⇧T"], ["Refresh", "⌘R"]]],
+    ["Sessions", [["Home", "⌘⇧H"], ["Search", "⌘K"], ["Open a Project", "⌘O"], ["New Session Here", "⌘T"], ["New Branch…", "⌘⇧N"], ["All Sessions", "⌘L"], ["Agents", "⌘E"], ["Reopen Tab", "⌘⇧T"], ["Refresh", "⌘R"]]],
     ["Panels", [["Sidebar", "⌘⇧B"], ["Files", "⌘⇧F"], ["Shell Terminal", "⌘⇧S"], ["Outline", "⌘⇧O"], ["Layout Switch", "⌘⇧L"], ["Git Changes", "⌘⇧G"], ["Editor Switch", "⌘⇧V"]]],
   ],
   [
@@ -434,14 +472,16 @@ const HELPERS = {
 };
 
 /** Text Size's presets, as the app's (`TextSizes`): conversation, composer, rendered editor, raw editor, terminal. */
-const PRESETS = [[15, 13, 14, 12, 12], [16, 14, 15, 13, 13], [18, 16, 17, 15, 15]];
+const PRESETS = [[15, 13, 14, 12, 12], [16, 15, 15, 13, 13], [18, 16, 17, 15, 15]];
 const PLACES = ["Conversation", "Composer", "Rendered editor", "Raw editor", "Terminal"];
 const ACCENTS = [["Periwinkle", "accent"], ["Orchid", "mauve"], ["Rose", "rose"], ["Amber", "ochre"], ["Moss", "sage"], ["Jade", "teal"], ["Teal", "slate"]];
+/** The agents, in the app's order, with their names. */
+const AGENT_NAMES = [["claude", "Claude Code"], ["codex", "Codex"], ["antigravity", "Antigravity CLI"]];
 /** New sessions: each agent's lists, the first the value shown at rest. The model and the effort start at the agent's default. */
 const AGENT_LISTS = {
-  mode: { claude: [["Auto", "ochre"], ["Manual", "muted"], ["Accept edits", "mauve"], ["Plan", "slate"]], codex: [["Default", ""], ["Read Only", ""], ["Plan", ""], ["Full Access", ""]] },
-  model: { claude: [["Default", ""], ["Fable 5.1", ""], ["Opus 5.5", ""], ["Sonnet 5.5", ""], ["Haiku 5.5", ""]], codex: [["Default", ""]] },
-  effort: { claude: [["Default", ""], ["Low", "ochre"], ["Medium", "sage"], ["High", "accent"], ["Extra high", "mauve"], ["Max", "max"]], codex: [["Default", ""]] },
+  mode: { claude: [["Auto", "ochre"], ["Manual", "muted"], ["Accept edits", "mauve"], ["Plan", "slate"]], codex: [["Default", ""], ["Read Only", ""], ["Plan", ""], ["Full Access", ""]], antigravity: [["Default", ""], ["Accept edits", ""], ["Auto", ""], ["Plan", ""]] },
+  model: { claude: [["Default", ""], ["Fable 5.1", ""], ["Opus 5.5", ""], ["Sonnet 5.5", ""], ["Haiku 5.5", ""]], codex: [["Default", ""]], antigravity: [["Default", ""], ["Gemini 4 Neon", ""], ["Gemini 4 Carbon", ""], ["Gemini 4 Hydrogen", ""], ["Claude Opus 5.5", ""]] },
+  effort: { claude: [["Default", ""], ["Low", "ochre"], ["Medium", "sage"], ["High", "accent"], ["Extra high", "mauve"], ["Max", "max"]], codex: [["Default", ""]], antigravity: [["Default", ""], ["Low", ""], ["Medium", ""], ["High", ""], ["Extra high", ""]] },
 };
 const FORMATTERS = [
   [["R", "Air"], ["Python", "Ruff"], ["Rust", "rustfmt"], ["Go", "gofmt"], ["C and C++", "clang-format"]],
@@ -518,12 +558,12 @@ const SECTIONS = {
     const mtop = pn.y;
     pn.card([[43, null, null, null]]);
     pn.rows.push({ make: () => [
-      ...tiles(top + 14, ["Source Serif", "Newsreader", "Literata", "Lora"], "emk-aa", "Ag", chat),
-      ...tiles(top + 59, ["Inter", "IBM Plex Sans", "Source Sans", "Geist"], "emk-aa-sans", "Ag", chat, 4),
+      ...tiles(top + 14, ["Source Serif", "Literata", "Newsreader", "Lora"], "emk-aa", "Ag", chat),
+      ...tiles(top + 59, ["Source Sans", "Inter", "IBM Plex Sans", "Geist"], "emk-aa-sans", "Ag", chat, 4),
       custom(top + 14, top + 88, "emk-aa", "Ag", chat),
       ...tiles(ctop + 7, [["Auto", "汉字"], ["Noto Serif SC", "思源宋体"], ["Noto Sans SC", "思源黑体", "emk-aa-sans cjk"], ["LXGW WenKai", "霞鹜文楷"]], "emk-aa cjk", "", cjk),
       custom(ctop + 7, ctop + 36, "emk-aa cjk", "汉字", cjk),
-      ...tiles(mtop + 7, ["JetBrains Mono", "Monaco", "Maple Mono", "Geist Mono"], "emk-aa-mono", "fn(0) -> 1", mono),
+      ...tiles(mtop + 7, ["JetBrains Mono", "Geist Mono", "Monaco", "Maple Mono"], "emk-aa-mono", "fn(0) -> 1", mono),
       custom(mtop + 7, mtop + 36, "emk-aa-mono", "fn(0) -> 1", mono),
     ] });
   },
@@ -715,25 +755,24 @@ const SECTIONS = {
     pn.rows.push({ make: () => {
       const yc = top + 5;
       const head = control(g, (c, add) => {
-        const a = pen(), b = pen();
-        mark(a, "claude", L + 1, yc, 5.6);
-        text(a, L + 7, yc, "Claude Code", HS, "emk-text emk-head", 1);
-        mark(b, "codex", L + 1, yc, 5.4);
-        text(b, L + 7, yc, "Codex", HS, "emk-text emk-head", 1);
-        const qa = add(a), qb = add(b);
-        c.frame = () => { qa.forEach((q) => { q.el.style.display = agent === "claude" ? "" : "none"; }); qb.forEach((q) => { q.el.style.display = agent === "codex" ? "" : "none"; }); };
+        const qs = AGENT_NAMES.map(([k, name]) => {
+          const p = pen();
+          mark(p, k, L + 1, yc, 5.5);
+          text(p, L + 7, yc, name, HS, "emk-text emk-head", 1);
+          return [k, add(p)];
+        });
+        c.frame = () => qs.forEach(([k, q]) => q.forEach((e) => { e.el.style.display = agent === k ? "" : "none"; }));
       });
       const pick = control(g, (c, add) => {
-        const p = pen(), u0 = R - 26, sw = 12;
+        const p = pen(), sw = 12, u0 = R - 2 - AGENT_NAMES.length * sw;
         ring(p, u0, yc - 5.5, R, yc + 5.5, 3, "emk-track");
         ring(p, 0, 0, 1, 1, 2.4, "emk-segplate", 1.3);
-        mark(p, "claude", u0 + 7, yc, 5, 1.6);
-        mark(p, "codex", u0 + 19, yc, 4.8, 1.6);
+        AGENT_NAMES.forEach(([k], i) => mark(p, k, u0 + 7 + i * sw, yc, 4.8, 1.6));
         const [, plate] = add(p);
         const pos = spring(0, { k: 200, c: 24, eps: 0.002 });
         c.springs.push(pos);
         c.frame = () => { plate.r = box(u0 + 1 + pos.x * sw, yc - 4.5, u0 + 1 + (pos.x + 1) * sw, yc + 4.5); };
-        ["claude", "codex"].forEach((k, i) => c.hits.push({ r: box(u0 + 1 + i * sw, yc - 5.5, u0 + 1 + (i + 1) * sw, yc + 5.5), act: () => { agent = k; pos.t = i; return k === "claude" ? "Claude Code" : "Codex"; } }));
+        AGENT_NAMES.forEach(([k, name], i) => c.hits.push({ r: box(u0 + 1 + i * sw, yc - 5.5, u0 + 1 + (i + 1) * sw, yc + 5.5), act: () => { agent = k; pos.t = i; return name; } }));
       });
       return [head, pick];
     } });
@@ -761,8 +800,9 @@ const SECTIONS = {
    * computer, its New connection the target's address and password with
    * Connect at the group's head, and its Saved computers, an entry a
    * computer in two levels as the app lists them: the computer's own row,
-   * its name with its agents' marks, each wearing whether it is signed in
-   * there, and the round pencil and bin; under it a row a way to it, the
+   * its name with its Credentials, a drawer of the agents' marks and
+   * GitHub's, each wearing whether it is signed in there (`credentials`),
+   * open on the connected computer, and the round pencil and bin; under it a row a way to it, the
    * network it goes over, its address, how the one in use stands with
    * Disconnect, the others' Connect pale until it is disconnected, and a
    * round cross each. Other computer → This computer: Remote Login with
@@ -790,21 +830,8 @@ const SECTIONS = {
       ring(p, L - 4, yh - 6.5, L + 9, yh + 6.5, 2.6, "emk-track");
       computer(p, L + 2.5, yh - 0.6, on ? "sage" : "plate");
       text(p, IN, yh, name, TS, "emk-text emk-row", 1);
-      // A mark is a status; one that can be signed in, its computer
-      // connected, is a pill, the mark and then Sign in, the marks after it
-      // moved over.
       const made = [round(g, R - 17, yh, "pencil", "Rename"), round(g, R - 5, yh, "bin", "Remove this computer?")];
-      let u = IN + 4 + nameW;
-      agents.forEach(([a, signed]) => {
-        if (on && !signed) {
-          made.push(signIn(g, u + 4, yh, a));
-          u += 38;
-          return;
-        }
-        mark(p, a, u, yh, 4.6);
-        p.dot(u + 2.6, -(yh - 2.6), 1.5, "dot emk-fill-" + (signed ? "sage" : "ochre"), 1.4);
-        u += 8;
-      });
+      made.push(...credentials(g, IN + 4 + nameW, yh, agents, on));
       ways.forEach((w, k) => {
         const yc = top + HEAD + WAY * k + WAY / 2;
         hl(p, IN, R, yc - WAY / 2);
@@ -821,11 +848,11 @@ const SECTIONS = {
       return made;
     }];
     pn.card([
-      entry("MacBook Air", 36, [["claude", true], ["codex", false]], [
+      entry("MacBook Air", 36, [["claude", "Claude Code", "in"], ["codex", "Codex", "out"], ["antigravity", "Antigravity CLI", "out"], ["github", "GitHub", "in"]], [
         { local: true, address: "me@MacBook-Air.local" },
         { local: false, address: "me@macbook-air", state: "on" },
       ]),
-      entry("Linux box", 28, [["claude", true]], [{ local: true, address: "me@192.168.1.30" }]),
+      entry("Linux box", 28, [["claude", "Claude Code", "in"], ["codex", "Codex", "none"], ["antigravity", "Antigravity CLI", "none"], ["github", "GitHub", "out"]], [{ local: true, address: "me@192.168.1.30" }]),
     ]);
     pn.gap(10);
     sect("Other computer → This computer");

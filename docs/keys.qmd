@@ -27,10 +27,10 @@ Hold [⇧]{.kbd} with [⌘]{.kbd}, and the letter shows or hides something besid
 
 | | |
 |---|---|
+| [⌘⇧H]{.kbd} | the home page, and back |
 | [⌘K]{.kbd} | search every session |
-| [⌘N]{.kbd} | new session |
+| [⌘O]{.kbd} | open a project; [⌘N]{.kbd} too |
 | [⌘T]{.kbd} | new session in this project |
-| [⌘O]{.kbd} | choose a folder |
 | [⌘L]{.kbd} | All Sessions |
 | [⌘E]{.kbd} | Agents |
 | [⌘,]{.kbd} | Settings |

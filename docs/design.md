@@ -21,7 +21,7 @@ Tokens in `css/theme.scss`: a value each for the light appearance (`:root`) and 
 
 | Token | Job | Light | Dark |
 |---|---|---|---|
-| `--page` | the page, a warm paper on the light side | `#F4F1EA` | `#1A1918` |
+| `--page` | the page, a warm paper on the light side | `#F4F1EA` | `#1F1E1D` |
 | `--ink` | words | `#1F1E1D` | `#F3F1EA` |
 | `--muted` | a line under a name, a date, a caption, an icon at rest | `#77746B` | `#A09D94` |
 | `--panel` | a card, a tile, a code block | `#ECE8DF` | `#222120` |
@@ -33,7 +33,7 @@ Tokens in `css/theme.scss`: a value each for the light appearance (`:root`) and 
 | `--mark` | the one bright mark: the sun, a step that is done | `#D99A1F` | `#FFB83E` |
 | `--spark` | the agent's spark: a glyph, never a ground | `#715CC7` | `#B5ADF4` |
 | `--seal` | the handscroll's title, 絵巻, in an old seal's faded red, and nothing else | `#A8665B` | `#D49A90` |
-| `--claude`, `--codex` | an agent's mark beside its name, and nothing else | `#D97757`, `#5F9E6E` | `#D97757`, `#79B487` |
+| `--claude`, `--codex`, `--antigravity` | an agent's mark beside its name, and nothing else | `#D97757`, `#5F9E6E`, `#1A73E8` | `#D97757`, `#79B487`, `#8AB4F8` |
 | `--sk-ochre`, `--sk-slate`, `--sk-sage`, `--sk-mauve`, `--sk-rose` | the drawings' own set, and nothing else: the IDE's panes, its chat's spark and its status bar's dots (The shift); a value's color in the composer's close-ups; a part's own color in its button or seam, its docs page's window and its figure, the files ochre, the outline mauve, the shell sage (the agent's terminal is Claude's); a kind of file's tile on the Files Panel page | `#9E793D`, `#4489AE`, `#578F63`, `#986EA2`, `#AF6974` | `#DAB883`, `#8AC7EA`, `#99CDA3`, `#D5ADDE`, `#ECA9B2` |
 
 Where they come from: the light page and its panels and hairlines are a warm paper, as Kaku's site has it, with the app's ink and muted ink on it; the dark appearance's neutrals are the app's own. The accent is the icon's navy (`#2B2556`) lifted to read on either page (OKLCH hue 272, chroma 0.13 light and 0.105 dark); the mark is its amber bar and the spark its violet; the agents' colors are the app's own for them (`look::ACCENTS`). Terracotta, the app's default accent, is Claude's color here, beside its name and in the agent's terminal, and never the page's. Amber is never text. The frame is graphite given the accent's hue (OKLCH L 0.35, C 0.04, h 272, a step darker in the dark appearance), so the navbar and the footer belong to the accent without being it; on it the accent is its dark shade in both appearances. The shift's set is five hues at one lightness and chroma (OKLCH L 0.60, C 0.09 on the light page; L 0.80, C 0.08 on the dark), so a drawing of many panes reads as one calm, warm family and not as colors picked one by one; it is the drawings' alone. A color that is not a token is a mistake.
@@ -43,7 +43,7 @@ Where they come from: the light page and its panels and hairlines are a warm pap
 Three faces, each with one job, as the window has them:
 
 - **Words**: Source Serif 4, the app's first chat face. Body, headings, the cards' words, the steps.
-- **The chrome**: the system's sans (`--font-ui`). The navbar, pills, caps, chips, labels, table heads, dates, the footer: everything that is a control or a label rather than a sentence.
+- **The chrome**: Source Sans 3 (`--font-ui`), the words' serif's own sans and the app's first sans face. The navbar, buttons, caps, chips, labels, table heads, dates, the footer: everything that is a control or a label rather than a sentence. A button with a word sets it at 600, the steps' titles' weight (`button-face`): the pills, the download's pill and its menu of installers, Back to top.
 - **Code**: JetBrains Mono, the app's first monospace face, at 0.9 em of the words around it.
 - **The name**: Optima where the system has it, else Belleza, regular weight, as the app's sidebar sets it.
 

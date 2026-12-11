@@ -41,11 +41,11 @@ How the chat draws the agent's work: three or more tool calls in a row fold into
 ::: {.fig .settings-fig data-figure="settings-models" aria-label="The Model calls section of Emaki's settings: two switches, Explain tool calls and Outline summaries, and under Model a row for each agent, Claude Code and Codex, with the model its sessions ask, the agent's fast model to begin with. A click flips a switch or turns a model to the next."}
 :::
 
-Everything Emaki asks a small model for, each a call on your account: the plain-word explanations of tool calls, and the Outline's labels and summaries. Each has a switch, and each agent has a model to choose for them, from its own list.
+Everything Emaki asks a small model for, each a call on your account: the plain-word explanations of tool calls, and the Outline's labels and summaries. Each has a switch, and Claude Code and Codex each have a model to choose for them, from their own lists.
 
 ## New sessions {.i-square-terminal}
 
-::: {.fig .settings-fig data-figure="settings-sessions" aria-label="The New sessions section of Emaki's settings: Claude Code's permission mode, model and effort for a new session, and the two agents' marks at the right of its head. A click on a mark shows that agent's three; a click on a field turns it to the next choice."}
+::: {.fig .settings-fig data-figure="settings-sessions" aria-label="The New sessions section of Emaki's settings: Claude Code's permission mode, model and effort for a new session, and the three agents' marks at the right of its head, Claude Code, Codex and the Antigravity CLI. A click on a mark shows that agent's three; a click on a field turns it to the next choice."}
 :::
 
 Each agent's permission mode, model and effort for a new session. The pills under the composer change them for one session ([Chats](chats.qmd#mode-model-and-effort)).
@@ -73,7 +73,7 @@ The terminal's theme, its cursor, ligatures and copy on select. Its face is set 
 
 ## Connected Devices {.i-devices}
 
-::: {.fig .settings-fig data-figure="settings-remote" aria-label="The Connected Devices section of Emaki's settings, in two sections. This computer → Target computer: under New connection, with Connect at its head, the target address and the target password; under Saved computers, an entry for each computer. A MacBook Air, its Claude Code mark ticked green and its Codex mark amber on a Sign in pill, with a pencil to rename it and a bin to remove it, and under it two addresses: Local network, me@MacBook-Air.local, its Connect pale, and Remote, me@macbook-air, connected, with Disconnect. A Linux box with one address on the local network, disconnected, with Connect. Each address has a round cross that removes it. Other computer → This computer: Remote Login on with Open Sharing Settings, and this computer's address with a copy button. A click presses a button."}
+::: {.fig .settings-fig data-figure="settings-remote" aria-label="The Connected Devices section of Emaki's settings, in two sections. This computer → Target computer: under New connection, with Connect at its head, the target address and the target password; under Saved computers, an entry for each computer. A MacBook Air, with its Credentials button open beside its name: the marks of Claude Code, Codex, the Antigravity CLI and GitHub, each with a green tick where it is signed in and an amber mark where it is not; then a pencil to rename it and a bin to remove it, and under it two addresses: Local network, me@MacBook-Air.local, its Connect pale, and Remote, me@macbook-air, connected, with Disconnect. A Linux box, its Credentials shut, with one address on the local network, disconnected, with Connect. Each address has a round cross that removes it. Other computer → This computer: Remote Login on with Open Sharing Settings, and this computer's address with a copy button. A click presses a button, and on Credentials opens or shuts the drawer."}
 :::
 
 In this section, you can connect to another computer in your local network, or other networks (which needs online service like [Tailscale](https://tailscale.com)).
@@ -95,7 +95,7 @@ Fill in the address and password of the target computer.
 ::: {.start}
 ### Sign in
 
-The sign-in credentials don't work cross-computer, so you need to sign in from your controlling computer. Click Sign in beside an agent's mark.
+The sign-in credentials don't work cross-computer, so you need to sign in from your controlling computer. Click Credentials beside the computer's name, then the mark of an agent or GitHub that isn't signed in. The Antigravity CLI signs in on that computer's own screen.
 :::
 
 :::

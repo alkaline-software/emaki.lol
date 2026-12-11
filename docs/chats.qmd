@@ -10,7 +10,9 @@ subtitle: "Main panel of Emaki, with high-quality rendering and smooth UX."
 
 ## Transcript {.i-book-open}
 
-Chat transcripts are well-rendered with high-quality interface. Agent tool calls are stacked to release reading pressure. You can expand them and even get summaries of each tool call to understand what happened. Q&A sessions are properly taken care of with smooth UI. Artifacts, background jobs, subagents and important notifications are shown at the bottom right of the composer, and you can toggle them as you need.
+Chat transcripts are well-rendered with high-quality interface. Agent tool calls are stacked to release reading pressure. You can expand them and, for Claude Code and Codex, get summaries of each tool call to understand what happened. When the agent asks questions, the card over the composer has a tab for each. Artifacts, background jobs, subagents and important notifications are shown at the bottom right of the composer, and you can toggle them as you need. All three agents show these the same way.
+
+In a Claude Code session, each of your messages has a rewind button beside its copy button, and a rewind done in the Agent CLI is followed in the chat too. Code blocks have a copy button, and a right click on a link copies it.
 
 ## Margins {.i-layout-dashboard}
 
@@ -18,7 +20,7 @@ The chat's two margins each hold a seam, a line down the margin with a knob half
 
 ## Composer {.i-inbox}
 
-Attach files by pasting, dropping, or the [+]{.kbd} button. **`@`** picks a file or folder from the project, and **`/`** lists the agent's slash commands and skills. A message that starts with **`!`** runs as a shell command in the project's folder, and the chat shows it with its output. Spelling and grammar are checked as you type. The composer supports real-time markdown rendering and common keyboard shortcuts.
+Attach files by pasting, dropping, or the [+]{.kbd} button. **`@`** picks a file or folder from the project, and **`/`** lists the agent's slash commands and skills. A message that starts with **`!`** runs as a shell command in the project's folder, and the chat shows it with its output. Spelling and grammar are checked as you type. The composer supports real-time markdown rendering and common keyboard shortcuts. What you've typed and attached moves to the [Agent CLI](agent-cli.qmd)'s input when you switch to it, and back. Press [Esc]{.kbd} right after sending to take a message back into the composer.
 
 ::: {.note}
 We proudly recommend using [Kotoba](https://github.com/alkaline-software/kotoba) as your dictation app on Emaki or any other composer on your machine. It supports light-weighted models for voice-to-text dictation and post-processing.
@@ -26,7 +28,7 @@ We proudly recommend using [Kotoba](https://github.com/alkaline-software/kotoba)
 
 ## Mode, model and effort {.i-sparkles}
 
-By providing three pills under the composer, Emaki made it easy to toggle among different modes, models, and efforts without needing to trigger keyboard commands or **`/`** commands (though they are also supported).
+By providing three pills under the composer, Emaki made it easy to toggle among different modes, models, and efforts without needing to trigger keyboard commands or **`/`** commands (though they are also supported). Each agent has its own lists.
 
 ::: {.layout .layout-page}
 ::: {.fig data-figure="composer-pills" aria-label="The foot of Emaki's composer, close up: the plus, the mode pill reading Auto mode in amber, the effort pill reading High effort in the accent, the model pill reading Opus 5.5, and send. A pill under the pointer opens its list over it, each choice in its color with a line on what it does and the current one ticked, and a row under the pointer puts its value on the pill."}
@@ -35,7 +37,7 @@ By providing three pills under the composer, Emaki made it easy to toggle among 
 
 ## Status line {.i-gauge}
 
-The row under the composer shows how much of the context window is used and where the 5-hour and 7-day limits stand. Its colors change according to the thresholds. The status line logic is from the [Waza](https://github.com/tw93/waza) plugin by [tw93](https://github.com/tw93).
+The row under the composer shows how much of the context window is used and where the agent's usage limits stand, such as the 5-hour and 7-day windows. Its colors change according to the thresholds. The status line logic is from the [Waza](https://github.com/tw93/waza) plugin by [tw93](https://github.com/tw93).
 
 ::: {.layout .layout-page}
 ::: {.fig data-figure="composer-status" aria-label="The status line under Emaki's composer, close up: Context 38% in green, 5h: 34% with 2h41m left in blue, 7d: 12% with 5d1h left in blue. A part under the pointer stands forward and shows a higher number in the color it takes there."}

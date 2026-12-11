@@ -26,15 +26,15 @@ import { AGENTS, MARKS, REGIONS, SEAM_FOOT, SEAM_TOP, aim, circle, colWidth, dra
  * does; on the part it stays. A part that is lit stands forward of the window as
  * the six figures' part does (window.js), its shadow under it and dashed
  * guides back to its place, and its name nears its color. The projects
- * are the box in the sidebar, under New Session, All Sessions and Agents,
- * not the sidebar whole. The pointer turns the window a few degrees and
+ * are the computer's card in the sidebar, under the line of Open a
+ * Project, All Sessions and Agents, not the sidebar whole. The pointer turns the window a few degrees and
  * tips it a little (SLIGHT, window.js): there are many places to point
  * at, and a window that turned further moved them all.
  *
  * A few of the app's own words, small and in the muted ink, say it is
- * Emaki's window: the name and icon in the chrome, the sidebar's three
- * rows with their icons, and the projects' heading and the open
- * project's name. The chat and the panels stay lines.
+ * Emaki's window: the name and icon in the chrome, Open a Project, the
+ * computer's name on its card's band, the open project's name, and
+ * Archived at the card's foot. The chat and the panels stay lines.
  *
  * The names are the page's own links (`.layout > .layout-part`,
  * `data-part` its name); this engine puts each at its leader's end where
@@ -67,8 +67,8 @@ export const W = 240, H = 128, SLAB = 4, TOP = H - 15, PART = 3, S = 1.25;
 const EDGE = 54, M0 = 57, M1 = W - 4;
 /** A panel's width, and the gap it leaves the chat. */
 const PW = 48, GAP = 4;
-/** The projects' box in the sidebar, under its three rows. */
-const PROJECTS = [5, 15, EDGE - 5, TOP - 30];
+/** The computer's card in the sidebar, under the line of entries and over the computer switcher: its projects. */
+const PROJECTS = [5, 16, EDGE - 5, TOP - 13];
 /** Each panel: its side, and its button's left edge in the chrome, a hair in from the end of the chat pane's strip. */
 const PANELS = {
   files: { side: -1, btn: M0 + 1 },
@@ -157,11 +157,19 @@ export const ADE_TOUR = [[PANELS.files.btn + 3, H - 6.5], [SEAM_L, SEAM_MID], [S
 /** The app's icon, from the site's root, which a page's offset names (`quarto:offset`). */
 const ICON = (document.querySelector('meta[name="quarto:offset"]')?.getAttribute("content") ?? "./") + "assets/emaki-icon.png";
 
-/** The projects: a heading, then the folders, the first open with its sessions along a guide line, each led by its agent's mark (MARKS); `rows` folders in all. */
-function projectsDrawn(p, [a, , c, d], rows = 4) {
+/**
+ * The projects: the computer's band, its name and a hairline under it,
+ * then the folders, the first open with its sessions along a guide line,
+ * each led by its agent's mark (MARKS), `rows` folders in all; and at the
+ * card's foot, unless `shelf` is off, the line of what is put away:
+ * Archived, which takes the room, then the small buttons.
+ */
+function projectsDrawn(p, [a, b, c, d], rows = 4, shelf = true) {
   const wd = c - a;
-  p.text(a + 3.5, d - 5, "Projects", 4, "emk-text emk-small");
-  let v = d - 12;
+  p.ring(a + 3.5, d - 7, a + 7.5, d - 4, 0.6);
+  p.text(a + 10, d - 5.5, "This computer", 4, "emk-text emk-small");
+  p.h(a + 1.5, c - 1.5, d - 10, "nf lo");
+  let v = d - 16;
   [[0.5, [0.52, 0.38, 0.58]], [0.36], [0.46], [0.3]].slice(0, rows).forEach(([len, sessions], k) => {
     if (k === 0) p.ring(a + 1.5, v - 3.4, c - 1.5, v + 3.4, 2.2, "nf hi");
     p.ring(a + 4, v - 2, a + 9, v + 2, 0.8);
@@ -178,6 +186,11 @@ function projectsDrawn(p, [a, , c, d], rows = 4) {
     }
     v -= 8.5;
   });
+  if (!shelf) return;
+  const pv = b + 5;
+  p.ring(a + 2, pv - 2.6, c - 18, pv + 2.6, 1.6);
+  p.text(a + 5, pv, "Archived", 3.6, "emk-text emk-small");
+  [c - 15.5, c - 8].forEach((u) => p.ring(u, pv - 2.6, u + 6, pv + 2.6, 1.6));
 }
 
 /**
@@ -226,7 +239,7 @@ export function layout({ focus = null, named = false } = {}) {
     const P2 = (u, v, w) => P(u, w, v);
     const az = spring(REST_AZ, { k: 60, c: 14, eps: 0.01 }), kk = spring(REST_K, { k: 60, c: 14, eps: 0.0005 });
 
-    // The window: its slab, the chrome's rule, lights and name, the sidebar's edge, its three rows and its foot.
+    // The window: its slab, the chrome's rule, lights and name, the sidebar's edge, its line of entries, its computer switcher and its foot.
     const g = mk("g", {}, svg);
     const base = [{ t: "tile", r: [0, 0, W, H], rad: 7, h: SLAB, cls: "", w: -SLAB }];
     const ch = pen();
@@ -235,16 +248,23 @@ export function layout({ focus = null, named = false } = {}) {
     ch.image(24.5, H - 6.5, ICON, 6.5);
     ch.text(29, H - 6.5, "Emaki", 6.5, "emk-text emk-name");
     ch.line([[EDGE, 2], [EDGE, TOP + 2]], "nf lo");
-    // New Session, its plus in a ring; All Sessions and Agents with the app's own icons, the scroll and the sparkles (MARKS).
-    const v1 = TOP - 7, v2 = TOP - 14.5, v3 = TOP - 22;
-    ch.ring(5, v1 - 2.2, 9.4, v1 + 2.2, 2.2, "nf hi");
-    ch.line([[7.2, v1 - 1.2], [7.2, v1 + 1.2]], "nf hi");
-    ch.line([[6, v1], [8.4, v1]], "nf hi");
-    ch.mark(7.2, v2, MARKS.scroll, 5.2, "nf emk-icon");
-    ch.mark(7.2, v3, MARKS.sparkles, 5.2, "nf emk-icon");
-    [[v1, "New Session", "emk-text emk-lit"], [v2, "All Sessions", "emk-text"], [v3, "Agents", "emk-text"]].forEach(([v, word, cls]) => ch.text(12, v, word, 4.6, cls));
-    ch.dot(8, 8, 2, "dot m");
-    ch.h(13, 30, 8, "nf");
+    // The line of entries: Open a Project, its plus in a ring, never lit; then All Sessions and Agents on a small card, the app's own icons, the scroll and the sparkles (MARKS).
+    const v1 = TOP - 7, cut = EDGE - 18;
+    ch.ring(4, v1 - 3.6, cut, v1 + 3.6, 2.4);
+    ch.ring(5.6, v1 - 2.1, 9.8, v1 + 2.1, 2.1, "nf hi");
+    ch.line([[7.7, v1 - 1.1], [7.7, v1 + 1.1]], "nf hi");
+    ch.line([[6.6, v1], [8.8, v1]], "nf hi");
+    ch.text(11.4, v1, "Open a Project", 3.3, "emk-text");
+    ch.ring(cut + 1.5, v1 - 3.6, EDGE - 4, v1 + 3.6, 2.4);
+    ch.mark(cut + 5.4, v1, MARKS.scroll, 4, "nf emk-icon");
+    ch.mark(cut + 11.1, v1, MARKS.sparkles, 4, "nf emk-icon");
+    // At the sidebar's foot the computer switcher, the computer showing and the sign of a list, and the person under it.
+    ch.ring(4, 8.5, EDGE - 4, 13.5, 2);
+    ch.ring(7, 10, 10, 12, 0.5);
+    ch.h(12.5, 30, 11);
+    ch.line([[EDGE - 9.5, 10.4], [EDGE - 8.2, 12], [EDGE - 6.9, 10.4]]);
+    ch.dot(7.5, 4.5, 1.3, "dot m");
+    ch.h(11, 26, 4.5);
     base.push(...ch.out);
     base.forEach((q) => element(q, g));
 
@@ -260,7 +280,7 @@ export function layout({ focus = null, named = false } = {}) {
     for (const k in PANELS) rectOf[k] = PANELS[k].side < 0 ? [M0, 4, M0 + PW, TOP] : [M1 - PW, 4, M1, TOP];
     /** A part's drawing on its rectangle now. */
     const drawOf = {
-      projects: (p, r) => projectsDrawn(p, r, named ? 3 : 4),
+      projects: (p, r) => projectsDrawn(p, r, named ? 3 : 4, !named),
       chats: (p) => REGIONS.conv(p, geo.col),
       outline: (p, r) => REGIONS.outline(p, r, named ? DRAWER_FOOT : 0),
       agent: (p, r) => REGIONS.agent(p, r),
