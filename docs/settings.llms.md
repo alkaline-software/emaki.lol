@@ -24,7 +24,7 @@ How the chat draws the agent’s work: three or more tool calls in a row fold in
 
 ## Model calls
 
-Everything Emaki asks a small model for, each a call on your account: the plain-word explanations of tool calls, and the Outline’s labels and summaries. Each has a switch, and each agent has a model to choose for them, from its own list.
+Everything Emaki asks a small model for, each a call on your account: the plain-word explanations of tool calls, and the Outline’s labels and summaries. Each has a switch, and Claude Code and Codex each have a model to choose for them, from their own lists.
 
 ## New sessions
 
@@ -56,7 +56,7 @@ Fill in the address and password of the target computer.
 
 ### Sign in
 
-The sign-in credentials don’t work cross-computer, so you need to sign in from your controlling computer. Click Sign in beside an agent’s mark.
+The sign-in credentials don’t work cross-computer, so you need to sign in from your controlling computer. Click Credentials beside the computer’s name, then the mark of an agent or GitHub that isn’t signed in. The Antigravity CLI signs in on that computer’s own screen.
 
 ## Shortcuts
 

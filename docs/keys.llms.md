@@ -24,10 +24,10 @@ Hold ⇧ with ⌘, and the letter shows or hides something beside the chat, or s
 
 |     |                             |
 |-----|-----------------------------|
+| ⌘⇧H | the home page, and back     |
 | ⌘K  | search every session        |
-| ⌘N  | new session                 |
+| ⌘O  | open a project; ⌘N too      |
 | ⌘T  | new session in this project |
-| ⌘O  | choose a folder             |
 | ⌘L  | All Sessions                |
 | ⌘E  | Agents                      |
 | ⌘,  | Settings                    |

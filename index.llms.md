@@ -36,9 +36,9 @@ For macOS, Windows and Linux.
 
 ### Install the agents
 
-Emaki works with Claude Code and Codex.
+Emaki works with Claude Code, Codex and the Antigravity CLI.
 
-[Claude Code](https://docs.claude.com/en/docs/claude-code) [Codex](https://developers.openai.com/codex/cli)
+[Claude Code](https://docs.claude.com/en/docs/claude-code) [Codex](https://developers.openai.com/codex/cli) [Antigravity](https://antigravity.google/docs/cli)
 
 ### Git (optional)
 

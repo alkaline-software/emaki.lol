@@ -14,9 +14,9 @@ For macOS, Windows and Linux.
 
 ### Install the agents
 
-Emaki works with Claude Code and Codex.
+Emaki works with Claude Code, Codex and the Antigravity CLI.
 
-[Claude Code](https://docs.claude.com/en/docs/claude-code) [Codex](https://developers.openai.com/codex/cli)
+[Claude Code](https://docs.claude.com/en/docs/claude-code) [Codex](https://developers.openai.com/codex/cli) [Antigravity](https://antigravity.google/docs/cli)
 
 ### Git (optional)
 
@@ -24,13 +24,15 @@ Install Git and the GitHub CLI to commit, branch and push from Emaki.
 
 [Git](https://git-scm.com/downloads) [GitHub](https://cli.github.com)
 
-The Agents page (⌘E) checks whether your agents and Git are installed and walks you through installing them.
+The Agents page (⌘E) checks whether your agents and Git are installed and walks you through installing them. When an agent that doesn’t update itself has a newer version, the Agents button shows a dot and its card updates it in one click.
 
 ## Open a project
 
-Choose a folder, pick an agent, and type your first prompt. That starts a session in the folder, with a tab and a row in the sidebar. To pick up an older one, find it in the sidebar: every session on this computer is listed under its project, from both agents.
+Click **Open a Project** at the top of the sidebar, or press ⌘O, and choose a folder in Emaki’s own panel, on this computer or a [connected one](../docs/settings.llms.md#connected-devices). That starts a session in the folder, with a tab and a row in the sidebar. Pick an agent beside the composer and type your first prompt. To pick up an older session, find it in the sidebar: every session on this computer is listed under its project, from all three agents.
 
-On the first launch, Emaki copies every Claude Code session into `~/.emaki/archive`, and each later launch catches up, so a session Claude Code has deleted is still here. See [Projects](../docs/projects.llms.md).
+Emaki opens on its home page, with your recent projects on each of your computers. The name at the top of the sidebar, or ⌘⇧H, goes home and back.
+
+Emaki copies every Claude Code and Antigravity session into `~/.alkaline/emaki/archive`, and keeps catching up, so a session the agent has deleted is still here. See [Projects](../docs/projects.llms.md).
 
 ## Layout
 
@@ -50,18 +52,18 @@ The sidebar and the chat are always there. Two panels are hidden until you need 
 
 ## What Emaki keeps
 
-Everything Emaki keeps is in `~/.emaki`:
+Everything Emaki keeps is in `~/.alkaline/emaki`, beside the other apps of [Alkaline Software](https://github.com/alkaline-software). An older `~/.emaki` moves there by itself.
 
 |  |  |
 |----|----|
-| `archive/` | every Claude Code session, copied byte for byte |
+| `archive/` | every Claude Code and Antigravity session, copied byte for byte |
 | `logs/` | each session rendered as markdown |
 | `search.db` | the full-text index |
 | `config.json` | your settings |
 | `remote/` | sessions copied from your [connected computers](../docs/settings.llms.md#connected-devices) |
 | `remote-files/` | files you opened on them |
 
-Codex has its own archiving system, so `archive/` only stores Claude Code sessions.
+Codex never deletes sessions by age, so Emaki reads them where Codex keeps them.
 
 Emaki changes one setting in Claude Code: its status line, which feeds Emaki’s own [status line](../docs/chats.llms.md#status-line) under the composer. To put yours back, run `emaki-core statusline restore`.
 

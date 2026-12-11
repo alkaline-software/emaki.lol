@@ -2,7 +2,7 @@
 
 A drawer at the chat’s left: every round, labeled by what came of it.
 
-Going back through a long session is a pain. The Outline lists every round of the chat under its day, each with its time and a short label of what came of it, written by a small model of your agent’s, the one [Settings, Model calls](../docs/settings.llms.md#model-calls) names for it. Click an entry to scroll back to its round.
+Going back through a long session is a pain. The Outline lists every round of the chat under its day, each with its time and a short label of what came of it, written by a small model of your agent’s, the one [Settings, Model calls](../docs/settings.llms.md#model-calls) names for it. Click an entry to scroll back to its round. In an Antigravity session, each entry is your message’s own words, with no labels or summaries.
 
 ## The drawer
 
