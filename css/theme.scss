@@ -88,6 +88,8 @@ $border-radius-sm: 5px !default;
 
   // gpui's ease_out_quint, which every motion in the window eases with.
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  // For a small thing the pointer crosses, which the quint all but finishes in its first frames.
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
 
   // The faces, each with one job (docs/design.md, The type).
   --font-words: "Source Serif 4", Georgia, "Times New Roman", serif;
@@ -389,10 +391,16 @@ $nav-h: 56px;  // pingfan.org's
 // Every link in the frame, the navbar's and the footer's, rests a little
 // quiet and comes to full under the pointer. The tiles and pills are
 // buttons and keep their fill.
+//
+// What fades or moves under the pointer or a press is a layer from the
+// start (`will-change`), here and everywhere in this sheet: left to itself
+// the browser makes the layer as the motion begins and drops it at its end,
+// redrawing the thing and what it lies over both times (AGENTS.md, Motion).
 $frame-dim: 0.88;
 @mixin frame-link {
   opacity: $frame-dim;
   transition: opacity 160ms var(--ease);
+  will-change: opacity;
   &:hover, &:focus-visible { opacity: 1; }
 }
 
@@ -635,6 +643,7 @@ body.quarto-dark #navbar-widgets .quarto-color-scheme-toggle .bi::before {
   margin-left: 2px;
   opacity: 0.7;
   transition: transform 240ms var(--ease);
+  will-change: transform;
   .gh-widget-open & { transform: rotate(180deg); }
 }
 
@@ -651,6 +660,7 @@ body.quarto-dark #navbar-widgets .quarto-color-scheme-toggle .bi::before {
   visibility: hidden;
   transform: translateY(-6px);
   transition: opacity 240ms var(--ease), transform 240ms var(--ease), visibility 0s linear 240ms;
+  will-change: opacity, transform;
   z-index: 1000;
   overflow: hidden;
   padding: 4px;
@@ -863,6 +873,7 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
 // draws them: a muted track, the choice on a raised plate, a switch that
 // fills with the accent, the chosen face washed. A control under the
 // pointer darkens; one that takes no click now (a switch is off) is dimmed.
+@property --emk-dim { syntax: "<number>"; inherits: false; initial-value: 1; }
 .fig.settings-fig { max-width: 38rem; margin: 1.25rem auto 2rem; }
 // On the landing page, under its band, within the page's column.
 .band + .fig.settings-fig { max-width: min(38rem, var(--w-page)); margin-bottom: 0; }
@@ -878,8 +889,10 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
   .emk-btnline, .emk-boxline, .emk-tileline { transition: stroke 160ms var(--ease); }
   .emk-danger { stroke: color-mix(in oklab, var(--sk-rose) 60%, transparent); }
   .emk-danger-t, .emk-danger-t.emk-lit { fill: var(--sk-rose); }
-  .emk-step { stroke: var(--ink); transition: opacity 160ms var(--ease); }
-  .emk-quiet { opacity: 0.35; }
+  // In a drawing a fade is of the fill or the stroke, or of a number the opacity is read from: a transition of `opacity` itself
+  // lifts the shape, and all drawn after it, into layers for as long as it runs.
+  .emk-step { stroke: var(--ink); transition: stroke-opacity 160ms var(--ease); }
+  .emk-quiet { stroke-opacity: 0.35; }
   .emk-swring { stroke: var(--hl-plate); }
   .emk-tilewash { fill: color-mix(in oklab, var(--accent) 9%, transparent); stroke: none; }
   // Connected Devices: a value at a row's right, and what stands on the accent's fill or says a thing is on.
@@ -889,8 +902,8 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
   .emk-text.emk-row { fill: var(--ink); }
   .emk-text.emk-aa-sans { font-family: var(--font-ui); font-weight: 400; fill: var(--ink); }
   .dot.emk-avatar { fill: color-mix(in oklab, var(--accent) 35%, var(--hl-plate)); stroke: none; }
-  .emk-ctl { transition: opacity 200ms var(--ease); }
-  .emk-off { opacity: 0.4; }
+  .emk-ctl { opacity: var(--emk-dim); transition: --emk-dim 200ms var(--ease); }
+  .emk-off { --emk-dim: 0.4; }
   .emk-hov :is(.emk-track, .emk-field) { fill: color-mix(in oklab, var(--ink) 14%, transparent); }
   .emk-hov :is(.emk-btnline, .emk-boxline, .emk-tileline) { stroke: var(--hl-edge); }
   // Shortcuts: a key on its cap, in the chrome's face as the page's own caps are, and the field a command
@@ -1018,7 +1031,7 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
   .emk-ico { stroke: var(--hl-edge); }
   .emk-pill { fill: color-mix(in oklab, var(--hl-edge) 14%, var(--hl-plate)); transition: fill 160ms var(--ease); }
   .emk-open .emk-pill { fill: color-mix(in oklab, var(--hl-edge) 30%, var(--hl-plate)); }
-  .emk-cur { fill: color-mix(in oklab, var(--ink) 8%, transparent); stroke: none; transition: opacity 160ms var(--ease); }
+  .emk-cur { fill: color-mix(in oklab, var(--ink) 8%, transparent); stroke: none; transition: fill-opacity 160ms var(--ease); }
   .emk-tick { stroke: var(--accent); }
   .emk-on-hi { stroke: var(--hl-plate); }
   .emk-send { fill: var(--hl-hi); stroke: none; }
@@ -1382,8 +1395,8 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 42px;
+  height: 42px;
   padding: 0;
   margin: 0;
   border: 0;
@@ -1399,6 +1412,9 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
     --icon: url("assets/icons/chevron-right.svg");
     transform: rotate(90deg);
     transition: transform 240ms var(--ease);
+    will-change: transform;
+    position: relative;
+    z-index: 2;  // drawn after the page: a browser takes what turns to cross all that is drawn later
   }
   &:hover { background: var(--accent); }
   &:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -1414,6 +1430,9 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
     margin-left: auto;
     transform: rotate(90deg);
     transition: transform 240ms var(--ease);
+    will-change: transform;
+    position: relative;
+    z-index: 2;  // drawn after the page: a browser takes what turns to cross all that is drawn later
   }
   &.dl-open .dl-main::after { transform: rotate(-90deg); }
 }
@@ -1435,6 +1454,7 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
   visibility: hidden;
   transform: translateY(-6px);
   transition: opacity 240ms var(--ease), transform 240ms var(--ease), visibility 0s linear 240ms;
+  will-change: opacity, transform;
   z-index: 1000;
   text-align: left;
 
@@ -1552,12 +1572,14 @@ body { overflow-x: clip; }
 
 // A pill with an icon before its word, which is every button in the window
 // (`choice_pill`): filled with the accent for the one thing the page is for,
-// quiet for the rest.
+// quiet for the rest. Its height is whole pixels: on the 17px root a height
+// in rem came to 38.25, and Safari, which snaps the box to 38 and keeps the
+// corners at half of 38.25, broke the ring where the two arcs met.
 .pill {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  height: 2.5rem;
+  height: 42px;
   padding: 0 1.15rem;
   border-radius: 999px;
   border: 1px solid var(--border-2);
@@ -1656,7 +1678,13 @@ body { overflow-x: clip; }
   margin: 1.5rem 0 0;
   counter-reset: step;
 }
-:has(> .starts) { container-type: inline-size; }
+:has(> .starts) {
+  container-type: inline-size;
+  // Asked its width, the section is a group of its own, and the download's
+  // menu hangs out of it over what comes after: it is drawn later than that.
+  position: relative;
+  z-index: 1;
+}
 @container (max-width: 39.99rem) {
   .starts { grid-template-columns: minmax(0, 1fr); }
 }
@@ -1691,7 +1719,7 @@ body { overflow-x: clip; }
 
   // The controls sit at the card's foot, so the three rows line up.
   > .start-links, > .dl { margin-top: auto; }
-  .pill { height: 2.25rem; padding: 0 0.75rem; font-size: 0.9rem; gap: 0.4rem; justify-content: center; }
+  .pill { height: 38px; padding: 0 0.75rem; font-size: 0.9rem; gap: 0.4rem; justify-content: center; }
 }
 // A procedure in a docs section (`.starts.stack`) stands one step under
 // another at every width, each a row: its disc at the left and its words
@@ -1719,15 +1747,36 @@ body { overflow-x: clip; }
   // words stay on one line, a little closer to the pill's edge than a
   // pill's own, so "GitHub" fits its half of the narrowest step whole.
   .pill { white-space: nowrap; padding: 0 0.6rem; }
+  // Under the pointer a second ring fades in over the button's own. It and
+  // the names below are layers from the start (`will-change`), so crossing
+  // the row only changes their opacity: nothing is drawn again, and Safari
+  // has no layer to make and drop, which blinked the marks.
+  .pill {
+    position: relative;
+    &:hover { background: transparent; border-color: var(--border-2); }
+    &:active { background: var(--panel-2); }
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border: 1px solid var(--muted);
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 280ms var(--ease-soft);
+      will-change: opacity;
+      pointer-events: none;
+    }
+    &:hover::after { opacity: 1; }
+  }
   // The agents are one row of four at every width, each its mark alone on
   // a pill as tall as the other steps', since the line over them names them
   // in the same order. The name is in the link for a screen reader, and
-  // comes up under the mark for the pointer and the keyboard.
+  // comes up under the mark once the pointer or the keyboard rests on it, so
+  // a pointer on its way across brings none.
   &.start-marks {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.4rem;
     .pill {
-      position: relative;
       padding: 0;
       &::before { width: 1.2rem; height: 1.2rem; }
     }
@@ -1745,10 +1794,16 @@ body { overflow-x: clip; }
       line-height: 1.2;
       opacity: 0;
       transform: translate(-50%, -4px);
-      transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+      transition: opacity 200ms var(--ease-soft), transform 200ms var(--ease-soft);
+      will-change: opacity, transform;
       pointer-events: none;
     }
-    .pill:is(:hover, :focus-visible) .name { opacity: 1; transform: translate(-50%, 0); }
+    .pill:is(:hover, :focus-visible) .name {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      transition-duration: 280ms;
+      transition-delay: 160ms;
+    }
   }
 }
 // The compact download fills its row as the pairs do, its pill taking
@@ -1756,7 +1811,7 @@ body { overflow-x: clip; }
 .start > .dl {
   display: flex;
   .dl-main { flex: 1; }
-  .dl-more { height: 2.25rem; width: 2.4rem; }
+  .dl-more { height: 38px; width: 2.4rem; }
 }
 .pill.i-claude::before { color: var(--claude); }
 .pill.i-codex::before { color: var(--codex); }

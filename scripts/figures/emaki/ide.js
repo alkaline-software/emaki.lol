@@ -3,6 +3,7 @@ import { spring, stepS } from "hairline/core/motion.ts";
 import { disposer, mk, pointer, register } from "hairline/core/stage.ts";
 import { chev, draw, element, pen } from "./window.js";
 import { FALL, H, NEAR, PART, SHIFT_BOX, SLAB, TOP, W, inside, restCam, shiftAt } from "./layout.js";
+import { attr, raise, style } from "./write.js";
 
 /**
  * The shift's first window (index.qmd, From the IDE to the ADE): an
@@ -176,11 +177,11 @@ export function ide() {
       for (const id in panes) {
         const pt = panes[id], a = pt.amt.x, z = LIFT * a, Pn = PN(pt.r, z);
         const [u0, v0, u1, v1] = pt.r, k = 1 + NEAR * z, cu = (u0 + u1) / 2, fall = FALL * z;
-        pt.shade.setAttribute("d", poly(rrect(cu + (u0 - cu) * k + fall * 0.4, v1 + (v0 - v1) * k - fall, cu + (u1 - cu) * k + fall * 0.4, v1 - fall, 4, 3).map((q) => P2(q.u, q.v, 0))));
-        pt.shade.style.opacity = a;
+        attr(pt.shade, "d", poly(rrect(cu + (u0 - cu) * k + fall * 0.4, v1 + (v0 - v1) * k - fall, cu + (u1 - cu) * k + fall * 0.4, v1 - fall, 4, 3).map((q) => P2(q.u, q.v, 0))));
+        style(pt.shade, "opacity", a);
         const corners = [[u0 + 2, v0 + 2], [u1 - 2, v0 + 2], [u1 - 2, v1 - 2], [u0 + 2, v1 - 2]];
-        pt.guides.setAttribute("d", corners.map(([u, v]) => open([P2(u, v, 0), Pn(u, v, z)])).join(""));
-        pt.guides.style.opacity = a;
+        attr(pt.guides, "d", corners.map(([u, v]) => open([P2(u, v, 0), Pn(u, v, z)])).join(""));
+        style(pt.guides, "opacity", a);
         pt.prims.forEach((q) => draw(q, z + PART, front, Pn));
       }
     }
@@ -199,7 +200,7 @@ export function ide() {
         panes[k].amt.t = k === id ? 1 : 0;
         panes[k].g.classList.toggle("emk-on", k === id);
       }
-      if (id) g.appendChild(panes[id].g);
+      if (id) raise(panes[id].g);
       read.textContent = id ?? "rest";
       B.wake();
     }

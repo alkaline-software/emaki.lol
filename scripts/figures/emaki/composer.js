@@ -2,6 +2,7 @@ import { Cam, clamp, fit, poly, proj, rad, rrect } from "hairline/core/iso.ts";
 import { spring, stepS } from "hairline/core/motion.ts";
 import { disposer, mk, pointer, register } from "hairline/core/stage.ts";
 import { aim, draw, element, pen } from "./window.js";
+import { attr, style } from "./write.js";
 
 /**
  * The foot of Emaki's composer, close up (Chats: Mode, model and effort,
@@ -206,7 +207,7 @@ export function composer({ focus = "pills" } = {}) {
       for (const o of [face, reply, comp]) o.prims.forEach((q) => draw(q, 0, front, P2));
       {
         const [x, y] = P2(238, PV, 1.4), [x1, y1] = P2(239, PV, 1.4);
-        send.setAttribute("cx", x.toFixed(2)); send.setAttribute("cy", y.toFixed(2)); send.setAttribute("r", (7 * Math.hypot(x1 - x, y1 - y)).toFixed(2));
+        attr(send, "cx", x.toFixed(2)); attr(send, "cy", y.toFixed(2)); attr(send, "r", (7 * Math.hypot(x1 - x, y1 - y)).toFixed(2));
       }
 
       // The pills, at their widths now, each showing its pick.
@@ -225,7 +226,7 @@ export function composer({ focus = "pills" } = {}) {
           const lb = pl.labels[key], on = key === picks[k];
           const lu = k === "model" ? u1 - 7 - wd(LISTS.model.rows.find((r) => r[0] === key)[1], PS) : u0 + 14;
           lb.prims.forEach((q, i) => {
-            q.el.style.display = on ? "" : "none";
+            style(q.el, "display", on ? "" : "none");
             if (on) { q.u = lu + lb.offs[i]; draw(q, 0, front, P2); }
           });
         }
@@ -235,17 +236,17 @@ export function composer({ focus = "pills" } = {}) {
       // The lists: over their pills, coming forward as they open.
       for (const k in lists) {
         const L = lists[k], a = L.amt.x, [u0, u1] = at[k];
-        L.o.g.style.display = a > 0.002 ? "" : "none";
+        style(L.o.g, "display", a > 0.002 ? "" : "none");
         if (a <= 0.002) continue;
-        L.o.g.style.opacity = clamp(a * 1.4, 0, 1);
+        style(L.o.g, "opacity", clamp(a * 1.4, 0, 1));
         const lu = k === "model" ? u1 - LW : u0, lv = PV + PH / 2 + GAP, z = LIFT * a, kz = 1 + NEAR * z, cu = lu + LW / 2;
         const Pn = (u, v, w) => P2(cu + (u + lu - cu) * kz, lv + v * kz, w);
-        L.o.shade.setAttribute("d", poly(rrect(lu + z * 0.1, lv - z * 0.22, lu + LW + z * 0.1, lv + L.lh - z * 0.22, 6, 3).map((q) => P2(q.u, q.v, 0))));
-        L.o.shade.style.opacity = a;
+        attr(L.o.shade, "d", poly(rrect(lu + z * 0.1, lv - z * 0.22, lu + LW + z * 0.1, lv + L.lh - z * 0.22, 6, 3).map((q) => P2(q.u, q.v, 0))));
+        style(L.o.shade, "opacity", a);
         for (const r of L.rows) {
           const on = r.key === picks[k];
-          r.cur.el.style.opacity = on ? 1 : 0;
-          r.tick.el.style.opacity = on ? 1 : 0;
+          style(r.cur.el, "fillOpacity", on ? 1 : 0);
+          style(r.tick.el, "opacity", on ? 1 : 0);
         }
         L.o.prims.forEach((q) => draw(q, z, front, Pn));
       }
@@ -254,10 +255,10 @@ export function composer({ focus = "pills" } = {}) {
       sline.prims.forEach((q) => draw(q, 0, front, P2));
       for (const id in stat) {
         const st = stat[id], a = st.amt.x, z = 5 * a;
-        st.plate.el.parentNode.style.opacity = a;
+        style(st.plate.el.parentNode, "opacity", a);
         st.o.prims.forEach((q) => draw(q, z, front, P2));
-        st.lo.forEach((q) => { q.el.style.display = lit === id ? "none" : ""; });
-        st.hi.forEach((q) => { q.el.style.display = lit === id ? "" : "none"; });
+        st.lo.forEach((q) => { style(q.el, "display", lit === id ? "none" : ""); });
+        st.hi.forEach((q) => { style(q.el, "display", lit === id ? "" : "none"); });
       }
     }
 

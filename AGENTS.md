@@ -67,7 +67,8 @@ assets/catppuccin/        the app's Catppuccin icons for the kinds of file on th
 assets/team/              the studio's mark and the makers' pictures, for the About page
 assets/                   the app icon and favicon
 docs/design.md            the standard; not a page of the site (only `*.qmd` under docs/ render)
-scripts/figures/          entry.js names the figures; emaki/ draws the app's six parts (window.js), the layout (layout.js), the settings' sections (settings.js), the Agents page (agents.js), the composer's foot (composer.js) and the shift's IDE (ide.js) on Hairline's core; build.sh writes js/figures.js
+scripts/figures/          entry.js names the figures; emaki/ draws the app's six parts (window.js), the layout (layout.js), the settings' sections (settings.js), the Agents page (agents.js), the composer's foot (composer.js) and the shift's IDE (ide.js) on Hairline's core; write.js is how a frame writes to the page (Motion); build.sh writes js/figures.js
+scripts/check-motion.R    finds what a motion makes, moves or writes for nothing (Motion)
 .github/workflows/publish.yml  render on every push and PR; publish from main
 ```
 
@@ -107,6 +108,22 @@ Pushing to `main` renders the site and publishes it to the `gh-pages` branch; Ne
 - **The Agents page has two figures of its own** (`scripts/figures/emaki/agents.js`, `agents` and `agents-build`), laid out on the settings' pane by the settings' engine (`settings({ lay })`): the app's page of cards, each in its agent's color under the pointer, which also stands on the landing page, and the page that builds an agent, where a color chosen is the mark's and the builder can be changed. Paper Reviewer, in both, is an example of a person's own.
 - **A group's label in the docs menu is Quarto's toggle.** Since Quarto 1.11 the label and its arrow are one button (`.sidebar-item-text.sidebar-item-toggle`): hide the arrow alone, or the labels go with it.
 
+## Motion
+
+**A motion changes what moves and nothing else.** Nothing is made, dropped, moved or redrawn for it that does not itself change. Pointing at one small button once made Safari lift the whole landing page into a layer and put it back, and the icons beside it blinked; nobody sees that in the code, so every motion, new or changed, keeps these and is run through the check below.
+
+- **What fades or moves is a layer from the start.** An element whose `opacity` or `transform` changes on a hover, a press or a focus carries `will-change` naming just those, in its resting rule and never in its `:hover` alone. Without it the browser makes a layer as the motion begins and drops it at its end, and redraws the element and all it lies over both times. Only such elements carry it: a layer costs memory. What moves is also drawn after what it may cross (`z-index`), a menu that hangs over the page and a chevron that turns alike: the browser lifts whatever is drawn later than a thing in motion.
+- **In a drawing a fade is of `fill-opacity` or `stroke-opacity`,** or the engine's own spring writes the opacity. A transition of `opacity` on a shape lifts it, and every shape drawn after it, into layers while it runs; a group that must dim whole reads its opacity from a number that has the transition (`--emk-dim`).
+- **In a row of icons the pointer runs across, what changes round an icon is its own element.** The steps' buttons keep their border and fade a second ring over it (`::after`), so the icon, drawn through a mask, is never drawn again. A color on a word or a plain background may change by itself: it repaints that element alone.
+- **A frame writes only what differs.** An attribute set to the value it has still costs a layout and a repaint. A figure's frame writes through `attr` and `style` (`scripts/figures/emaki/write.js`), never `setAttribute` or `.style` itself; the handscroll has `attrs` (`js/hero-scroll.js`).
+- **Elements are made once, when a figure is mounted.** A frame never makes or removes one: what comes and goes is hidden, and what there is a varying number of is kept and reused (the handscroll's turns).
+- **An element changes place only when the order changes.** Moving a node rebuilds it and starts its transitions over. A figure's part comes forward through `raise` (`write.js`), which leaves it where it is when nothing showing stands over it, and what must always be on top has a group of its own, later in the drawing.
+- **At rest nothing runs.** A loop asks for its next frame only while something moves and its figure is on screen.
+- **A pointer passing through starts little.** What a hover brings in, a name or a menu, waits a moment first (`transition-delay` on the way in, none on the way out), so a pointer crossing a row does not set off each one.
+- **A round control is whole pixels high.** The root is 17 px, so a height in rem is a fraction, and Safari breaks the ring where the arcs meet.
+
+`Rscript scripts/check-motion.R`, after `quarto render`, opens the pages in Chrome, points at and presses everything that answers, and names what breaks these. It must find nothing before a change to `css/`, `js/` or a figure is done. Chrome's layers are not Safari's, so a new motion is also tried in Safari, the pointer run quickly back and forth over it.
+
 ## Writing
 
 Plain statements, few words, nothing the reader already knows. The app's own docs are written for its developers: take their facts, not their sentences. American spelling (color, license, center), never British (colour, licence, centre), on every page and in these files. No dashes in prose: a comma, a colon or a full stop instead.
@@ -123,4 +140,4 @@ Plain statements, few words, nothing the reader already knows. The app's own doc
 
 ## Checking a change
 
-Render it and look at every page it touches in both appearances, at 1280 and 390 wide, whole and close up, in Chromium and in WebKit (Safari's engine; the two differ on SVG text), and in every state it has (`docs/design.md`, Checking: a Playwright one-liner shoots a page). A change to `css/`, `js/`, `_hero.html` or `_download.html` is checked on the landing page, where all three meet, and a change to an element on every page that has one.
+Render it and look at every page it touches in both appearances, at 1280 and 390 wide, whole and close up, in Chromium and in WebKit (Safari's engine; the two differ on SVG text), and in every state it has (`docs/design.md`, Checking: a Playwright one-liner shoots a page). A change to `css/`, `js/`, `_hero.html` or `_download.html` is checked on the landing page, where all three meet, and a change to an element on every page that has one. A change to any of them, or to a figure, also passes `scripts/check-motion.R` (Motion).

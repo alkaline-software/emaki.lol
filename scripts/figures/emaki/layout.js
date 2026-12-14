@@ -2,6 +2,7 @@ import { Cam, clamp, fit, lerp, open, poly, proj, rad, rrect } from "hairline/co
 import { spring, stepS } from "hairline/core/motion.ts";
 import { disposer, mk, pointer, register } from "hairline/core/stage.ts";
 import { AGENTS, MARKS, REGIONS, SEAM_FOOT, SEAM_TOP, aim, circle, colWidth, draw, drawerW, element, outer, pen, place, seam } from "./window.js";
+import { attr, raise, style } from "./write.js";
 
 /**
  * Emaki's layout (Get Started, Layout): the window seen from the front as
@@ -224,7 +225,7 @@ export const shift = (prims, du) => prims.forEach((q) => {
   if (q.u0 !== undefined) q.u = q.u0 + du;
 });
 /** A primitive's opacity: a tile is two paths in a group of their own. */
-const fade = (q, a) => { (q.t === "tile" ? q.el.parentNode : q.el).style.opacity = a; };
+const fade = (q, a) => style(q.t === "tile" ? q.el.parentNode : q.el, "opacity", a);
 
 export function layout({ focus = null, named = false } = {}) {
   return ({ stage, svg, read }, value) => {
@@ -294,9 +295,12 @@ export function layout({ focus = null, named = false } = {}) {
     const fid = ++shades, defs = mk("defs", {}, svg);
     const fl = mk("filter", { id: "emk-lay-" + fid, x: "-30%", y: "-30%", width: "160%", height: "160%" }, defs);
     mk("feGaussianBlur", { stdDeviation: 5 }, fl);
+    // The panels, the drawer and the terminal stand over the projects and the chat, and the controls over them all, so a part
+    // lit comes forward among its own (`raise`) and nothing else is moved.
+    const back = mk("g", {}, g), fore = mk("g", {}, g), ctls = mk("g", {}, g);
     const parts = {};
     for (const id of ["chats", "projects", "files", "outline", "shell", "agent"]) {
-      const pg = mk("g", { class: "emk-p-" + id }, g);
+      const pg = mk("g", { class: "emk-p-" + id }, SHOWN[id] ? fore : back);
       const shade = mk("path", { class: "emk-shade", filter: `url(#emk-lay-${fid})` }, pg);
       const guides = mk("path", { class: "nf dash emk-guide" }, pg);
       const r = rectOf[id].slice();
@@ -324,10 +328,9 @@ export function layout({ focus = null, named = false } = {}) {
     }
     // What brings each in, in its part's group: a panel's button in the chrome, filled while its panel shows;
     // a seam at the column's edge, its knob filled while its drawer or the terminal shows. The controls stand
-    // over every part (`controlsUp`): a part lit comes to the front, and the seams are on the chat's pane,
-    // not under it.
+    // over every part: the seams are on the chat's pane, not under it.
     for (const k in SHOWN) {
-      const bg = mk("g", { class: "emk-p-" + k + (focus && k !== focus ? " emk-mute" : "") }, g);
+      const bg = mk("g", { class: "emk-p-" + k + (focus && k !== focus ? " emk-mute" : "") }, ctls);
       parts[k].bg = bg;
       const p = pen();
       if (PANELS[k]) { const u = PANELS[k].btn; p.ring(u, H - 9.5, u + 6, H - 3.5, 1.4, "nf hi emk-btn"); }
@@ -335,7 +338,6 @@ export function layout({ focus = null, named = false } = {}) {
       keep(p.out);
       parts[k].ctl = p.out.map((q) => element(q, bg));
     }
-    const controlsUp = () => { for (const k in SHOWN) g.appendChild(parts[k].bg); };
 
     let on = null, wide = null, vb = BOX_WIDE;
 
@@ -354,11 +356,10 @@ export function layout({ focus = null, named = false } = {}) {
         if (SHOWN[focus]) pt.vis.t = id === "away" ? 0 : 1;
         pt.g.classList.add("emk-on");
         pt.bg?.classList.toggle("emk-on", id !== "away");
-        g.appendChild(pt.g);
-        controlsUp();
+        raise(pt.g);
       } else {
         for (const k in parts) parts[k].amt.t = parts[k].vis.t = k === id ? 1 : 0;
-        if (id) { g.appendChild(parts[id].g); controlsUp(); }
+        if (id) raise(parts[id].g);
         for (const k in parts) {
           for (const el of [parts[k].g, parts[k].lg, parts[k].bg]) el?.classList.toggle("emk-on", k === id);
           if (labels[k]) labels[k].toggleAttribute("data-on", k === id);
@@ -434,14 +435,14 @@ export function layout({ focus = null, named = false } = {}) {
         const dx = comes ? comes.side * SLIDE * (1 - vis) : 0, Pn = PN(pt.r, z, dx);
         const [u0, v0, u1, v1] = pt.r, k = 1 + NEAR * z, cu = (u0 + u1) / 2, fall = FALL * z;
         const shown = comes ? vis > 0.002 : true;
-        pt.g.style.display = shown ? "" : "none";
+        style(pt.g, "display", shown ? "" : "none");
         if (shown) {
-          if (comes) pt.g.style.opacity = clamp(vis * 1.6, 0, 1);
-          pt.shade.setAttribute("d", poly(rrect(cu + (u0 + dx - cu) * k + fall * 0.4, v1 + (v0 - v1) * k - fall, cu + (u1 + dx - cu) * k + fall * 0.4, v1 - fall, 4, 3).map((q) => P2(q.u, q.v, 0))));
-          pt.shade.style.opacity = a;
+          if (comes) style(pt.g, "opacity", clamp(vis * 1.6, 0, 1));
+          attr(pt.shade, "d", poly(rrect(cu + (u0 + dx - cu) * k + fall * 0.4, v1 + (v0 - v1) * k - fall, cu + (u1 + dx - cu) * k + fall * 0.4, v1 - fall, 4, 3).map((q) => P2(q.u, q.v, 0))));
+          style(pt.shade, "opacity", a);
           const corners = [[u0 + 2, v0 + 2], [u1 - 2, v0 + 2], [u1 - 2, v1 - 2], [u0 + 2, v1 - 2]];
-          pt.guides.setAttribute("d", corners.map(([u, v]) => open([P2(u + dx, v, 0), Pn(u, v, z)])).join(""));
-          pt.guides.style.opacity = a;
+          attr(pt.guides, "d", corners.map(([u, v]) => open([P2(u + dx, v, 0), Pn(u, v, z)])).join(""));
+          style(pt.guides, "opacity", a);
           pt.prims.forEach((q) => draw(q, z + PART, front, Pn));
         }
         // A panel's button is in the chrome; a seam is on the chat's pane, or on the drawer's edge (seamProj).
@@ -455,8 +456,8 @@ export function layout({ focus = null, named = false } = {}) {
           const cq = ctlPoint(id), hq = Pn(hu, hv, z + PART);
           q = [lerp(cq[0], hq[0], a), lerp(cq[1], hq[1], a)];
         } else q = Pn(cu, v0, z + PART);
-        pt.line.setAttribute("d", open([[n.x, n.y], q]));
-        pt.end.setAttribute("d", circle((u, v) => [u, v], q[0], q[1], 1.4));
+        attr(pt.line, "d", open([[n.x, n.y], q]));
+        attr(pt.end, "d", circle((u, v) => [u, v], q[0], q[1], 1.4));
       }
       // The agent CLI takes the chat's column: the chat's transcript and composer fade under it, its pane
       // staying, and the outline's seam fades with them, as it belongs to the rendered layout.

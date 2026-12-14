@@ -1,5 +1,6 @@
 import { MARKS, pen } from "./window.js";
 import { ACCENTS, CS, L, M, R, SS, TS, W, box, choice, control, flash, hl, line, mark, press, primary, ring, swatches, text } from "./settings.js";
+import { style } from "./write.js";
 
 /**
  * The Agents page (docs/agents.qmd), laid out on the settings' pane by the
@@ -36,7 +37,7 @@ function card(parent, k, u0, y0, u1, y1, name, make) {
     const [, wash] = add(p);
     const fl = press();
     c.springs.push(fl);
-    c.frame = () => { wash.el.style.opacity = fl.x * 0.5; };
+    c.frame = () => { style(wash.el, "opacity", fl.x * 0.5); };
     c.hits.push({ r: box(u0, y0, u1, y1), act: () => { flash(fl); return name; } });
   });
   c.g.classList.add("emk-ag-" + k);
@@ -83,7 +84,7 @@ export function cards(pn, g) {
       text(p, u, yc + 7, "Add Agent", CS, "emk-text emk-mid", 1.4);
       const [wash] = put(p), fl = press();
       c.springs.push(fl);
-      c.frame = () => { wash.el.style.opacity = fl.x * 0.5; };
+      c.frame = () => { style(wash.el, "opacity", fl.x * 0.5); };
       c.hits.push({ r: box(u0, y0, u1, y0 + CH), act: () => { flash(fl); return "Add Agent"; } });
     });
     return [
@@ -120,7 +121,7 @@ export function build(pn, g) {
     ACCENTS.forEach(([, tint]) => p.mark(M + 10, -yc, MARKS.pi, 10, "emk-mark emk-fill-" + tint, 1.4));
     text(p, M + 27, yc, "Paper Reviewer", 10.5, "emk-text emk-row emk-agname", 1.4);
     const marks = add(p).slice(1, 1 + ACCENTS.length);
-    c.frame = () => marks.forEach((q, i) => { q.el.style.display = i === color ? "" : "none"; });
+    c.frame = () => marks.forEach((q, i) => { style(q.el, "display", i === color ? "" : "none"); });
   }) });
   pn.gap(28);
   const y0 = pn.y, field = (y, label, words, h) => {

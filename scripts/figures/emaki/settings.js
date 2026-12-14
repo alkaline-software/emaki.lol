@@ -4,6 +4,7 @@ import { disposer, mk, pointer, register } from "hairline/core/stage.ts";
 import { MARKS, aim, draw, element, pen } from "./window.js";
 import { inside, keep, shift } from "./layout.js";
 import { icon, value } from "./composer.js";
+import { style } from "./write.js";
 
 /**
  * One section of Emaki's settings window, on its own (Settings): the
@@ -77,7 +78,7 @@ function toggle(parent, yc, on, set) {
     const [, fill, knob] = add(p);
     const amt = spring(on ? 1 : 0, { k: 220, c: 26, eps: 0.002 });
     c.springs.push(amt);
-    c.frame = () => { fill.el.style.opacity = amt.x; knob.u = lerp(R - 12.2, R - 4.8, amt.x); };
+    c.frame = () => { style(fill.el, "opacity", amt.x); knob.u = lerp(R - 12.2, R - 4.8, amt.x); };
     c.hits.push({ r: box(R - 19, yc - 6.5, R + 1, yc + 6.5), act: () => { on = !on; amt.t = on ? 1 : 0; set?.(on); return on ? "on" : "off"; } });
   });
 }
@@ -171,7 +172,7 @@ function button(parent, u0, u1, yc, word, cls = "") {
     const [wash] = add(p);
     const fl = press();
     c.springs.push(fl);
-    c.frame = () => { wash.el.style.opacity = fl.x; };
+    c.frame = () => { style(wash.el, "opacity", fl.x); };
     c.hits.push({ r: box(u0, yc - 6, u1, yc + 6), act: () => { flash(fl); return word; } });
   });
 }
@@ -186,7 +187,7 @@ export function primary(parent, u0, u1, yc, word) {
     const [, wash] = add(p);
     const fl = press();
     c.springs.push(fl);
-    c.frame = () => { wash.el.style.opacity = fl.x; };
+    c.frame = () => { style(wash.el, "opacity", fl.x); };
     c.hits.push({ r: box(u0, yc - 6, u1, yc + 6), act: () => { flash(fl); return word; } });
   });
 }
@@ -202,7 +203,7 @@ function copyable(parent, base, yc, value) {
     const [wash] = add(p);
     const fl = press();
     c.springs.push(fl);
-    c.frame = () => { wash.el.style.opacity = fl.x; };
+    c.frame = () => { style(wash.el, "opacity", fl.x); };
     c.hits.push({ r: box(u - 6, yc - 6, u + 6, yc + 6), act: () => { flash(fl); return "Copied " + value; } });
   });
 }
@@ -235,10 +236,10 @@ function credentials(parent, u, yc, marks, open0) {
     const fl = press();
     c.springs.push(fl, sp);
     c.frame = () => {
-      wash.el.style.opacity = fl.x;
-      shut.el.style.opacity = 1 - sp.x;
-      opened.el.style.opacity = sp.x;
-      dot.el.style.opacity = waits ? 1 - sp.x : 0;
+      style(wash.el, "opacity", fl.x);
+      style(shut.el, "opacity", 1 - sp.x);
+      style(opened.el, "opacity", sp.x);
+      style(dot.el, "opacity", waits ? 1 - sp.x : 0);
     };
     c.hits.push({ r: box(u, yc - 5.5, u1, yc + 5.5), act: () => { flash(fl); sp.t = sp.t > 0.5 ? 0 : 1; return sp.t ? "Credentials" : ""; } });
   }));
@@ -252,9 +253,9 @@ function credentials(parent, u, yc, marks, open0) {
     const fl = press();
     c.springs.push(fl);
     c.frame = () => {
-      wash.el.style.opacity = fl.x;
-      c.g.style.opacity = sp.x * (st === "none" ? 0.3 : 1);
-      c.g.style.transform = `translateX(${((1 - sp.x) * -8).toFixed(2)}px)`;
+      style(wash.el, "opacity", fl.x);
+      style(c.g, "opacity", sp.x * (st === "none" ? 0.3 : 1));
+      style(c.g, "transform", `translateX(${((1 - sp.x) * -8).toFixed(2)}px)`);
     };
     c.live = () => sp.x > 0.5;
     if (st === "out" && k !== "antigravity") c.hits.push({ r: box(mu - 5, yc - 5, mu + 5, yc + 5), act: () => { flash(fl); return "Signing in to " + name; } });
@@ -273,7 +274,7 @@ function round(parent, u, yc, glyph, word, off = false) {
     const fl = press();
     c.springs.push(fl);
     c.live = () => !off;
-    c.frame = () => { wash.el.style.opacity = fl.x; };
+    c.frame = () => { style(wash.el, "opacity", fl.x); };
     c.hits.push({ r: box(u - 5.5, yc - 5.5, u + 5.5, yc + 5.5), act: () => { if (off) return null; flash(fl); return word; } });
   });
 }
@@ -328,7 +329,7 @@ function tick(parent, u, yc, on, live) {
     const amt = spring(on ? 1 : 0, { k: 220, c: 26, eps: 0.002 });
     c.springs.push(amt);
     c.live = live;
-    c.frame = () => { fill.el.style.opacity = amt.x; mark.el.style.opacity = amt.x; };
+    c.frame = () => { style(fill.el, "opacity", amt.x); style(mark.el, "opacity", amt.x); };
     c.hits.push({ r: box(u - 5, yc - 5, u + 5, yc + 5), act: () => { on = !on; amt.t = on ? 1 : 0; return on ? "ticked" : "unticked"; } });
   });
 }
@@ -349,7 +350,7 @@ export function swatches(parent, u0, gap, yc, set) {
     c.frame = () => ACCENTS.forEach((_, i) => {
       const u = u0 + 5.5 + i * gap, r = 3.4 * amts[i].x;
       rings[i].r = box(u - r, yc - r, u + r, yc + r); rings[i].rad = r;
-      rings[i].el.style.display = amts[i].x > 0.03 ? "" : "none";
+      style(rings[i].el, "display", amts[i].x > 0.03 ? "" : "none");
     });
     ACCENTS.forEach(([name], i) => c.hits.push({ r: box(u0 + i * gap, yc - 6.5, u0 + 11 + i * gap, yc + 6.5), act: () => { at = i; amts.forEach((a, j) => { a.t = j === i ? 1 : 0; }); set(i); return name; } }));
   });
@@ -372,9 +373,9 @@ function stepper(parent, yc, get, set, live) {
     const fd = press(), fu = press();
     c.springs.push(fd, fu);
     c.frame = () => {
-      down.el.style.opacity = fd.x; up.el.style.opacity = fu.x;
+      style(down.el, "opacity", fd.x); style(up.el, "opacity", fu.x);
       const on = live();
-      plate.el.style.opacity = on ? 1 : 0;
+      style(plate.el, "opacity", on ? 1 : 0);
       [s0, s1, s2].forEach((q) => q.el.classList.toggle("emk-quiet", !on));
       if (num.el.textContent !== String(get())) num.el.textContent = String(get());
     };
@@ -402,8 +403,8 @@ function dropdown(parent, yc, kind, lists, which, start = 0) {
       const k = which();
       for (const kk in vals) vals[kk].forEach((qs, i) => qs.forEach((q) => {
         const on = kk === k && i === idx[kk];
-        q.el.style.display = on ? "" : "none";
-        if (on) { q.v = -yc + slide.x * 3; q.el.style.opacity = 1 - slide.x; }
+        style(q.el, "display", on ? "" : "none");
+        if (on) { q.v = -yc + slide.x * 3; style(q.el, "opacity", 1 - slide.x); }
       }));
     };
     c.hits.push({ r: box(C0, yc - 6, R, yc + 6), act: () => { const k = which(); idx[k] = (idx[k] + 1) % lists[k].length; slide.x = 1; slide.t = 0; return lists[k][idx[k]][0]; } });
@@ -432,7 +433,7 @@ function faceTile(parent, u0, y0, u1, y1, sample, cls, name, i, pick, own = fals
     c.springs.push(amt);
     c.frame = () => {
       amt.t = pick.at === i ? 1 : 0;
-      wash.el.style.opacity = amt.x; edge.el.style.opacity = amt.x;
+      style(wash.el, "opacity", amt.x); style(edge.el, "opacity", amt.x);
       label.el.classList.toggle("emk-lit", pick.at === i);
     };
     c.hits.push({ r: box(u0, y0, u1, y1), act: () => { pick.at = i; return name; } });
@@ -539,7 +540,7 @@ const SECTIONS = {
           ACCENTS.forEach(([name]) => text(p, L, yc + 4.4, name, SS, "emk-text", 1));
           const words = add(p), amts = ACCENTS.map((_, i) => spring(i === accent ? 1 : 0, { k: 200, c: 22, eps: 0.002 }));
           c.springs.push(...amts);
-          c.frame = () => words.forEach((q, i) => { amts[i].t = i === accent ? 1 : 0; q.el.style.opacity = amts[i].x; });
+          c.frame = () => words.forEach((q, i) => { amts[i].t = i === accent ? 1 : 0; style(q.el, "opacity", amts[i].x); });
         });
         return [names, swatches(g, C0, (R - C0 - 11) / 6, yc, (i) => { accent = i; })];
       }],
@@ -722,8 +723,8 @@ const SECTIONS = {
             const field = add(fp);
             c.frame = () => {
               const on = waiting === id;
-              shown.forEach((q) => { q.el.style.display = on ? "none" : ""; });
-              field.forEach((q) => { q.el.style.display = on ? "" : "none"; });
+              shown.forEach((q) => { style(q.el, "display", on ? "none" : ""); });
+              field.forEach((q) => { style(q.el, "display", on ? "" : "none"); });
             };
             c.hits.push({ r: box(Math.min(ku0, u0 + half - 52) - 3, yc - 6, u0 + half - 3, yc + 6), act: () => { waiting = waiting === id ? null : id; return waiting ? "waiting" : "kept"; } });
           }) });
@@ -749,7 +750,7 @@ const SECTIONS = {
         text(p, L, yc + 4.4, "⇧↩ for a new line", SS, "emk-text", 1);
         const [a, b] = p.out.map((q) => element(q, g));
         pn.base.out.push(a, b);
-        const note = control(g, (c) => { c.frame = () => { a.el.style.display = enter ? "none" : ""; b.el.style.display = enter ? "" : "none"; }; });
+        const note = control(g, (c) => { c.frame = () => { style(a.el, "display", enter ? "none" : ""); style(b.el, "display", enter ? "" : "none"); }; });
         return [note, choice(g, C0, R, yc, ["⌘↩", "↩"], 0, (i) => { enter = i === 1; })];
       }],
       [RH, "Auto-capitalization", null, (yc) => toggle(g, yc, true)],
@@ -796,7 +797,7 @@ const SECTIONS = {
           text(p, L + 7, yc, name, HS, "emk-text emk-head", 1);
           return [k, add(p)];
         });
-        c.frame = () => qs.forEach(([k, q]) => q.forEach((e) => { e.el.style.display = agent === k ? "" : "none"; }));
+        c.frame = () => qs.forEach(([k, q]) => q.forEach((e) => { style(e.el, "display", agent === k ? "" : "none"); }));
       });
       const pick = control(g, (c, add) => {
         const p = pen(), sw = 12, u0 = R - 2 - AGENT_NAMES.length * sw;
@@ -952,9 +953,9 @@ export function settings({ section = "appearance", lay = SECTIONS[section] } = {
       P = proj(C);
       const s = Math.sin(C.az), t = C.k / Math.sqrt(1 - C.k * C.k), front = (q) => q.nu * s + q.nv * t > 0;
       draw(ground, 0, front, P2);
-      fixed.forEach((q) => { q.el.style.display = onPage(q) ? "" : "none"; if (q.cr) q.cr.style.display = onPage(q) ? "" : "none"; draw(q, 0, front, P2); });
+      fixed.forEach((q) => { style(q.el, "display", onPage(q) ? "" : "none"); if (q.cr) style(q.cr, "display", onPage(q) ? "" : "none"); draw(q, 0, front, P2); });
       for (const c of ctls) {
-        c.g.style.display = onPage(c) ? "" : "none";
+        style(c.g, "display", onPage(c) ? "" : "none");
         c.frame();
         c.g.classList.toggle("emk-off", !c.live());
         c.g.classList.toggle("emk-hov", c === hov);
@@ -998,7 +999,7 @@ export function settings({ section = "appearance", lay = SECTIONS[section] } = {
         aim(az, kk, pt[0], pt[1], vb);
         const u = under(pt);
         hov = u ? u.c : null;
-        stage.style.cursor = u ? "pointer" : "";
+        style(stage, "cursor", u ? "pointer" : "");
         B.wake();
       },
       down: (p) => {
@@ -1012,7 +1013,7 @@ export function settings({ section = "appearance", lay = SECTIONS[section] } = {
         az.t = REST_AZ; kk.t = REST_K;
         hov = null;
         pn.gone.forEach((fn) => fn());
-        stage.style.cursor = "";
+        style(stage, "cursor", "");
         B.wake();
       },
     }));

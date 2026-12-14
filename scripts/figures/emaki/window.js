@@ -1,6 +1,7 @@
 import { Cam, clamp, fit, lerp, open, poly, prism, proj, rad, rings, rrect } from "hairline/core/iso.ts";
 import { spring, stepS } from "hairline/core/motion.ts";
 import { disposer, mk, pointer, register } from "hairline/core/stage.ts";
+import { attr } from "./write.js";
 
 /**
  * Emaki's window, seen from the front, with one
@@ -364,22 +365,22 @@ export function draw(q, off, front, P2) {
   if (q.t === "tile") {
     const [u0, v0, u1, v1] = q.r, bv = Math.min(1.2, (u1 - u0) / 4, (v1 - v0) / 4);
     const [ring, inner] = rings(u0, v0, u1, v1, q.rad, bv), s = prism(P2, front, ring, inner, w, w + q.h);
-    q.el.setAttribute("d", s.sil); q.cr.setAttribute("d", s.crease);
-  } else if (q.t === "ring") q.el.setAttribute("d", poly(rrect(...q.r, q.rad, 3).map((s) => P2(s.u, s.v, w))));
-  else if (q.t === "line") q.el.setAttribute("d", open(q.pts.map(([u, v]) => P2(u, v, w))));
-  else if (q.t === "dot") q.el.setAttribute("d", circle(P2, q.u, q.v, q.rr, w));
+    attr(q.el, "d", s.sil); attr(q.cr, "d", s.crease);
+  } else if (q.t === "ring") attr(q.el, "d", poly(rrect(...q.r, q.rad, 3).map((s) => P2(s.u, s.v, w))));
+  else if (q.t === "line") attr(q.el, "d", open(q.pts.map(([u, v]) => P2(u, v, w))));
+  else if (q.t === "dot") attr(q.el, "d", circle(P2, q.u, q.v, q.rr, w));
   else if (q.t === "path") {
     // A mark stays upright at its size: its 24-unit box set to `s` units where it stands.
     const [x, y] = P2(q.u, q.v, w), [x1, y1] = P2(q.u + 1, q.v, w), k = Math.hypot(x1 - x, y1 - y) * q.s;
-    q.el.setAttribute("transform", `translate(${(x - k / 2).toFixed(2)} ${(y - k / 2).toFixed(2)}) scale(${(k / 24).toFixed(4)})`);
+    attr(q.el, "transform", `translate(${(x - k / 2).toFixed(2)} ${(y - k / 2).toFixed(2)}) scale(${(k / 24).toFixed(4)})`);
   } else {
     // A word or a picture stays upright: placed at its point, sized by how far a unit across reaches there.
     const [x, y] = P2(q.u, q.v, w), [x1, y1] = P2(q.u + 1, q.v, w), k = Math.hypot(x1 - x, y1 - y) * q.s;
     if (q.t === "text") {
-      q.el.setAttribute("x", x.toFixed(2)); q.el.setAttribute("y", y.toFixed(2)); q.el.setAttribute("font-size", k.toFixed(2));
-      if (q.rot) q.el.setAttribute("transform", `rotate(${q.rot} ${x.toFixed(2)} ${y.toFixed(2)})`);
+      attr(q.el, "x", x.toFixed(2)); attr(q.el, "y", y.toFixed(2)); attr(q.el, "font-size", k.toFixed(2));
+      if (q.rot) attr(q.el, "transform", `rotate(${q.rot} ${x.toFixed(2)} ${y.toFixed(2)})`);
     }
-    else { q.el.setAttribute("x", (x - k / 2).toFixed(2)); q.el.setAttribute("y", (y - k / 2).toFixed(2)); q.el.setAttribute("width", k.toFixed(2)); q.el.setAttribute("height", k.toFixed(2)); }
+    else { attr(q.el, "x", (x - k / 2).toFixed(2)); attr(q.el, "y", (y - k / 2).toFixed(2)); attr(q.el, "width", k.toFixed(2)); attr(q.el, "height", k.toFixed(2)); }
   }
 }
 
@@ -460,9 +461,9 @@ export function figure({ layout, focus, region, button }) {
       const s = Math.sin(C.az), t = C.k / Math.sqrt(1 - C.k * C.k), front = (q) => q.nu * s + q.nv * t > 0;
       base.forEach((q) => draw(q, 0, front, P2));
       const fall = FALL * lift.x;
-      shade.setAttribute("d", poly(rrect(sa + fall * 0.4, sb - fall, sc + fall * 0.4, sd - fall, 4, 3).map((q) => P2(q.u, q.v, 0))));
+      attr(shade, "d", poly(rrect(sa + fall * 0.4, sb - fall, sc + fall * 0.4, sd - fall, 4, 3).map((q) => P2(q.u, q.v, 0))));
       const corners = [[a + 2, b + 2], [c - 2, b + 2], [c - 2, d - 2], [a + 2, d - 2]];
-      guides.el.setAttribute("d", corners.map(([u, v]) => open([P2(u, v, 0), PN(u, v, lift.x)])).join(""));
+      attr(guides.el, "d", corners.map(([u, v]) => open([P2(u, v, 0), PN(u, v, lift.x)])).join(""));
       part.forEach((q) => draw(q, lift.x + PART, front, PN));
       // The seam rides on the part's edge, so it is drawn on whichever ring is the outer one there.
       const over = outer(button === "agent" ? 1 : -1, s);
