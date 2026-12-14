@@ -57,6 +57,7 @@ $border-radius-sm: 5px !default;
   --claude: #D97757;
   --codex: #5F9E6E;
   --antigravity: #1A73E8;
+  --pi: #A9770F;
   --git: #E8532F;
   --github: #8250DF;
 
@@ -129,6 +130,7 @@ body.quarto-dark {
   --seal: #D49A90;
   --codex: #79B487;
   --antigravity: #8AB4F8;
+  --pi: #F1BE58;
   --git: #F27D5F;
   --github: #A782F0;
 
@@ -171,6 +173,7 @@ $icons: download scroll github archive search book-open inbox terminal
 }
 .i-codex { --icon: url("assets/icons/agents/codex.svg"); }
 .i-antigravity { --icon: url("assets/icons/agents/antigravity.svg"); }
+.i-pi { --icon: url("assets/icons/agents/pi.svg"); }
 
 @mixin glyph($size: 1.25rem) {
   content: "";
@@ -861,6 +864,8 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
 // fills with the accent, the chosen face washed. A control under the
 // pointer darkens; one that takes no click now (a switch is off) is dimmed.
 .fig.settings-fig { max-width: 38rem; margin: 1.25rem auto 2rem; }
+// On the landing page, under its band, within the page's column.
+.band + .fig.settings-fig { max-width: min(38rem, var(--w-page)); margin-bottom: 0; }
 .fig svg {
   .emk-cardg { fill: color-mix(in oklab, var(--ink) 3%, var(--hl-plate)); }
   .emk-head { font-weight: 600; }
@@ -901,6 +906,25 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
   .emk-pic-term { fill: color-mix(in oklab, var(--ink) 9%, var(--hl-plate)); stroke: none; }
   .emk-bar { fill: color-mix(in oklab, var(--muted) 30%, transparent); stroke: none; }
   .emk-knob { fill: var(--hl-plate); }
+}
+
+// Agents (scripts/figures/emaki/agents.js): a card wears its agent's color, on its ticks always and on its
+// edge under the pointer, as the app's cards do.
+.fig svg {
+  .emk-ag-claude { --ag: var(--claude); }
+  .emk-ag-codex { --ag: var(--codex); }
+  .emk-ag-antigravity { --ag: var(--antigravity); }
+  .emk-ag-pi { --ag: var(--pi); }
+  .emk-ag-github { --ag: var(--github); }
+  .emk-ag-own { --ag: var(--accent); }
+  .emk-agcard { fill: color-mix(in oklab, var(--ink) 3%, var(--hl-plate)); stroke: var(--hl-mid); transition: fill 160ms var(--ease), stroke 160ms var(--ease); }
+  .emk-hov .emk-agcard { fill: color-mix(in oklab, var(--ag) 6%, var(--hl-plate)); stroke: color-mix(in oklab, var(--ag) 55%, transparent); }
+  .emk-agtile { fill: color-mix(in oklab, var(--ink) 6%, transparent); stroke: none; }
+  .dot.emk-agdisc { fill: color-mix(in oklab, var(--ag) 18%, transparent); stroke: none; }
+  .dot.emk-agno { fill: none; stroke: var(--hl-mid); }
+  .emk-agtick { stroke: var(--ag); }
+  .emk-text.emk-agset { fill: color-mix(in oklab, var(--ag) 80%, var(--ink)); font-weight: 600; }
+  .emk-text.emk-agname { font-family: var(--font-words); font-weight: 400; }
 }
 
 /* ---- The layout ---- */
@@ -1007,6 +1031,7 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
   .emk-claude { fill: var(--claude); }
   .emk-codex { fill: var(--codex); }
   .emk-antigravity { fill: var(--antigravity); }
+  .emk-pi { fill: var(--pi); }
   .emk-github { fill: var(--github); }
   .emk-mark.lo { fill: var(--hl-lo); }
   .emk-mute .emk-mark { fill: var(--hl-mid); }
@@ -1687,59 +1712,43 @@ body { overflow-x: clip; }
 }
 .start-links {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(7.25rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(5.2rem, 1fr));
   gap: 0.5rem;
   > p { display: contents; }
   // Equal columns, two to a row where both fit and one where not; the
   // words stay on one line, a little closer to the pill's edge than a
-  // pill's own, so "Claude Code" fits its column whole.
+  // pill's own, so "GitHub" fits its half of the narrowest step whole.
   .pill { white-space: nowrap; padding: 0 0.6rem; }
-  // The agents are three buttons in one row, each its mark over its
-  // name on one line, so none is left alone on a row of two. The row is
-  // a container of its own (not the step, whose size container would
-  // restart the steps' counter in Safari). The names are in the
-  // buttons' face (`button-face`) and take a size from the row's width:
-  // "Claude Code" is 5.39em of it, so at any width it leaves about 10px
-  // clear at each side of its button. Too narrow
-  // for three (Get Started beside the docs' menu), they are full rows,
-  // one under another, as wide as step 1's download.
-  &.start-list {
-    display: block;
-    container: agents / inline-size;
-    > p {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.4rem;
-      margin: 0;
-    }
+  // The agents are one row of four at every width, each its mark alone on
+  // a pill as tall as the other steps', since the line over them names them
+  // in the same order. The name is in the link for a screen reader, and
+  // comes up under the mark for the pointer and the keyboard.
+  &.start-marks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.4rem;
     .pill {
-      flex-direction: column;
-      justify-content: flex-start;
-      height: auto;
-      padding: 0.85rem 0 0.75rem;
-      gap: 0.5rem;
-      border-radius: 0.85rem;
-      white-space: nowrap;
-      text-align: center;
+      position: relative;
+      padding: 0;
+      &::before { width: 1.2rem; height: 1.2rem; }
+    }
+    .name {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 50%;
+      z-index: 10;
+      padding: 0.3rem 0.6rem;
+      background: var(--pop-bg);
+      border: 1px solid var(--pop-border);
+      border-radius: 8px;
+      box-shadow: var(--shadow-float);
+      font-size: 0.8rem;
       line-height: 1.2;
-      font-size: clamp(0.66rem, calc(6.18cqi - 4.87px), 0.95rem);
-      &::before { width: 1.4rem; height: 1.4rem; }
+      opacity: 0;
+      transform: translate(-50%, -4px);
+      transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+      pointer-events: none;
     }
-  }
-}
-@container agents (max-width: 15rem) {
-  .start-links.start-list {
-    > p { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
-    .pill {
-      flex-direction: row;
-      justify-content: center;
-      height: 2.25rem;
-      padding: 0 0.6rem;
-      gap: 0.4rem;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      &::before { width: 1.1em; height: 1.1em; }
-    }
+    .pill:is(:hover, :focus-visible) .name { opacity: 1; transform: translate(-50%, 0); }
   }
 }
 // The compact download fills its row as the pairs do, its pill taking
@@ -1752,6 +1761,7 @@ body { overflow-x: clip; }
 .pill.i-claude::before { color: var(--claude); }
 .pill.i-codex::before { color: var(--codex); }
 .pill.i-antigravity::before { color: var(--antigravity); }
+.pill.i-pi::before { color: var(--pi); }
 .pill.pill-git::before { color: var(--git); }
 .pill.pill-github::before { color: var(--github); }
 
@@ -2001,8 +2011,9 @@ main.content .types li + li { margin-top: 0; }
   // UI face, spaced wide and lighter than the pages under them, the usual
   // sign of a heading and not a link. Nothing on it answers the pointer:
   // the arrow stays an arrow (Quarto gives the section's row a pointer),
-  // and the words cannot be selected; its toggle is hidden and its pages
-  // stand where the others do.
+  // and the words cannot be selected; its pages stand where the others do.
+  // Quarto draws the label as the section's toggle, one button with its
+  // arrow, so the button is a plain label here and the arrow alone is hidden.
   .sidebar-item-section {
     > .sidebar-item-container { cursor: default; }
     > .sidebar-item-container > .sidebar-item-text {
@@ -2013,10 +2024,12 @@ main.content .types li + li { margin-top: 0; }
       letter-spacing: 0.1em;
       color: color-mix(in oklab, var(--muted) 72%, var(--page));
       padding: 0.35rem 0 0.25rem 0.9rem;
+      border: 0;
+      background: none;
       pointer-events: none;
       user-select: none;
     }
-    > .sidebar-item-container > .sidebar-item-toggle { display: none; }
+    > .sidebar-item-container > .sidebar-item-toggle:not(.sidebar-item-text), > .sidebar-item-container .bi { display: none; }
     > ul.sidebar-section { padding-left: 0; margin: 0; }
   }
   // The pages after the groups, Settings and Keys, a size down.

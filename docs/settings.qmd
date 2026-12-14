@@ -45,10 +45,10 @@ Everything Emaki asks a small model for, each a call on your account: the plain-
 
 ## New sessions {.i-square-terminal}
 
-::: {.fig .settings-fig data-figure="settings-sessions" aria-label="The New sessions section of Emaki's settings: Claude Code's permission mode, model and effort for a new session, and the three agents' marks at the right of its head, Claude Code, Codex and the Antigravity CLI. A click on a mark shows that agent's three; a click on a field turns it to the next choice."}
+::: {.fig .settings-fig data-figure="settings-sessions" aria-label="The New sessions section of Emaki's settings: Claude Code's permission mode, model and effort for a new session, and the four agents' marks at the right of its head, Claude Code, Codex, the Antigravity CLI and Pi. A click on a mark shows that agent's own, two for Pi, which has no modes; a click on a field turns it to the next choice."}
 :::
 
-Each agent's permission mode, model and effort for a new session. The pills under the composer change them for one session ([Chats](chats.qmd#mode-model-and-effort)).
+Each agent's permission mode, model and effort for a new session. Pi has no permission modes. The pills under the composer change them for one session ([Chats](chats.qmd#mode-model-and-effort)).
 
 ## Panels {.i-layout-dashboard}
 
@@ -59,10 +59,10 @@ Which side each goes on: the [Files Panel](files.qmd) and the [Terminal Panel](t
 
 ## Files {.i-tree-view}
 
-::: {.fig .settings-fig data-figure="settings-files" aria-label="The Files section of Emaki's settings: whether a file opens rendered or in the raw editor, format on save, and the languages it covers, each ticked, with its formatter. A click picks a choice or ticks a language; with format on save off, the languages are dimmed."}
+::: {.fig .settings-fig data-figure="settings-files" aria-label="The Files section of Emaki's settings: whether a file opens rendered or in the raw editor, the folders pinned in Open a Project with Reset, format on save, and the languages it covers, each ticked, with its formatter. A click picks a choice or ticks a language; with format on save off, the languages are dimmed."}
 :::
 
-Whether a file opens rendered or in the raw editor, and format on save with the languages it covers, each with its own formatter.
+Whether a file opens rendered or in the raw editor, and format on save with the languages it covers, each with its own formatter. Reset puts back the folders Open a Project had pinned at first.
 
 ## Terminal {.i-terminal}
 

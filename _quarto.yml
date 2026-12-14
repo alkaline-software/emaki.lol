@@ -14,7 +14,7 @@ project:
 
 website:
   title: Emaki
-  description: "An agentic development environment for Claude Code and Codex: talk to the agent in a project, with the files, git and a terminal at the chat's side."
+  description: "An agentic development environment for Claude Code, Codex, the Antigravity CLI and Pi: talk to the agent in a project, with the files, git and a terminal at the chat's side."
   llms-txt: true
   site-url: https://emaki.lol
   repo-url: https://github.com/alkaline-software/emaki.lol
@@ -72,13 +72,15 @@ website:
     style: floating
     collapse-level: 2
     contents:
-      # Five groups with a line between: the way in; Main System, the two
+      # Five groups with a line between: the way in, with the agents; Main System, the two
       # things always there, the sidebar and the chat; Panels, the two at
       # the chat's sides; Margins, the two in the chat's margins; and the
       # rest, a size down. A section is a group's label and nothing else:
       # the sheet hides its toggle and keeps it open.
       - text: "Get Started"
         href: docs/index.qmd
+      - text: "Agents"
+        href: docs/agents.qmd
       - text: "---"
       - section: "Main System"
         contents:

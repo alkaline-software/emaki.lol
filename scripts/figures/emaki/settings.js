@@ -35,34 +35,37 @@ import { icon, value } from "./composer.js";
  * out from the top down: a row at y is drawn at v = -y.
  */
 
-const W = 280, SLAB = 4, S = 1.4, REST_AZ = 0, REST_K = 0.05;
+export const W = 280;
+const SLAB = 4, S = 1.4, REST_AZ = 0, REST_K = 0.05;
 /** The card's edges, a row's name's start, the controls' right edge and the widest control's start. */
-const M = 12, L = 20, R = W - 20, C0 = 107;
+export const M = 12, L = 20, R = W - 20;
+const C0 = 107;
 /** A row's height, one with a line under its name, and the sizes of a name, a group's head, a line and a choice. */
-const RH = 22, RH2 = 28, TS = 6.2, HS = 5.6, SS = 5.2, CS = 5.6;
+const RH = 22, RH2 = 28;
+export const TS = 6.2, HS = 5.6, SS = 5.2, CS = 5.6;
 
-const box = (u0, y0, u1, y1) => [u0, -y1, u1, -y0];
-const ring = (p, u0, y0, u1, y1, r, cls, w = 1.2) => p.ring(u0, -y1, u1, -y0, r, cls, w);
-const text = (p, u, y, str, s, cls, w = 1.4) => p.text(u, -y, str, s, cls, w);
-const hl = (p, u0, u1, y, cls = "nf lo", w = 0.8) => p.h(u0, u1, -y, cls, w);
-const line = (p, pts, cls, w = 1.4) => p.line(pts.map(([u, y]) => [u, -y]), cls, w);
+export const box = (u0, y0, u1, y1) => [u0, -y1, u1, -y0];
+export const ring = (p, u0, y0, u1, y1, r, cls, w = 1.2) => p.ring(u0, -y1, u1, -y0, r, cls, w);
+export const text = (p, u, y, str, s, cls, w = 1.4) => p.text(u, -y, str, s, cls, w);
+export const hl = (p, u0, u1, y, cls = "nf lo", w = 0.8) => p.h(u0, u1, -y, cls, w);
+export const line = (p, pts, cls, w = 1.4) => p.line(pts.map(([u, y]) => [u, -y]), cls, w);
 /** An agent's mark, the app's own icon (MARKS, window.js), `s` across about (u, y), in the agent's color. */
-const mark = (p, agent, u, y, s, w = 1) => p.mark(u, -y, MARKS[agent], s, "emk-mark emk-" + agent, w);
+export const mark = (p, agent, u, y, s, w = 1) => p.mark(u, -y, MARKS[agent], s, "emk-mark emk-" + agent, w);
 
 /**
  * A control: its own group, its prims, the springs that move it, and the
  * places a click finds it. `frame` puts its moving parts where its springs
  * are; `live` says whether it takes a click now.
  */
-function control(parent, build) {
+export function control(parent, build) {
   const g = mk("g", { class: "emk-ctl" }, parent);
   const c = { g, prims: [], springs: [], hits: [], frame: () => {}, live: () => true };
   const add = (p) => p.out.map((q) => { element(q, g); c.prims.push(q); return q; });
   build(c, add);
   return c;
 }
-const press = () => spring(0, { k: 90, c: 16, eps: 0.004 });
-const flash = (sp) => { sp.x = 1; sp.t = 0; };
+export const press = () => spring(0, { k: 90, c: 16, eps: 0.004 });
+export const flash = (sp) => { sp.x = 1; sp.t = 0; };
 
 /** A switch at the row's right: the track fills with the accent and the knob slides. */
 function toggle(parent, yc, on, set) {
@@ -84,7 +87,7 @@ function toggle(parent, yc, on, set) {
  * word, or a drawing: `[name, (p, u, yc) => …]`, as the Panels section's
  * pairs of icons are.
  */
-function choice(parent, u0, u1, yc, words, idx, set, h = 12) {
+export function choice(parent, u0, u1, yc, words, idx, set, h = 12) {
   return control(parent, (c, add) => {
     const p = pen(), n = words.length, sw = (u1 - u0 - 2) / n;
     ring(p, u0, yc - h / 2, u1, yc + h / 2, 3.2, "emk-track");
@@ -174,7 +177,7 @@ function button(parent, u0, u1, yc, word, cls = "") {
 }
 
 /** The button a card is for, filled with the accent, its word on it: it flashes when pressed. */
-function primary(parent, u0, u1, yc, word) {
+export function primary(parent, u0, u1, yc, word) {
   return control(parent, (c, add) => {
     const p = pen();
     ring(p, u0, yc - 6, u1, yc + 6, 6, "emk-fill-accent");
@@ -207,7 +210,7 @@ function copyable(parent, base, yc, value) {
 /**
  * A computer's Credentials, as the app draws them in its row: a pill, the
  * key and an arrow, which slides a drawer out to its right and turns the
- * arrow round; the drawer holds the three agents' marks and GitHub's,
+ * arrow round; the drawer holds three agents' marks and GitHub's (Pi signs in nowhere from here),
  * each on a round plate with a badge at its top right, a tick while it
  * is signed in there and a warning's mark while not, and one not
  * installed pale. A mark that can be signed in from here is a button,
@@ -327,6 +330,28 @@ function tick(parent, u, yc, on, live) {
     c.live = live;
     c.frame = () => { fill.el.style.opacity = amt.x; mark.el.style.opacity = amt.x; };
     c.hits.push({ r: box(u - 5, yc - 5, u + 5, yc + 5), act: () => { on = !on; amt.t = on ? 1 : 0; return on ? "ticked" : "unticked"; } });
+  });
+}
+
+/**
+ * The seven accents as discs from `u0`, `gap` apart, the one chosen with a
+ * ring in it that moves to the disc pressed; `set` is told which.
+ */
+export function swatches(parent, u0, gap, yc, set) {
+  return control(parent, (c, add) => {
+    let at = 0;
+    const p = pen();
+    ACCENTS.forEach(([, tint], i) => p.dot(u0 + 5.5 + i * gap, -yc, 5.4, "dot emk-fill-" + tint, 1.4));
+    ACCENTS.forEach(() => ring(p, 0, 0, 1, 1, 1, "nf emk-swring", 1.6));
+    const rings = add(p).slice(ACCENTS.length);
+    const amts = ACCENTS.map((_, i) => spring(i === at ? 1 : 0, { k: 200, c: 22, eps: 0.002 }));
+    c.springs.push(...amts);
+    c.frame = () => ACCENTS.forEach((_, i) => {
+      const u = u0 + 5.5 + i * gap, r = 3.4 * amts[i].x;
+      rings[i].r = box(u - r, yc - r, u + r, yc + r); rings[i].rad = r;
+      rings[i].el.style.display = amts[i].x > 0.03 ? "" : "none";
+    });
+    ACCENTS.forEach(([name], i) => c.hits.push({ r: box(u0 + i * gap, yc - 6.5, u0 + 11 + i * gap, yc + 6.5), act: () => { at = i; amts.forEach((a, j) => { a.t = j === i ? 1 : 0; }); set(i); return name; } }));
   });
 }
 
@@ -474,14 +499,14 @@ const HELPERS = {
 /** Text Size's presets, as the app's (`TextSizes`): conversation, composer, rendered editor, raw editor, terminal. */
 const PRESETS = [[15, 13, 14, 12, 12], [16, 15, 15, 13, 13], [18, 16, 17, 15, 15]];
 const PLACES = ["Conversation", "Composer", "Rendered editor", "Raw editor", "Terminal"];
-const ACCENTS = [["Periwinkle", "accent"], ["Orchid", "mauve"], ["Rose", "rose"], ["Amber", "ochre"], ["Moss", "sage"], ["Jade", "teal"], ["Teal", "slate"]];
+export const ACCENTS = [["Periwinkle", "accent"], ["Orchid", "mauve"], ["Rose", "rose"], ["Amber", "ochre"], ["Moss", "sage"], ["Jade", "teal"], ["Teal", "slate"]];
 /** The agents, in the app's order, with their names. */
-const AGENT_NAMES = [["claude", "Claude Code"], ["codex", "Codex"], ["antigravity", "Antigravity CLI"]];
-/** New sessions: each agent's lists, the first the value shown at rest. The model and the effort start at the agent's default. */
+const AGENT_NAMES = [["claude", "Claude Code"], ["codex", "Codex"], ["antigravity", "Antigravity CLI"], ["pi", "Pi"]];
+/** New sessions: each agent's lists, the first the value shown at rest. The model and the effort start at the agent's default. Pi has no modes. */
 const AGENT_LISTS = {
   mode: { claude: [["Auto", "ochre"], ["Manual", "muted"], ["Accept edits", "mauve"], ["Plan", "slate"]], codex: [["Default", ""], ["Read Only", ""], ["Plan", ""], ["Full Access", ""]], antigravity: [["Default", ""], ["Accept edits", ""], ["Auto", ""], ["Plan", ""]] },
-  model: { claude: [["Default", ""], ["Fable 5.1", ""], ["Opus 5.5", ""], ["Sonnet 5.5", ""], ["Haiku 5.5", ""]], codex: [["Default", ""]], antigravity: [["Default", ""], ["Gemini 4 Neon", ""], ["Gemini 4 Carbon", ""], ["Gemini 4 Hydrogen", ""], ["Claude Opus 5.5", ""]] },
-  effort: { claude: [["Default", ""], ["Low", "ochre"], ["Medium", "sage"], ["High", "accent"], ["Extra high", "mauve"], ["Max", "max"]], codex: [["Default", ""]], antigravity: [["Default", ""], ["Low", ""], ["Medium", ""], ["High", ""], ["Extra high", ""]] },
+  model: { claude: [["Default", ""], ["Fable 5.1", ""], ["Opus 5.5", ""], ["Sonnet 5.5", ""], ["Haiku 5.5", ""]], codex: [["Default", ""]], antigravity: [["Default", ""], ["Gemini 4 Neon", ""], ["Gemini 4 Carbon", ""], ["Gemini 4 Hydrogen", ""], ["Claude Opus 5.5", ""]], pi: [["GPT-6-Luna", ""], ["Claude Sonnet 5.5", ""]] },
+  effort: { claude: [["Default", ""], ["Low", "ochre"], ["Medium", "sage"], ["High", "accent"], ["Extra high", "mauve"], ["Max", "max"]], codex: [["Default", ""]], antigravity: [["Default", ""], ["Low", ""], ["Medium", ""], ["High", ""], ["Extra high", ""]], pi: [["Default", ""], ["Off", ""], ["Minimal", ""], ["Low", ""], ["Medium", ""], ["High", ""]] },
 };
 const FORMATTERS = [
   [["R", "Air"], ["Python", "Ruff"], ["Rust", "rustfmt"], ["Go", "gofmt"], ["C and C++", "clang-format"]],
@@ -508,22 +533,16 @@ const SECTIONS = {
     pn.head("Window");
     pn.card([
       [RH, "Theme", null, (yc) => choice(g, C0, R, yc, ["System", "Light", "Dark"], 0)],
-      [RH2, "Accent", true, (yc) => control(g, (c, add) => {
-        const p = pen(), gap = (R - C0 - 11) / 6;
-        ACCENTS.forEach(([, tint], i) => p.dot(C0 + 5.5 + i * gap, -yc, 5.4, "dot emk-fill-" + tint, 1.4));
-        ACCENTS.forEach(() => ring(p, 0, 0, 1, 1, 1, "nf emk-swring", 1.6));
-        ACCENTS.forEach(([name]) => text(p, L, yc + 4.4, name, SS, "emk-text", 1));
-        const prims = add(p), rings = prims.slice(7, 14), names = prims.slice(14);
-        const amts = ACCENTS.map((_, i) => spring(i === accent ? 1 : 0, { k: 200, c: 22, eps: 0.002 }));
-        c.springs.push(...amts);
-        c.frame = () => ACCENTS.forEach((_, i) => {
-          const u = C0 + 5.5 + i * gap, r = 3.4 * amts[i].x;
-          rings[i].r = box(u - r, yc - r, u + r, yc + r); rings[i].rad = r;
-          rings[i].el.style.display = amts[i].x > 0.03 ? "" : "none";
-          names[i].el.style.opacity = amts[i].x;
+      [RH2, "Accent", true, (yc) => {
+        const names = control(g, (c, add) => {
+          const p = pen();
+          ACCENTS.forEach(([name]) => text(p, L, yc + 4.4, name, SS, "emk-text", 1));
+          const words = add(p), amts = ACCENTS.map((_, i) => spring(i === accent ? 1 : 0, { k: 200, c: 22, eps: 0.002 }));
+          c.springs.push(...amts);
+          c.frame = () => words.forEach((q, i) => { amts[i].t = i === accent ? 1 : 0; q.el.style.opacity = amts[i].x; });
         });
-        ACCENTS.forEach(([name], i) => c.hits.push({ r: box(C0 + i * gap, yc - 6.5, C0 + 11 + i * gap, yc + 6.5), act: () => { accent = i; amts.forEach((a, j) => { a.t = j === i ? 1 : 0; }); return name; } }));
-      })],
+        return [names, swatches(g, C0, (R - C0 - 11) / 6, yc, (i) => { accent = i; })];
+      }],
     ]);
     pn.gap(4);
     pn.head("Power");
@@ -743,15 +762,31 @@ const SECTIONS = {
       [RH, "Language", null, (yc) => { const c = choice(g, C0, R, yc, ["US", "UK", "ES", "FR", "DE"], 0); c.live = () => check; return c; }],
     ]);
   },
+  /**
+   * New sessions: the agent chosen at the head's right, its own three
+   * under it. Pi has no permission modes, so its card is two rows, drawn
+   * as a page of its own the choice goes to.
+   */
   sessions(pn, g) {
     let agent = "claude";
     const top = pn.y;
     pn.gap(16);
-    pn.card([
-      [RH, "Permission mode", null, (yc) => dropdown(g, yc, "mode", AGENT_LISTS.mode, () => agent)],
-      [RH, "Model", null, (yc) => dropdown(g, yc, "model", AGENT_LISTS.model, () => agent)],
-      [RH, "Effort", null, (yc) => dropdown(g, yc, "effort", AGENT_LISTS.effort, () => agent)],
-    ]);
+    pn.current = 0;
+    const y0 = pn.y, of = ({ pi, ...rest }) => [rest, { pi }];
+    const [model, effort] = [of(AGENT_LISTS.model), of(AGENT_LISTS.effort)];
+    [1, 0].forEach((page) => {
+      pn.y = y0;
+      pn.page = page;
+      const from = pn.base.out.length, who = page ? () => "pi" : () => (agent === "pi" ? "claude" : agent);
+      const rows = [
+        [RH, "Model", null, (yc) => dropdown(g, yc, "model", model[page], who)],
+        [RH, "Effort", null, (yc) => dropdown(g, yc, "effort", effort[page], who)],
+      ];
+      if (!page) rows.unshift([RH, "Permission mode", null, (yc) => dropdown(g, yc, "mode", AGENT_LISTS.mode, who)]);
+      pn.card(rows);
+      pn.tag(from);
+    });
+    pn.page = null;
     pn.rows.push({ make: () => {
       const yc = top + 5;
       const head = control(g, (c, add) => {
@@ -772,7 +807,7 @@ const SECTIONS = {
         const pos = spring(0, { k: 200, c: 24, eps: 0.002 });
         c.springs.push(pos);
         c.frame = () => { plate.r = box(u0 + 1 + pos.x * sw, yc - 4.5, u0 + 1 + (pos.x + 1) * sw, yc + 4.5); };
-        AGENT_NAMES.forEach(([k, name], i) => c.hits.push({ r: box(u0 + 1 + i * sw, yc - 5.5, u0 + 1 + (i + 1) * sw, yc + 5.5), act: () => { agent = k; pos.t = i; return name; } }));
+        AGENT_NAMES.forEach(([k, name], i) => c.hits.push({ r: box(u0 + 1 + i * sw, yc - 5.5, u0 + 1 + (i + 1) * sw, yc + 5.5), act: () => { agent = k; pn.current = k === "pi" ? 1 : 0; pos.t = i; return name; } }));
       });
       return [head, pick];
     } });
@@ -863,7 +898,11 @@ const SECTIONS = {
   },
   files(pn, g) {
     let format = true;
-    pn.card([[RH2, "Open files as", "For supported files.", (yc) => choice(g, C0, R, yc, ["Rendered", "Raw"], 0)]]);
+    pn.card([
+      [RH2, "Open files as", "For supported files.", (yc) => choice(g, C0, R, yc, ["Rendered", "Raw"], 0)],
+      // Dimmed, as the app's is while the pinned folders are the ones it began with.
+      [RH, "Folders pinned in Open a Project", null, (yc) => { const c = button(g, R - 30, R, yc, "Reset"); c.live = () => false; return c; }],
+    ]);
     pn.card([[RH2, "Format on save", "A file saved from its pane is put in its language's form.", (yc) => toggle(g, yc, true, (on) => { format = on; })]]);
     pn.gap(4);
     pn.head("Languages");
@@ -883,7 +922,8 @@ const SECTIONS = {
   },
 };
 
-export function settings({ section = "appearance" } = {}) {
+/** One section's figure: one of SECTIONS by its name, or `lay`, another page's groups laid out the same way (agents.js). */
+export function settings({ section = "appearance", lay = SECTIONS[section] } = {}) {
   return ({ stage, svg, read }) => {
     const bag = disposer();
     const C = Cam(REST_AZ, REST_K, S);
@@ -895,7 +935,7 @@ export function settings({ section = "appearance" } = {}) {
     // The pane: its ground, then the section's heads, cards and rules, then the controls.
     const pn = pane();
     const groundG = mk("g", {}, g), baseG = mk("g", {}, g), ctlG = mk("g", {}, g);
-    SECTIONS[section](pn, ctlG);
+    lay(pn, ctlG);
     const H = pn.y - 2;
     const ground = element({ t: "tile", r: [0, -H, W, 0], rad: 8, h: SLAB, cls: "", w: -SLAB }, groundG);
     const ctls = pn.rows.flatMap((r) => [].concat(r.make(r.yc)).map((c) => { c.page = r.page; return c; }));

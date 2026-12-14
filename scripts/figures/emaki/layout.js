@@ -164,13 +164,13 @@ const ICON = (document.querySelector('meta[name="quarto:offset"]')?.getAttribute
  * card's foot, unless `shelf` is off, the line of what is put away:
  * Archived, which takes the room, then the small buttons.
  */
-function projectsDrawn(p, [a, b, c, d], rows = 4, shelf = true) {
+function projectsDrawn(p, [a, b, c, d], rows = 3, shelf = true) {
   const wd = c - a;
   p.ring(a + 3.5, d - 7, a + 7.5, d - 4, 0.6);
   p.text(a + 10, d - 5.5, "This computer", 4, "emk-text emk-small");
   p.h(a + 1.5, c - 1.5, d - 10, "nf lo");
   let v = d - 16;
-  [[0.5, [0.52, 0.38, 0.58]], [0.36], [0.46], [0.3]].slice(0, rows).forEach(([len, sessions], k) => {
+  [[0.5, [0.52, 0.38, 0.58, 0.44]], [0.36], [0.46]].slice(0, rows).forEach(([len, sessions], k) => {
     if (k === 0) p.ring(a + 1.5, v - 3.4, c - 1.5, v + 3.4, 2.2, "nf hi");
     p.ring(a + 4, v - 2, a + 9, v + 2, 0.8);
     if (k === 0) p.text(a + 12, v, "emaki", 4.4, "emk-text emk-lit");
@@ -197,7 +197,7 @@ function projectsDrawn(p, [a, b, c, d], rows = 4, shelf = true) {
  * Each part's name inside it, for the shift (`named`): its words, one to a
  * line, centered on the part. The panels' and the projects' stand at one
  * height (NAME_V, their middle), low in the pane but clear of its foot:
- * the projects draw three folders, and the files and the terminal keep their
+ * the projects draw two folders, and the files and the terminal keep their
  * rows over FOOT, so nothing runs under a name; the agent's prompt stays
  * at its foot, under its name. The drawer's stands low in the drawer, its
  * rows kept over it (DRAWER_FOOT). The chat's stands at the middle of its
@@ -280,7 +280,7 @@ export function layout({ focus = null, named = false } = {}) {
     for (const k in PANELS) rectOf[k] = PANELS[k].side < 0 ? [M0, 4, M0 + PW, TOP] : [M1 - PW, 4, M1, TOP];
     /** A part's drawing on its rectangle now. */
     const drawOf = {
-      projects: (p, r) => projectsDrawn(p, r, named ? 3 : 4, !named),
+      projects: (p, r) => projectsDrawn(p, r, named ? 2 : 3, !named),
       chats: (p) => REGIONS.conv(p, geo.col),
       outline: (p, r) => REGIONS.outline(p, r, named ? DRAWER_FOOT : 0),
       agent: (p, r) => REGIONS.agent(p, r),

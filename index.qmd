@@ -78,10 +78,10 @@ For macOS, Windows and Linux.
 ::: {.start}
 ### Install the agents
 
-Emaki works with Claude Code, Codex and the Antigravity CLI.
+Emaki works with Claude Code, Codex, the Antigravity CLI and Pi.
 
-::: {.start-links .start-list}
-[Claude Code](https://docs.claude.com/en/docs/claude-code){.pill .i-claude} [Codex](https://developers.openai.com/codex/cli){.pill .i-codex} [Antigravity](https://antigravity.google/docs/cli){.pill .i-antigravity}
+::: {.start-links .start-marks}
+[[Claude Code]{.name}](https://docs.claude.com/en/docs/claude-code){.pill .i-claude} [[Codex]{.name}](https://developers.openai.com/codex/cli){.pill .i-codex} [[Antigravity]{.name}](https://antigravity.google/docs/cli){.pill .i-antigravity} [[Pi]{.name}](https://pi.dev/docs/latest){.pill .i-pi}
 :::
 :::
 
@@ -97,6 +97,18 @@ Install Git and the GitHub CLI to commit, branch and push from Emaki.
 
 :::
 
+:::
+
+::: {.rule}
+:::
+
+::: {.band .rise}
+## Agents
+
+Use Claude Code, Codex, the Antigravity CLI and Pi side by side, or [build your own](docs/agents.qmd#your-own-agents). Say what it should do and how you can tell it is done, and a coding agent builds it with you.
+:::
+
+::: {.fig .settings-fig .rise data-figure="agents" aria-label="Emaki's Agents page, three rows of cards. Popular agents: Claude Code, Codex and the Antigravity CLI. Pi family: Pi, Paper Reviewer, an agent built on Pi, and the place to add one. Version control: GitHub. A card under the pointer takes its agent's color."}
 :::
 
 ::: {.rule}
