@@ -1,6 +1,6 @@
 # Emaki
 
-> An agentic development environment for Claude Code and Codex: talk to the agent in a project, with the files, git and a terminal at the chat’s side.
+> An agentic development environment for Claude Code, Codex, the Antigravity CLI and Pi: talk to the agent in a project, with the files, git and a terminal at the chat’s side.
 
 ## Pages
 
@@ -9,8 +9,9 @@
 - [Outline [⌘⇧O]{.kbd}](https://emaki.lol/docs/outline.llms.md)
 - [Get Started](https://emaki.lol/docs/index.llms.md)
 - [Chats](https://emaki.lol/docs/chats.llms.md)
-- [About](https://emaki.lol/about.llms.md)
 - [Agent CLI [⌘⇧L]{.kbd}](https://emaki.lol/docs/agent-cli.llms.md)
+- [About](https://emaki.lol/about.llms.md)
+- [Agents [⌘E]{.kbd}](https://emaki.lol/docs/agents.llms.md)
 - [Files Panel [⌘⇧F]{.kbd}](https://emaki.lol/docs/files.llms.md)
 - [Keys](https://emaki.lol/docs/keys.llms.md)
 - [Projects](https://emaki.lol/docs/projects.llms.md)

@@ -36,15 +36,19 @@ For macOS, Windows and Linux.
 
 ### Install the agents
 
-Emaki works with Claude Code, Codex and the Antigravity CLI.
+Emaki works with Claude Code, Codex, the Antigravity CLI and Pi.
 
-[Claude Code](https://docs.claude.com/en/docs/claude-code) [Codex](https://developers.openai.com/codex/cli) [Antigravity](https://antigravity.google/docs/cli)
+[Claude Code](https://docs.claude.com/en/docs/claude-code) [Codex](https://developers.openai.com/codex/cli) [Antigravity](https://antigravity.google/docs/cli) [Pi](https://pi.dev/docs/latest)
 
 ### Git (optional)
 
 Install Git and the GitHub CLI to commit, branch and push from Emaki.
 
 [Git](https://git-scm.com/downloads) [GitHub](https://cli.github.com)
+
+## Agents
+
+Use Claude Code, Codex, the Antigravity CLI and Pi side by side, or [build your own](docs/agents.llms.md#your-own-agents). Say what it should do and how you can tell it is done, and a coding agent builds it with you.
 
 ## Main system
 

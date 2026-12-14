@@ -14,9 +14,9 @@ For macOS, Windows and Linux.
 
 ### Install the agents
 
-Emaki works with Claude Code, Codex and the Antigravity CLI.
+Emaki works with Claude Code, Codex, the Antigravity CLI and Pi.
 
-[Claude Code](https://docs.claude.com/en/docs/claude-code) [Codex](https://developers.openai.com/codex/cli) [Antigravity](https://antigravity.google/docs/cli)
+[Claude Code](https://docs.claude.com/en/docs/claude-code) [Codex](https://developers.openai.com/codex/cli) [Antigravity](https://antigravity.google/docs/cli) [Pi](https://pi.dev/docs/latest)
 
 ### Git (optional)
 
@@ -24,15 +24,15 @@ Install Git and the GitHub CLI to commit, branch and push from Emaki.
 
 [Git](https://git-scm.com/downloads) [GitHub](https://cli.github.com)
 
-The Agents page (⌘E) checks whether your agents and Git are installed and walks you through installing them. When an agent that doesn’t update itself has a newer version, the Agents button shows a dot and its card updates it in one click.
+The [Agents](../docs/agents.llms.md) page (⌘E) checks whether your agents and Git are installed and walks you through installing them.
 
 ## Open a project
 
-Click **Open a Project** at the top of the sidebar, or press ⌘O, and choose a folder in Emaki’s own panel, on this computer or a [connected one](../docs/settings.llms.md#connected-devices). That starts a session in the folder, with a tab and a row in the sidebar. Pick an agent beside the composer and type your first prompt. To pick up an older session, find it in the sidebar: every session on this computer is listed under its project, from all three agents.
+Click **Open a Project** at the top of the sidebar, or press ⌘O, and choose a folder in Emaki’s own panel, on this computer or a [connected one](../docs/settings.llms.md#connected-devices). That starts a session in the folder, with a tab and a row in the sidebar. Pick an agent beside the composer and type your first prompt. To pick up an older session, find it in the sidebar: every session on this computer is listed under its project, whichever agent it is from.
 
 Emaki opens on its home page, with your recent projects on each of your computers. The name at the top of the sidebar, or ⌘⇧H, goes home and back.
 
-Emaki copies every Claude Code and Antigravity session into `~/.alkaline/emaki/archive`, and keeps catching up, so a session the agent has deleted is still here. See [Projects](../docs/projects.llms.md).
+Emaki copies every Claude Code, Antigravity and Pi session into `~/.alkaline/emaki/archive`, and keeps catching up, so a session the agent has deleted is still here. See [Projects](../docs/projects.llms.md).
 
 ## Layout
 
@@ -56,9 +56,10 @@ Everything Emaki keeps is in `~/.alkaline/emaki`, beside the other apps of [Alka
 
 |  |  |
 |----|----|
-| `archive/` | every Claude Code and Antigravity session, copied byte for byte |
+| `archive/` | every Claude Code, Antigravity and Pi session, copied byte for byte |
 | `logs/` | each session rendered as markdown |
 | `search.db` | the full-text index |
+| `agents/` | the [agents you built](../docs/agents.llms.md#your-own-agents), a folder each |
 | `config.json` | your settings |
 | `remote/` | sessions copied from your [connected computers](../docs/settings.llms.md#connected-devices) |
 | `remote-files/` | files you opened on them |

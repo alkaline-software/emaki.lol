@@ -36,6 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../docs/agents.html" rel="next">
 <link href="../assets/favicon.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -49,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-1562915e16a7bb36b6a85835f6e478fd.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-4e5abc8262f18eb598436955ffb4afcd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-a2fc31b4d8dea73f45f0bf5e3829d326.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-4e5abc8262f18eb598436955ffb4afcd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-eb695d08b3d09c105dade3c55ce2d8c7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-daeecf1c5624bb60f263ef7cf6b1225c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-eb695d08b3d09c105dade3c55ce2d8c7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -338,6 +339,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Get Started</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../docs/agents.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Agents</span></a>
+  </div>
+</li>
         <li class="px-0"><hr class="sidebar-divider hi "></li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
@@ -471,9 +478,9 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="install-the-agents" class="level3 start">
 <h3 class="anchored" data-anchor-id="install-the-agents">Install the agents</h3>
-<p>Emaki works with Claude Code, Codex and the Antigravity CLI.</p>
-<div class="start-links start-list">
-<p><a href="https://docs.claude.com/en/docs/claude-code" class="pill i-claude">Claude Code</a> <a href="https://developers.openai.com/codex/cli" class="pill i-codex">Codex</a> <a href="https://antigravity.google/docs/cli" class="pill i-antigravity">Antigravity</a></p>
+<p>Emaki works with Claude Code, Codex, the Antigravity CLI and Pi.</p>
+<div class="start-links start-marks">
+<p><a href="https://docs.claude.com/en/docs/claude-code" class="pill i-claude"><span class="name">Claude Code</span></a> <a href="https://developers.openai.com/codex/cli" class="pill i-codex"><span class="name">Codex</span></a> <a href="https://antigravity.google/docs/cli" class="pill i-antigravity"><span class="name">Antigravity</span></a> <a href="https://pi.dev/docs/latest" class="pill i-pi"><span class="name">Pi</span></a></p>
 </div>
 </section>
 <section id="git-optional" class="level3 start">
@@ -484,13 +491,13 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </section>
 </div>
-<p>The Agents page (<kbd>⌘E</kbd>) checks whether your agents and Git are installed and walks you through installing them. When an agent that doesn’t update itself has a newer version, the Agents button shows a dot and its card updates it in one click.</p>
+<p>The <a href="../docs/agents.html">Agents</a> page (<kbd>⌘E</kbd>) checks whether your agents and Git are installed and walks you through installing them.</p>
 </section>
 <section id="open-a-project" class="level2 i-folder">
 <h2 class="i-folder anchored" data-anchor-id="open-a-project">Open a project</h2>
-<p>Click <strong>Open a Project</strong> at the top of the sidebar, or press <kbd>⌘O</kbd>, and choose a folder in Emaki’s own panel, on this computer or a <a href="../docs/settings.html#connected-devices">connected one</a>. That starts a session in the folder, with a tab and a row in the sidebar. Pick an agent beside the composer and type your first prompt. To pick up an older session, find it in the sidebar: every session on this computer is listed under its project, from all three agents.</p>
+<p>Click <strong>Open a Project</strong> at the top of the sidebar, or press <kbd>⌘O</kbd>, and choose a folder in Emaki’s own panel, on this computer or a <a href="../docs/settings.html#connected-devices">connected one</a>. That starts a session in the folder, with a tab and a row in the sidebar. Pick an agent beside the composer and type your first prompt. To pick up an older session, find it in the sidebar: every session on this computer is listed under its project, whichever agent it is from.</p>
 <p>Emaki opens on its home page, with your recent projects on each of your computers. The name at the top of the sidebar, or <kbd>⌘⇧H</kbd>, goes home and back.</p>
-<p>Emaki copies every Claude Code and Antigravity session into <code>~/.alkaline/emaki/archive</code>, and keeps catching up, so a session the agent has deleted is still here. See <a href="../docs/projects.html">Projects</a>.</p>
+<p>Emaki copies every Claude Code, Antigravity and Pi session into <code>~/.alkaline/emaki/archive</code>, and keeps catching up, so a session the agent has deleted is still here. See <a href="../docs/projects.html">Projects</a>.</p>
 </section>
 <section id="layout" class="level2 i-app-window">
 <h2 class="i-app-window anchored" data-anchor-id="layout">Layout</h2>
@@ -530,7 +537,7 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><code>archive/</code></td>
-<td>every Claude Code and Antigravity session, copied byte for byte</td>
+<td>every Claude Code, Antigravity and Pi session, copied byte for byte</td>
 </tr>
 <tr class="even">
 <td><code>logs/</code></td>
@@ -541,14 +548,18 @@ ul.task-list li input[type="checkbox"] {
 <td>the full-text index</td>
 </tr>
 <tr class="even">
+<td><code>agents/</code></td>
+<td>the <a href="../docs/agents.html#your-own-agents">agents you built</a>, a folder each</td>
+</tr>
+<tr class="odd">
 <td><code>config.json</code></td>
 <td>your settings</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>remote/</code></td>
 <td>sessions copied from your <a href="../docs/settings.html#connected-devices">connected computers</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>remote-files/</code></td>
 <td>files you opened on them</td>
 </tr>
@@ -1109,6 +1120,15 @@ ul.task-list li input[type="checkbox"] {
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../docs/agents.html" class="pagination-link" aria-label="Agents">
+        <span class="nav-page-text">Agents</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">

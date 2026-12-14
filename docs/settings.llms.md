@@ -28,7 +28,7 @@ Everything Emaki asks a small model for, each a call on your account: the plain-
 
 ## New sessions
 
-Each agent’s permission mode, model and effort for a new session. The pills under the composer change them for one session ([Chats](../docs/chats.llms.md#mode-model-and-effort)).
+Each agent’s permission mode, model and effort for a new session. Pi has no permission modes. The pills under the composer change them for one session ([Chats](../docs/chats.llms.md#mode-model-and-effort)).
 
 ## Panels
 
@@ -36,7 +36,7 @@ Which side each goes on: the [Files Panel](../docs/files.llms.md) and the [Termi
 
 ## Files
 
-Whether a file opens rendered or in the raw editor, and format on save with the languages it covers, each with its own formatter.
+Whether a file opens rendered or in the raw editor, and format on save with the languages it covers, each with its own formatter. Reset puts back the folders Open a Project had pinned at first.
 
 ## Terminal
 

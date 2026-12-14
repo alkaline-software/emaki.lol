@@ -2,46 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://emaki.lol/index.html</loc>
-    <lastmod>2026-12-11T09:44:28.415Z</lastmod>
+    <lastmod>2026-12-14T09:29:27.824Z</lastmod>
   </url>
   <url>
     <loc>https://emaki.lol/docs/settings.html</loc>
-    <lastmod>2026-12-11T09:44:28.415Z</lastmod>
+    <lastmod>2026-12-14T09:29:27.824Z</lastmod>
   </url>
   <url>
     <loc>https://emaki.lol/docs/outline.html</loc>
-    <lastmod>2026-12-11T09:44:28.415Z</lastmod>
+    <lastmod>2026-12-14T09:29:27.824Z</lastmod>
   </url>
   <url>
     <loc>https://emaki.lol/docs/index.html</loc>
-    <lastmod>2026-12-11T09:44:28.415Z</lastmod>
+    <lastmod>2026-12-14T09:29:27.824Z</lastmod>
   </url>
   <url>
     <loc>https://emaki.lol/docs/chats.html</loc>
-    <lastmod>2026-12-11T09:44:28.415Z</lastmod>
-  </url>
-  <url>
-    <loc>https://emaki.lol/about.html</loc>
-    <lastmod>2026-12-11T09:44:28.392Z</lastmod>
+    <lastmod>2026-12-14T09:29:27.824Z</lastmod>
   </url>
   <url>
     <loc>https://emaki.lol/docs/agent-cli.html</loc>
-    <lastmod>2026-12-11T09:44:28.415Z</lastmod>
+    <lastmod>2026-12-14T09:29:27.823Z</lastmod>
+  </url>
+  <url>
+    <loc>https://emaki.lol/about.html</loc>
+    <lastmod>2026-12-14T09:29:27.801Z</lastmod>
+  </url>
+  <url>
+    <loc>https://emaki.lol/docs/agents.html</loc>
+    <lastmod>2026-12-14T09:29:27.824Z</lastmod>
   </url>
   <url>
     <loc>https://emaki.lol/docs/files.html</loc>
-    <lastmod>2026-12-11T09:44:28.415Z</lastmod>
+    <lastmod>2026-12-14T09:29:27.824Z</lastmod>
   </url>
   <url>
     <loc>https://emaki.lol/docs/keys.html</loc>
-    <lastmod>2026-12-11T09:44:28.415Z</lastmod>
+    <lastmod>2026-12-14T09:29:27.824Z</lastmod>
   </url>
   <url>
     <loc>https://emaki.lol/docs/projects.html</loc>
-    <lastmod>2026-12-11T09:44:28.415Z</lastmod>
+    <lastmod>2026-12-14T09:29:27.824Z</lastmod>
   </url>
   <url>
     <loc>https://emaki.lol/docs/terminal.html</loc>
-    <lastmod>2026-12-11T09:44:28.415Z</lastmod>
+    <lastmod>2026-12-14T09:29:27.824Z</lastmod>
   </url>
 </urlset>
