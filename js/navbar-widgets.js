@@ -130,6 +130,7 @@
     var dropdown = widget.querySelector(".gh-dropdown");
 
     function setOpen(open) {
+      if (open === widget.classList.contains("gh-widget-open")) return;
       trigger.setAttribute("aria-expanded", String(open));
       dropdown.setAttribute("aria-hidden", String(!open));
       widget.classList.toggle("gh-widget-open", open);

@@ -49,8 +49,11 @@
 
   var SVGNS = "http://www.w3.org/2000/svg";
 
+  // Writes what differs from the last frame and nothing else: an attribute
+  // set to what it was still costs a layout and a repaint.
   function attrs(el, map) {
-    for (var k in map) el.setAttribute(k, map[k]);
+    var was = el._was || (el._was = {});
+    for (var k in map) if (was[k] !== map[k]) { was[k] = map[k]; el.setAttribute(k, map[k]); }
   }
 
   // Three sides of an axle's end, open where the roll is: the corners away
@@ -73,19 +76,28 @@
   }
 
   // The paper wound on a roll, seen as its turns: a line a turn, counted in
-  // from the sheet, the last one fading as its room goes.
-  function windTurns(from, to) {
+  // from the sheet, the last one fading as its room goes. The lines are
+  // made once, the first time a turn is needed, and kept: one with no turn
+  // to show is hidden.
+  var lines = [];
+  function windTurns(from, to, n) {
     var room = Math.abs(to - from);
     var way = Math.sign(to - from);
     for (var at = 6; at < room - 4; at += 5) {
-      var line = document.createElementNS(SVGNS, "line");
+      var line = lines[n];
+      if (!line) {
+        line = lines[n] = document.createElementNS(SVGNS, "line");
+        turns.appendChild(line);
+      }
+      n++;
       var x = from + way * at;
       attrs(line, {
+        visibility: "visible",
         x1: x, y1: SHEET_Y + 3, x2: x, y2: SHEET_Y + SHEET_H - 3,
         "stroke-opacity": 0.3 * Math.min(1, Math.max(0, (room - 4 - at) / 5))
       });
-      turns.appendChild(line);
     }
+    return n;
   }
 
   // Where the figure stands for a given wind and lift.
@@ -101,10 +113,9 @@
     attrs(clip, { x: sheetX, width: sheetW });
 
     layers.forEach(function (l) {
-      l.el.setAttribute(
-        "transform",
-        "translate(" + ((W - STRIP) / 2 - wind * RANGE * l.depth) + " " + SHEET_Y + ")"
-      );
+      attrs(l.el, {
+        transform: "translate(" + ((W - STRIP) / 2 - wind * RANGE * l.depth) + " " + SHEET_Y + ")"
+      });
     });
 
     // The sun rises and sinks a little with the pointer.
@@ -124,14 +135,13 @@
     });
 
     var lx = LEFT_X + leftW / 2, rx = rightX + rightW / 2;
-    knobs.lt.setAttribute("d", knobPath(lx - 3 + SW / 2, lx + 3 - SW / 2, true));
-    knobs.lb.setAttribute("d", knobPath(lx - 3 + SW / 2, lx + 3 - SW / 2, false));
-    knobs.rt.setAttribute("d", knobPath(rx - 3 + SW / 2, rx + 3 - SW / 2, true));
-    knobs.rb.setAttribute("d", knobPath(rx - 3 + SW / 2, rx + 3 - SW / 2, false));
+    attrs(knobs.lt, { d: knobPath(lx - 3 + SW / 2, lx + 3 - SW / 2, true) });
+    attrs(knobs.lb, { d: knobPath(lx - 3 + SW / 2, lx + 3 - SW / 2, false) });
+    attrs(knobs.rt, { d: knobPath(rx - 3 + SW / 2, rx + 3 - SW / 2, true) });
+    attrs(knobs.rb, { d: knobPath(rx - 3 + SW / 2, rx + 3 - SW / 2, false) });
 
-    while (turns.firstChild) turns.removeChild(turns.firstChild);
-    windTurns(sheetX, LEFT_X);
-    windTurns(rightX, rightX + rightW);
+    var n = windTurns(rightX, rightX + rightW, windTurns(sheetX, LEFT_X, 0));
+    for (; n < lines.length; n++) attrs(lines[n], { visibility: "hidden" });
   }
 
   draw(0, 0);
@@ -194,17 +204,22 @@
   }
 
   // Without a pointer to answer, the scroll winds slowly on its own, so the
-  // figure is not a still frame on a phone.
+  // figure is not a still frame on a phone. It winds while it is on screen,
+  // and goes on from where it was when it comes back.
   function autoDrift() {
-    var started = null;
+    var gone = 0, before = null;
     drift = function (now) {
-      if (started === null) started = now;
-      var t = (now - started) / 26000;          // a turn each 26 seconds
-      wind = 0.6 * Math.sin(t * 2 * Math.PI);
+      if (before !== null) gone += Math.min(now - before, 100);
+      before = now;
+      wind = 0.6 * Math.sin(gone / 26000 * 2 * Math.PI);   // a turn each 26 seconds
       draw(wind, 0);
-      window.requestAnimationFrame(drift);
+      frame = window.requestAnimationFrame(drift);
     };
-    window.requestAnimationFrame(drift);
+    new IntersectionObserver(function (es) {
+      if (frame !== null) window.cancelAnimationFrame(frame);
+      before = null;
+      frame = es[es.length - 1].isIntersecting ? window.requestAnimationFrame(drift) : null;
+    }).observe(fig);
   }
 
   // At rest and left there: no pointer listeners, no loop.

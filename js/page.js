@@ -98,6 +98,7 @@
       }
     }
     function setOpen(open) {
+      if (open === box.classList.contains("dl-open")) return;
       box.classList.toggle("dl-open", open);
       (ask ? main : more).setAttribute("aria-expanded", String(open));
     }
