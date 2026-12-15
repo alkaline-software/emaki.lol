@@ -1,6 +1,7 @@
 // What a page does once it is drawn: names this computer's installer on
 // each download, the landing page's and Get Started's, makes the figure of a part's card a way to the part's page,
-// lets the landing page's bands rise into view, and carries the
+// lets the landing page's bands rise into view, takes the way back to the
+// top out of the page's words, and carries the
 // docs pages' way to the page before and after across the menu's groups.
 // Everything here is an addition over a page that reads whole without it.
 (function () {
@@ -198,8 +199,15 @@
     fill(".nav-page-next", links[at + 1], "next");
   }
 
+  // Quarto puts the button in the page's words, and it is fixed to the window. Safari makes a layer of what is fixed, and lifts the whole page into one with it, each time the button comes and goes as the reader scrolls. At the body's end it is lifted alone.
+  function toTop() {
+    var button = document.getElementById("quarto-back-to-top");
+    if (button) document.body.appendChild(button);
+  }
+
   function init() {
     download();
+    toTop();
     cardLinks();
     rise();
     walk();
