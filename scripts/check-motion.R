@@ -3,6 +3,10 @@
 # at rest, then goes over everything that answers a pointer or a press, and
 # says what breaks a rule:
 #
+#   kept    a layer is kept inside the page (`will-change`, or something fixed
+#           to the window), which in Safari lifts the whole page into another
+#   jumps   a rule sets `opacity` or `transform` itself on what fades or moves by
+#           a number (`--fade`, `--shift`, `--turn`), so it changes at once
 #   rest    a frame is asked for, or an attribute written, with nothing moving
 #   same    an attribute is written with the value it has
 #   made    an element is made while a thing moves
@@ -53,6 +57,33 @@ WATCH <- "(() => {
     M.moved = Math.max(M.moved, places.size);
   }).observe(document, { childList: true, subtree: true });
   window.__clear = () => { M.raf = M.writes = M.moved = 0; M.same = {}; M.made = {}; };
+})()"
+
+# What keeps a layer inside the page, its marks before and after it too.
+KEPT <- "[...new Set([...document.querySelectorAll('#quarto-content main, #quarto-content main *')].flatMap((e) => ['', '::before', '::after'].filter((p) => {
+  const s = getComputedStyle(e, p || null);
+  return s.willChange !== 'auto' || (!p && s.position === 'fixed');
+}).map((p) => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + [...e.classList].map((c) => '.' + c).join('') + p)))].join(', ')"
+
+# A thing that moves by a number, and a rule elsewhere that sets the property
+# the number is read by, a state's most often.
+JUMPS <- "(() => {
+  const rules = [], out = new Set();
+  const walk = (list) => { for (const r of list) { if (r.selectorText) rules.push(r); else if (r.cssRules) walk(r.cssRules); } };
+  for (const s of document.styleSheets) try { walk(s.cssRules); } catch (e) {}
+  const mark = (s) => (s.match(/::?(before|after)/) || [''])[0].replace(/^:+/, '');
+  const bare = (s) => s.replace(/::?(before|after)/g, '').replace(/:(hover|active|focus-visible|focus-within|focus|visited)/g, '') || '*';
+  const all = (s) => { try { return document.querySelectorAll(s); } catch (e) { return []; } };
+  const is = (e, s) => { try { return e.matches(s); } catch (x) { return false; } };
+  for (const r of rules) {
+    const by = r.style.transitionProperty + ' ' + r.style.transition;
+    const reads = [['opacity', /--fade/], ['transform', /--shift|--turn/]].filter(([, n]) => n.test(by));
+    if (reads.length) for (const e of all(bare(r.selectorText))) for (const q of rules) for (const [p] of reads) {
+      const v = q.style[p];
+      if (v && !v.includes('var(--') && mark(q.selectorText) === mark(r.selectorText) && is(e, bare(q.selectorText))) out.add(q.selectorText + ' { ' + p + ' }');
+    }
+  }
+  return [...out].join(', ');
 })()"
 
 # One of each kind of thing that answers the pointer, by its classes; the
@@ -109,6 +140,10 @@ for (page in pages) {
   js("__clear()")
   pass(800)
   m <- json("__m")
+  kept <- js(KEPT)
+  if (nzchar(kept)) say(page, "at rest", "kept", kept)
+  jumps <- js(JUMPS)
+  if (nzchar(jumps)) say(page, "in the sheet", "jumps", jumps)
   if (m$raf || m$writes) say(page, "at rest", "rest", sprintf("%d frames, %d writes", m$raf, m$writes))
 
   for (i in seq_len(js(sprintf(FIND, jsonlite::toJSON(done)))) - 1) {

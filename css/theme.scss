@@ -388,20 +388,24 @@ $tile: 30px;
 $tile-glyph: 16px;
 $nav-h: 56px;  // pingfan.org's
 
+// What fades, shifts or turns under the pointer or a press has the
+// transition on one of these numbers, and its `opacity` or `transform` reads
+// it. A transition of `opacity` or `transform` itself has the browser lift
+// the thing, and all drawn over it, into layers as it begins and drop them at
+// its end; a number is only drawn again where it shows (AGENTS.md, Motion).
+@property --fade { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --shift { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
 // Every link in the frame, the navbar's and the footer's, rests a little
 // quiet and comes to full under the pointer. The tiles and pills are
 // buttons and keep their fill.
-//
-// What fades or moves under the pointer or a press is a layer from the
-// start (`will-change`), here and everywhere in this sheet: left to itself
-// the browser makes the layer as the motion begins and drops it at its end,
-// redrawing the thing and what it lies over both times (AGENTS.md, Motion).
 $frame-dim: 0.88;
 @mixin frame-link {
-  opacity: $frame-dim;
-  transition: opacity 160ms var(--ease);
-  will-change: opacity;
-  &:hover, &:focus-visible { opacity: 1; }
+  --fade: #{$frame-dim};
+  opacity: var(--fade);
+  transition: --fade 160ms var(--ease);
+  &:hover, &:focus-visible { --fade: 1; }
 }
 
 // The frame, graphite with the accent's hue in both appearances, and on it four things, as
@@ -420,7 +424,7 @@ $frame-dim: 0.88;
   }
   .navbar-brand { padding-top: 0; padding-bottom: 0; @include frame-link; }
   // The icon and the name are two links home, so they light as one.
-  .navbar-brand-container:hover .navbar-brand { opacity: 1; }
+  .navbar-brand-container:hover .navbar-brand { --fade: 1; }
 
   .navbar-title, .navbar-nav .nav-link, .navbar-brand, .aa-DetachedSearchButton, .bi {
     color: var(--paper) !important;
@@ -444,7 +448,7 @@ $frame-dim: 0.88;
     padding: 0.5rem 0.65rem;
     @include frame-link;
 
-    &.active { opacity: 1; }
+    &.active { --fade: 1; }
   }
 
   // The version: the app's latest, in the code face, a step smaller.
@@ -642,9 +646,9 @@ body.quarto-dark #navbar-widgets .quarto-color-scheme-toggle .bi::before {
 .gh-dropdown-arrow {
   margin-left: 2px;
   opacity: 0.7;
-  transition: transform 240ms var(--ease);
-  will-change: transform;
-  .gh-widget-open & { transform: rotate(180deg); }
+  transform: rotate(var(--turn));
+  transition: --turn 240ms var(--ease);
+  .gh-widget-open & { --turn: 180deg; }
 }
 
 .gh-dropdown {
@@ -656,19 +660,20 @@ body.quarto-dark #navbar-widgets .quarto-color-scheme-toggle .bi::before {
   border: 1px solid var(--pop-border);
   border-radius: 10px;
   box-shadow: var(--shadow-float);
-  opacity: 0;
+  --fade: 0;
+  --shift: -6px;
+  opacity: var(--fade);
   visibility: hidden;
-  transform: translateY(-6px);
-  transition: opacity 240ms var(--ease), transform 240ms var(--ease), visibility 0s linear 240ms;
-  will-change: opacity, transform;
+  transform: translateY(var(--shift));
+  transition: --fade 240ms var(--ease), --shift 240ms var(--ease), visibility 0s linear 240ms;
   z-index: 1000;
   overflow: hidden;
   padding: 4px;
 
   .gh-widget-open & {
-    opacity: 1;
+    --fade: 1;
+    --shift: 0px;
     visibility: visible;
-    transform: translateY(0);
     transition-delay: 0s;
   }
 }
@@ -873,7 +878,6 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
 // draws them: a muted track, the choice on a raised plate, a switch that
 // fills with the accent, the chosen face washed. A control under the
 // pointer darkens; one that takes no click now (a switch is off) is dimmed.
-@property --emk-dim { syntax: "<number>"; inherits: false; initial-value: 1; }
 .fig.settings-fig { max-width: 38rem; margin: 1.25rem auto 2rem; }
 // On the landing page, under its band, within the page's column.
 .band + .fig.settings-fig { max-width: min(38rem, var(--w-page)); margin-bottom: 0; }
@@ -902,8 +906,8 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
   .emk-text.emk-row { fill: var(--ink); }
   .emk-text.emk-aa-sans { font-family: var(--font-ui); font-weight: 400; fill: var(--ink); }
   .dot.emk-avatar { fill: color-mix(in oklab, var(--accent) 35%, var(--hl-plate)); stroke: none; }
-  .emk-ctl { opacity: var(--emk-dim); transition: --emk-dim 200ms var(--ease); }
-  .emk-off { --emk-dim: 0.4; }
+  .emk-ctl { opacity: var(--fade); transition: --fade 200ms var(--ease); }
+  .emk-off { --fade: 0.4; }
   .emk-hov :is(.emk-track, .emk-field) { fill: color-mix(in oklab, var(--ink) 14%, transparent); }
   .emk-hov :is(.emk-btnline, .emk-boxline, .emk-tileline) { stroke: var(--hl-edge); }
   // Shortcuts: a key on its cap, in the chrome's face as the page's own caps are, and the field a command
@@ -1410,15 +1414,13 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
   &::before {
     @include glyph(0.9rem);
     --icon: url("assets/icons/chevron-right.svg");
-    transform: rotate(90deg);
-    transition: transform 240ms var(--ease);
-    will-change: transform;
-    position: relative;
-    z-index: 2;  // drawn after the page: a browser takes what turns to cross all that is drawn later
+    --turn: 90deg;
+    transform: rotate(var(--turn));
+    transition: --turn 240ms var(--ease);
   }
   &:hover { background: var(--accent); }
   &:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .dl-open &::before { transform: rotate(-90deg); }
+  .dl-open &::before { --turn: -90deg; }
 }
 // On Linux the pill is the menu (js/page.js): one round pill, its chevron after the word, at the far end where the pill fills a row, and no segment.
 .dl-ask {
@@ -1428,13 +1430,11 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
     @include glyph(0.9rem);
     --icon: url("assets/icons/chevron-right.svg");
     margin-left: auto;
-    transform: rotate(90deg);
-    transition: transform 240ms var(--ease);
-    will-change: transform;
-    position: relative;
-    z-index: 2;  // drawn after the page: a browser takes what turns to cross all that is drawn later
+    --turn: 90deg;
+    transform: rotate(var(--turn));
+    transition: --turn 240ms var(--ease);
   }
-  &.dl-open .dl-main::after { transform: rotate(-90deg); }
+  &.dl-open .dl-main::after { --turn: -90deg; }
 }
 .dl-menu {
   position: absolute;
@@ -1450,18 +1450,19 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
   border: 1px solid var(--pop-border);
   border-radius: 12px;
   box-shadow: var(--shadow-float);
-  opacity: 0;
+  --fade: 0;
+  --shift: -6px;
+  opacity: var(--fade);
   visibility: hidden;
-  transform: translateY(-6px);
-  transition: opacity 240ms var(--ease), transform 240ms var(--ease), visibility 0s linear 240ms;
-  will-change: opacity, transform;
+  transform: translateY(var(--shift));
+  transition: --fade 240ms var(--ease), --shift 240ms var(--ease), visibility 0s linear 240ms;
   z-index: 1000;
   text-align: left;
 
   .dl-open & {
-    opacity: 1;
+    --fade: 1;
+    --shift: 0px;
     visibility: visible;
-    transform: none;
     transition-delay: 0s;
   }
 
@@ -1747,26 +1748,12 @@ body { overflow-x: clip; }
   // words stay on one line, a little closer to the pill's edge than a
   // pill's own, so "GitHub" fits its half of the narrowest step whole.
   .pill { white-space: nowrap; padding: 0 0.6rem; }
-  // Under the pointer a second ring fades in over the button's own. It and
-  // the names below are layers from the start (`will-change`), so crossing
-  // the row only changes their opacity: nothing is drawn again, and Safari
-  // has no layer to make and drop, which blinked the marks.
+  // Under the pointer its ring alone darkens.
   .pill {
     position: relative;
-    &:hover { background: transparent; border-color: var(--border-2); }
+    transition: background 160ms var(--ease), border-color 280ms var(--ease-soft);
+    &:hover { background: transparent; border-color: var(--muted); }
     &:active { background: var(--panel-2); }
-    &::after {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      border: 1px solid var(--muted);
-      border-radius: inherit;
-      opacity: 0;
-      transition: opacity 280ms var(--ease-soft);
-      will-change: opacity;
-      pointer-events: none;
-    }
-    &:hover::after { opacity: 1; }
   }
   // The agents are one row of four at every width, each its mark alone on
   // a pill as tall as the other steps', since the line over them names them
@@ -1792,15 +1779,16 @@ body { overflow-x: clip; }
       box-shadow: var(--shadow-float);
       font-size: 0.8rem;
       line-height: 1.2;
-      opacity: 0;
-      transform: translate(-50%, -4px);
-      transition: opacity 200ms var(--ease-soft), transform 200ms var(--ease-soft);
-      will-change: opacity, transform;
+      --fade: 0;
+      --shift: -4px;
+      opacity: var(--fade);
+      transform: translate(-50%, var(--shift));
+      transition: --fade 200ms var(--ease-soft), --shift 200ms var(--ease-soft);
       pointer-events: none;
     }
     .pill:is(:hover, :focus-visible) .name {
-      opacity: 1;
-      transform: translate(-50%, 0);
+      --fade: 1;
+      --shift: 0px;
       transition-duration: 280ms;
       transition-delay: 160ms;
     }
