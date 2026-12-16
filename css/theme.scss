@@ -2170,7 +2170,7 @@ main.content .types li + li { margin-top: 0; }
 // is pingfan.org's, 2.25rem on its 17px root, given in pixels so it holds
 // where this root steps to 16.
 $footer-h: 38.25px;
-// The three marks are one height of ink, 18 px, whatever room their images leave round it, and the two at the ends stand as far from the window's edge as from the footer's top and bottom: 10.125 px. A mark's box is its ink's height over the share of the box its ink takes (the Emaki icon and the GitHub mark 0.82 each, the studio's tile all of it).
+// The three marks are one height of ink, 18 px, whatever room their images leave round it, and the two at the ends stand as far from the window's edge as from the footer's top and bottom: 10.125 px. A mark's box is its ink's height over the share of the box its ink takes (the Emaki icon 0.82, the studio's tile all of it); the GitHub mark keeps its own size.
 $foot-ink: 18px;
 $foot-edge: calc((#{$footer-h} - #{$foot-ink}) / 2);
 footer.footer .nav-footer { padding-left: $foot-edge; padding-right: $foot-edge; }
@@ -2276,11 +2276,11 @@ body { padding-bottom: $footer-h; }
   justify-content: center;
   width: 28px;
   height: 28px;
-  // The box is wider than the mark, for a finger; it reaches past the footer's edge so the mark's own right side, 2.86 px inside its glyph's box, meets the edge's line.
-  margin-right: -5.86px;
+  // The mark stays its first size, 1.1rem: at the tiles' height it looked the larger, the tiles' own edges and grounds taking room the bare mark fills. The box is wider than the mark, for a finger; it reaches past the footer's edge so the mark's own right side, 0.13 of its glyph's box inside it, meets the edge's line.
+  margin-right: calc(1.1rem * 0.37 - 14px);
   @include frame-link;
 
-  &::before { @include glyph(22px); }
+  &::before { @include glyph(1.1rem); }
 }
 
 /* ---- Motion ---- */
