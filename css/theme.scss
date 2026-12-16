@@ -351,13 +351,16 @@ main h2 :is(kbd, .kbd) { vertical-align: 0.2em; }
 #title-block-header.quarto-title-block:empty { display: none; }
 
 // The content comes in over a moment; the toolkit's pages fade in too.
+// The fill is `backwards` alone: a fade that fills forwards stays on the
+// page once it ends, and Safari keeps the whole page a layer for it until
+// the first hover drops it, which redraws the page and blinks its buttons.
 @keyframes page-in {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
 #quarto-content {
-  animation: page-in 400ms var(--ease) both;
+  animation: page-in 400ms var(--ease) backwards;
 }
 
 /* ---- The chrome's face ---- */

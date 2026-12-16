@@ -3,8 +3,9 @@
 # at rest, then goes over everything that answers a pointer or a press, and
 # says what breaks a rule:
 #
-#   kept    a layer is kept inside the page (`will-change`, or something fixed
-#           to the window), which in Safari lifts the whole page into another
+#   kept    a layer is kept inside the page (`will-change`, something fixed
+#           to the window, or a motion ended that holds its last frame), which
+#           in Safari lifts the whole page into another
 #   jumps   a rule sets `opacity` or `transform` itself on what fades or moves by
 #           a number (`--fade`, `--shift`, `--turn`), so it changes at once
 #   rest    a frame is asked for, or an attribute written, with nothing moving
@@ -59,11 +60,13 @@ WATCH <- "(() => {
   window.__clear = () => { M.raf = M.writes = M.moved = 0; M.same = {}; M.made = {}; };
 })()"
 
-# What keeps a layer inside the page, its marks before and after it too.
-KEPT <- "[...new Set([...document.querySelectorAll('#quarto-content main, #quarto-content main *')].flatMap((e) => ['', '::before', '::after'].filter((p) => {
+# What keeps a layer inside the page, its marks before and after it too, and
+# a motion that has ended and still holds its last frame (a fill forwards).
+KEPT <- "[...new Set([...[...document.querySelectorAll('#quarto-content main, #quarto-content main *')].flatMap((e) => ['', '::before', '::after'].filter((p) => {
   const s = getComputedStyle(e, p || null);
   return s.willChange !== 'auto' || (!p && s.position === 'fixed');
-}).map((p) => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + [...e.classList].map((c) => '.' + c).join('') + p)))].join(', ')"
+}).map((p) => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + [...e.classList].map((c) => '.' + c).join('') + p)),
+  ...document.getAnimations().filter((a) => a.playState === 'finished').map((a) => (a.animationName || a.transitionProperty) + ' held on ' + (a.effect.target.id ? '#' + a.effect.target.id : a.effect.target.tagName.toLowerCase()))])].join(', ')"
 
 # A thing that moves by a number, and a rule elsewhere that sets the property
 # the number is read by, a state's most often.
