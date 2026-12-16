@@ -31,7 +31,7 @@ website:
   page-footer:
     left: "<a class='foot-org' href='https://github.com/alkaline-software'><span><span class='foot-long'>©&nbsp;2026 </span>Alkaline<span class='foot-long'> Software</span></span></a>"
     center: "<a class='foot-brand' href='/'>Emaki</a>"
-    right: "<a class='foot-github i-github' href='https://github.com/alkaline-software/emaki' aria-label='Emaki on GitHub'></a>"
+    right: "<a class='foot-github' href='https://github.com/alkaline-software/emaki' aria-label='Emaki on GitHub'>GitHub</a>"
 
   # Four things, as Kaku's has them: the name, which is the way home; the
   # version, which js/navbar-widgets.js reads from the app's latest release

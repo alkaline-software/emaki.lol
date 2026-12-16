@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GitHub Tile</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1280px; padding: 40px;
+    background: #f3f2f0; color: #1c1c1e;
+    font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+  }
+  h1 { font-size: 22px; font-weight: 700; margin-bottom: 24px; }
+  .card {
+    background: #fff; border: 1px solid #e4e2de; border-radius: 16px;
+    padding: 36px 44px; margin-bottom: 22px;
+    display: flex; align-items: center; gap: 56px;
+  }
+  .card h2 { font-size: 18px; font-weight: 700; margin-bottom: 14px; }
+  .card p { font-size: 14px; color: #5c5c62; margin-bottom: 22px; line-height: 1.5; max-width: 760px; }
+  .sizes { display: flex; align-items: flex-end; gap: 30px; }
+  .sizes figure { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .sizes figcaption { font-size: 12px; color: #5c5c62; }
+  canvas, img { display: block; }
+  .foot {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 393px; height: 38.25px; padding: 0 10.125px;
+    background: #333950; color: #F3F1EA; font: 12px "Source Serif 4", Georgia, serif;
+  }
+  .foot span { display: inline-flex; align-items: center; gap: 8px; }
+  .foot .tile { width: 18px; height: 18px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<h1>GitHub Tile</h1>
+<div class="card">
+  <canvas id="big"></canvas>
+  <div>
+    <h2>GitHub's mark in orchid</h2>
+    <p>The footer's link to the source: GitHub's own mark, solid, in orchid, the color Emaki's Agents page gives GitHub, on the studio's cream with a fifth of orchid in it, as every studio icon mixes its ground. A full square, as the studio's tile is, rounded by the page. Chosen from ten treatments (a navy edge, a white cat, a face, a navy cat, a navy stone, shading, a coin, a star, the plain cream): the plain mark read best at 18 px.</p>
+    <div class="sizes" id="sizes"></div>
+  </div>
+</div>
+<div class="card">
+  <div>
+    <h2>In the footer</h2>
+    <p>At 18 px on the frame, beside the studio's tile.</p>
+    <div class="foot">
+      <span><img class="tile" src="../../assets/team/alkaline.png" alt="">Alkaline</span>
+      <span style="font-family: Optima, serif; font-size: 16px; color: #A9B6F0">Emaki</span>
+      <span>GitHub<canvas class="tile" id="foot"></canvas></span>
+    </div>
+  </div>
+</div>
+
+<script>
+// The tile is drawn in a 100-unit box, filling it to its corners (the studio's
+// tile on the site is a full square too, and the page rounds it).
+//
+// ORCHID is the color Emaki gives GitHub (the agent's accent, `orchid` in the
+// app's look::ACCENTS: #845293 light, #C498D2 dark). The ground is the
+// studio's cream with a fifth of it in it, as every studio icon mixes its
+// ground (alkaline/standards, docs/design.md, The app icon).
+const ORCHID = '#845293', ORCHID_LIGHT = '#845293', ORCHID_DARK = '#C498D2';
+const CREAM = ['#fdf8ee', '#f1e4d0'];   // top left to bottom right
+
+// Each end of the cream mixed with the mean of the accent's two base shades,
+// 16% at the top left and 24% at the bottom right.
+function ground(light = ORCHID_LIGHT, dark = ORCHID_DARK) {
+  const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  const hex = c => '#' + c.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+  const [l, d] = [rgb(light), rgb(dark)];
+  const accent = l.map((v, i) => (v + d[i]) / 2);
+  const mix = (base, t) => hex(rgb(base).map((v, i) => v + (accent[i] - v) * t));
+  return [mix(CREAM[0], 0.16), mix(CREAM[1], 0.24)];
+}
+
+// GitHub's mark on its 24 grid (Simple Icons, CC0): the disc with the cat
+// cut out of it, its center at (12, 12.297).
+const MARK = 'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12';
+
+// The mark takes seven tenths of the box, as the studio's mark takes its tile.
+const SCALE = 2.9;
+
+function glyph(ctx) {
+  ctx.save();
+  ctx.translate(50, 50); ctx.scale(SCALE, SCALE); ctx.translate(-12, -12.297);
+  ctx.fillStyle = ORCHID; ctx.fill(new Path2D(MARK));
+  ctx.restore();
+}
+
+// Diagonal gradient computed per pixel. A canvas gradient fill is dithered by
+// the browser, and that noise makes the PNG about ten times larger.
+function gradientCanvas(size, [from, to]) {
+  const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  const a = rgb(from), b = rgb(to);
+  const c = document.createElement('canvas');
+  c.width = size; c.height = size;
+  const ctx = c.getContext('2d');
+  const img = ctx.createImageData(size, size);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const t = (x + y + 1) / (2 * size), i = (y * size + x) * 4;
+      for (let k = 0; k < 3; k++) img.data[i + k] = Math.round(a[k] + (b[k] - a[k]) * t);
+      img.data[i + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  return c;
+}
+
+// Each size is drawn on its own pixels.
+function drawTile(canvas, px) {
+  canvas.width = px; canvas.height = px;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(gradientCanvas(px, ground()), 0, 0);
+  ctx.scale(px / 100, px / 100);
+  glyph(ctx);
+}
+
+function show(canvas, css) {
+  drawTile(canvas, Math.round(css * (window.devicePixelRatio || 1)));
+  canvas.style.width = css + 'px'; canvas.style.height = css + 'px';
+  return canvas;
+}
+
+show(document.getElementById('big'), 280);
+for (const n of [128, 64, 32, 18]) {
+  const f = document.createElement('figure');
+  f.appendChild(show(document.createElement('canvas'), n));
+  const cap = document.createElement('figcaption'); cap.textContent = String(n);
+  f.appendChild(cap);
+  document.getElementById('sizes').appendChild(f);
+}
+show(document.getElementById('foot'), 18);
+
+// The PNG as a data URL, for render.swift. The second argument is the
+// renderer's body; the tile has only the full square.
+window.exportIcon = (px = 256) => {
+  const c = document.createElement('canvas');
+  drawTile(c, px);
+  return c.toDataURL('image/png');
+};
+</script>
+</body>
+</html>

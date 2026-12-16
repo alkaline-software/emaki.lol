@@ -65,9 +65,10 @@ js/figures.js             Hairline's engine, Emaki's six parts, the layout (also
 assets/icons/             the app's Tabler icons, drawn through CSS masks
 assets/catppuccin/        the app's Catppuccin icons for the kinds of file on the Files Panel page, and their license
 assets/team/              the studio's mark and the makers' pictures, for the About page
-assets/                   the app icon and favicon
+assets/                   the app icon and favicon; github.png, the footer's GitHub tile, made by scripts/icon/
 docs/design.md            the standard; not a page of the site (only `*.qmd` under docs/ render)
 scripts/figures/          entry.js names the figures; emaki/ draws the app's six parts (window.js), the layout (layout.js), the settings' sections (settings.js), the Agents page (agents.js), the composer's foot (composer.js) and the shift's IDE (ide.js) on Hairline's core; write.js is how a frame writes to the page (Motion); build.sh writes js/figures.js
+scripts/icon/             github.html draws the footer's GitHub tile (GitHub's mark in orchid on the studio's ground); make-icon.R writes assets/github.png through render.swift, the app's icon renderer (a Mac)
 scripts/check-motion.R    finds what a motion makes, moves or writes for nothing (Motion)
 .github/workflows/publish.yml  render on every push and PR; publish from main
 ```
