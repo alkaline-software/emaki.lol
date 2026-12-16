@@ -441,6 +441,9 @@ $frame-dim: 0.88;
     font-weight: 400;
     letter-spacing: 0.01em;
     color: var(--accent-on-frame) !important;
+    // Its letters sit high in their line box: lowered, the middle of their ink (the cap's top to the baseline) meets the icon's middle, the bar's.
+    position: relative;
+    top: 0.13em;
   }
 
   .navbar-nav { align-items: center; }
@@ -471,6 +474,8 @@ $frame-dim: 0.88;
     margin: calc(#{$tile} * -40 / 432) 0;
     border-radius: 0;
   }
+  // Quarto's link round the icon is a tile high and clips what passes it.
+  .navbar-brand-logo { overflow: visible; }
 
   // The menu button is a tile as the widgets at the right are, 34 square
   // with the frame's soft fill, hairline and 8 px corners, so the bar's
@@ -2165,6 +2170,10 @@ main.content .types li + li { margin-top: 0; }
 // is pingfan.org's, 2.25rem on its 17px root, given in pixels so it holds
 // where this root steps to 16.
 $footer-h: 38.25px;
+// The three marks are one height of ink, 18 px, whatever room their images leave round it, and the two at the ends stand as far from the window's edge as from the footer's top and bottom: 10.125 px. A mark's box is its ink's height over the share of the box its ink takes (the Emaki icon and the GitHub mark 0.82 each, the studio's tile all of it).
+$foot-ink: 18px;
+$foot-edge: calc((#{$footer-h} - #{$foot-ink}) / 2);
+footer.footer .nav-footer { padding-left: $foot-edge; padding-right: $foot-edge; }
 
 body { padding-bottom: $footer-h; }
 #quarto-back-to-top { bottom: calc(#{$footer-h} + 1rem) !important; }
@@ -2230,8 +2239,8 @@ body { padding-bottom: $footer-h; }
   &::before {
     content: "";
     flex: none;
-    width: 1.3rem;
-    height: 1.3rem;
+    width: $foot-ink;
+    height: $foot-ink;
     border-radius: 4px;
     background: url("assets/team/alkaline.png") center / contain no-repeat;
   }
@@ -2253,8 +2262,8 @@ body { padding-bottom: $footer-h; }
   &::before {
     content: "";
     display: block;
-    width: 1.25rem;
-    height: 1.25rem;
+    width: 22px;
+    height: 22px;
     border-radius: 4px;
     background: url("assets/emaki-icon.png") center / contain no-repeat;
   }
@@ -2265,11 +2274,13 @@ body { padding-bottom: $footer-h; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 28px;
+  height: 28px;
+  // The box is wider than the mark, for a finger; it reaches past the footer's edge so the mark's own right side, 2.86 px inside its glyph's box, meets the edge's line.
+  margin-right: -5.86px;
   @include frame-link;
 
-  &::before { @include glyph(1.1rem); }
+  &::before { @include glyph(22px); }
 }
 
 /* ---- Motion ---- */
@@ -2319,9 +2330,8 @@ html.js-rise .cards.rise.in > .card {
   .hero { padding-top: 0.75rem; }
   .hero-lede { font-size: 1.15rem; }
   .person { grid-template-columns: 2.75rem 1fr; column-gap: 0.85rem; }
-  // The two ends are marks: the studio's logo at the left, in a box the GitHub mark's size, as the mark stands at the right. The copyright's words stay for a screen reader.
-  .foot-org { width: 1.75rem; justify-content: center; }
-  .foot-org > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  footer.footer .nav-footer { font-size: 0.75rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+  // The studio's short name beside its logo, Alkaline; the rest of the copyright stays for a screen reader.
+  .foot-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  footer.footer .nav-footer { font-size: 0.75rem; }
   .person img { width: 2.75rem; height: 2.75rem; }
 }
