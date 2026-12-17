@@ -901,6 +901,7 @@ const SECTIONS = {
     let format = true;
     pn.card([
       [RH2, "Open files as", "For supported files.", (yc) => choice(g, C0, R, yc, ["Rendered", "Raw"], 0)],
+      [RH, "File browser", null, (yc) => choice(g, C0, R, yc, ["Built-in", "System"], 0)],
       // Dimmed, as the app's is while the pinned folders are the ones it began with.
       [RH, "Folders pinned in Open a Project", null, (yc) => { const c = button(g, R - 30, R, yc, "Reset"); c.live = () => false; return c; }],
     ]);
