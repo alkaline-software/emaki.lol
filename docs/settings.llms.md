@@ -36,7 +36,7 @@ Which side each goes on: the [Files Panel](../docs/files.llms.md) and the [Termi
 
 ## Files
 
-Whether a file opens rendered or in the raw editor, and format on save with the languages it covers, each with its own formatter. Reset puts back the folders Open a Project had pinned at first.
+Whether a file opens rendered or in the raw editor, whether Open a Project uses Emaki’s panel or, on your own computer, the system’s dialog, and format on save with the languages it covers, each with its own formatter. Reset puts back the folders Open a Project had pinned at first.
 
 ## Terminal
 
