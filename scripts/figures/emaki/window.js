@@ -1,6 +1,7 @@
-import { Cam, clamp, fit, lerp, open, poly, prism, proj, rad, rings, rrect } from "hairline/core/iso.ts";
+import { Cam, clamp, fit, lerp, open, poly, prism, proj, rad, rrect } from "hairline/core/iso.ts";
 import { spring, stepS } from "hairline/core/motion.ts";
 import { disposer, mk, pointer, register } from "hairline/core/stage.ts";
+import { ICONS, PAGES } from "./icons.js";
 import { attr } from "./write.js";
 
 /**
@@ -113,12 +114,11 @@ let shades = 0;
  * 150-unit box brought to 24, and assets/icons/agents/pi.svg, its box of
  * 520 likewise), each a filled path in a 24-unit box,
  * drawn upright by `mark` wherever a figure shows an agent: a session's
- * leading mark in the sidebar, the agent CLI's banner, the settings. With
- * them two of the app's own stroked icons (`emk-icon`, a stroke and no
- * fill), the sidebar's All Sessions and Agents rows' (assets/icons/
- * scroll.svg, sparkles.svg), and the key of Connected Devices'
- * Credentials (key.svg); GitHub's mark (assets/icons/agents/github.svg)
- * stands beside the agents' in that drawer.
+ * leading mark in the sidebar, the agent CLI's banner and the knob of the
+ * seam that brings it in, the settings; GitHub's mark (assets/icons/agents/
+ * github.svg) stands beside them in Devices' Credentials. The app's stroked
+ * icons are ICONS (icons.js), drawn the same way with `emk-icon`, a stroke
+ * and no fill.
  */
 export const MARKS = {
   claude: "m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z",
@@ -126,9 +126,6 @@ export const MARKS = {
   antigravity: "M20.696 21.37C21.896 22.27 23.696 21.67 22.046 20.02C17.096 15.22 18.146 2.02 11.996 2.02C5.846 2.02 6.896 15.22 1.946 20.02C0.146 21.82 2.096 22.27 3.296 21.37C7.946 18.22 7.646 12.67 11.996 12.67C16.346 12.67 16.046 18.22 20.696 21.37Z",
   pi: "M1.167 1.167H17.417V12H12V6.584H1.167ZM1.167 6.584H6.584V12H12V17.417H6.584V22.833H1.167ZM17.417 12H22.833V22.833H17.417Z",
   github: "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12",
-  scroll: "M17 20h-11a3 3 0 0 1 0 -6h11a3 3 0 0 0 0 6h1a3 3 0 0 0 3 -3v-11a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v8",
-  key: "M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0zM15 9h.01",
-  sparkles: "M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6",
 };
 
 /* ---------- what is drawn: primitives in the window's frame ---------- */
@@ -154,8 +151,8 @@ export const chev = (p, u, v, w, cls = "nf") => p.line([[u, v + 1.6], [u + 2, v]
 /**
  * A seam at an edge of the chat's column, as the app draws it: a line
  * down the edge, parted for its round knob halfway, which holds the
- * thing's icon: the outline's list at the left, the layout's terminal at
- * the right. The knob is a plate, which hides the edge it rides on, and
+ * thing's icon: the outline's list at the left, and at the right the mark
+ * of the agent whose CLI it brings in. The knob is a plate, which hides the edge it rides on, and
  * takes the part's wash while the seam's thing shows (`emk-btn`, as a
  * panel's button does; `knob` marks one whose thing is shown).
  */
@@ -167,10 +164,15 @@ export function seam(p, u, kind, cls = "nf", w = 0, knob = "") {
   if (kind === "outline") {
     p.h(u - 1.3, u + 1.3, mid + 0.9, cls, w);
     p.h(u - 1.3, u + 1.3, mid - 0.9, cls, w);
-  } else {
-    p.line([[u - 1.4, mid + 1.2], [u - 0.2, mid], [u - 1.4, mid - 1.2]], cls, w);
-    p.h(u + 0.2, u + 1.5, mid - 1.3, cls, w);
-  }
+  } else p.mark(u, mid, MARKS.claude, 4, cls.includes("lo") ? "emk-mark lo" : "emk-mark emk-claude", w);
+}
+/**
+ * A panel's button at an end of the strip, its left edge at `u` and `y` its
+ * middle: the panel's icon on a plate, which is washed while the panel shows.
+ */
+export function panelButton(p, u, y, kind, cls = "nf") {
+  p.ring(u, y - 3.4, u + 6.8, y + 3.4, 1.8, "emk-btn emk-bare");
+  p.mark(u + 3.4, y, ICONS[kind === "files" ? "files" : "terminal"], 5.4, cls + " emk-icon");
 }
 
 /**
@@ -182,22 +184,22 @@ export function seam(p, u, kind, cls = "nf", w = 0, knob = "") {
 /** The open project's sessions' agents, in order: the leading mark of each row. */
 export const AGENTS = ["claude", "codex", "antigravity", "pi"];
 export const REGIONS = {
-  // The line of entries over the card: Open a Project, its plus in a ring, and the pair of All Sessions and Agents, the scroll and the sparkles (MARKS), on a small card of their own.
+  // The line of entries over the card: Open a Project, its plus in a ring, and All Sessions, Agents and Usage, the scroll, the sparkles and the bars (PAGES), on a small card of their own.
   // Then the computer's card: its band, its projects, the first open with its sessions, and the line of what is put away at its foot; the computer switcher and the person under it.
   side(p, [a, b, c, d]) {
-    const wd = c - a, v1 = d - 6.5, cut = c - 15;
+    const wd = c - a, v1 = d - 6.5, cut = c - 19;
     p.tile(a + 2, v1 - 3.5, cut - 1.5, v1 + 3.5, 2.4, 1.4);
     p.ring(a + 4.5, v1 - 2, a + 8.5, v1 + 2, 2, "nf hi", 1.4);
     p.line([[a + 6.5, v1 - 1.1], [a + 6.5, v1 + 1.1]], "nf hi", 1.4);
     p.h(a + 5.4, a + 7.6, v1, "nf hi", 1.4);
     p.h(a + 11, cut - 5, v1, "nf", 1.4);
     p.tile(cut + 0.5, v1 - 3.5, c - 2, v1 + 3.5, 2.4, 1.4);
-    p.mark(cut + 4.5, v1, MARKS.scroll, 4, "nf emk-icon", 1.4);
-    p.mark(cut + 10, v1, MARKS.sparkles, 4, "nf emk-icon", 1.4);
+    PAGES.forEach((d, i) => p.mark(cut + 3.9 + i * 4.85, v1, d, 3.7, "nf emk-icon", 1.4));
     const top = d - 12, foot = b + 20;
     p.ring(a + 2, foot, c - 2, top, 2.4);
     p.ring(a + 4.5, top - 7, a + 8.5, top - 4, 0.6);
     p.h(a + 11, a + 11 + wd * 0.34, top - 5.5);
+    p.mark(c - 6.5, top - 5.5, MARKS.github, 3.4, "emk-mark emk-dim");
     p.h(a + 3, c - 3, top - 10, "nf lo");
     let v = top - 16;
     [[0.42, [0.5, 0.36, 0.56, 0.42]], [0.3], [0.48], [0.36]].forEach(([len, sl]) => {
@@ -276,7 +278,7 @@ export const REGIONS = {
     p.h(x + 4, x + 18, d - 6, "nf sil");
     [0.6, 0.45, 0.7, 0.5, 0.62, null, 0.4, 0.66, 0.52, 0.58].forEach((len, i) => {
       const v = d - 15 - i * 9;
-      if (v - 2.5 < b + foot) return;
+      if (v - 5 < b + foot) return;
       if (len === null) { p.h(x + 4, x + 16, v, "nf sil"); return; }
       const on = i === 3;
       p.tile(x + 3, v - 2.5, x + 11, v + 2.5, 1.2, on ? 1.6 : 1, on ? "hi" : "");
@@ -357,16 +359,18 @@ export function element(q, parent) {
   return q;
 }
 
-export const circle = (P2, u, v, r, w) => poly(Array.from({ length: 12 }, (_, i) => { const t = (i / 12) * Math.PI * 2; return P2(u + r * Math.cos(t), v + r * Math.sin(t), w); }));
+/** How many steps a corner of radius `r` is drawn in, so a large one is round and a small one costs nothing. */
+const steps = (r) => (r > 4 ? 9 : r > 2 ? 5 : 3);
+export const circle = (P2, u, v, r, w) => { const n = r > 1.2 ? 4 * steps(r) : 12; return poly(Array.from({ length: n }, (_, i) => { const t = (i / n) * Math.PI * 2; return P2(u + r * Math.cos(t), v + r * Math.sin(t), w); })); };
 
 /** Writes a primitive's paths for the projector P2, `off` over the window's face; `front` says which way a tile's sides face. */
 export function draw(q, off, front, P2) {
   const w = off + q.w;
   if (q.t === "tile") {
     const [u0, v0, u1, v1] = q.r, bv = Math.min(1.2, (u1 - u0) / 4, (v1 - v0) / 4);
-    const [ring, inner] = rings(u0, v0, u1, v1, q.rad, bv), s = prism(P2, front, ring, inner, w, w + q.h);
+    n = steps(q.rad), s = prism(P2, front, rrect(u0, v0, u1, v1, q.rad, n), rrect(u0 + bv, v0 + bv, u1 - bv, v1 - bv, Math.max(0, q.rad - bv), n), w, w + q.h);
     attr(q.el, "d", s.sil); attr(q.cr, "d", s.crease);
-  } else if (q.t === "ring") attr(q.el, "d", poly(rrect(...q.r, q.rad, 3).map((s) => P2(s.u, s.v, w))));
+  } else if (q.t === "ring") attr(q.el, "d", poly(rrect(...q.r, q.rad, steps(q.rad)).map((s) => P2(s.u, s.v, w))));
   else if (q.t === "line") attr(q.el, "d", open(q.pts.map(([u, v]) => P2(u, v, w))));
   else if (q.t === "dot") attr(q.el, "d", circle(P2, q.u, q.v, q.rr, w));
   else if (q.t === "path") {
@@ -404,8 +408,8 @@ export function figure({ layout, focus, region, button }) {
     ch.h(2, W - 2, TOP + 2, "nf lo");
     [8, 14, 20].forEach((u) => ch.dot(u, H - 6.5, 1.5, "dot m"));
     ch.h(26, 40, H - 6.5, "nf");
-    const btns = { files: L.side[2] + 4, shell: W - 11 };
-    for (const k in btns) ch.ring(btns[k], H - 9.5, btns[k] + 6, H - 3.5, 1.4, k === button ? "nf hi" : "nf lo");
+    const btns = { files: L.side[2] + 4, shell: W - 11.8 };
+    for (const k in btns) panelButton(ch, btns[k], H - 6.5, k, k === button ? "nf hi" : "nf lo");
     // The seams in the chat's margins: faint on the window, but the one that is the part's own is drawn
     // bright over the part (`top`), since the drawer and the terminal stand forward over their own seam;
     // each rides on the edge of its own part, so it is drawn with the part, as far forward and as large.

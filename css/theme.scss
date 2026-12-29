@@ -86,6 +86,17 @@ $border-radius-sm: 5px !default;
   --sk-mauve: #986EA2;
   --sk-rose: #AF6974;
 
+  // The app's other six accents (look::ACCENTS), for their swatches in the
+  // settings' and the Agents' figures and nothing else, and the ink that is
+  // written on the two pale ones.
+  --ac-leaf: #46764C;
+  --ac-rose: #9C4A66;
+  --ac-gold: #E3C490;
+  --ac-teal: #277580;
+  --ac-orchid: #845293;
+  --ac-peach: #FE9B7D;
+  --ac-ink: #1F1E1D;
+
   // gpui's ease_out_quint, which every motion in the window eases with.
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
   // For a small thing the pointer crosses, which the quint all but finishes in its first frames.
@@ -155,20 +166,26 @@ body.quarto-dark {
   --sk-sage: #99CDA3;
   --sk-mauve: #D5ADDE;
   --sk-rose: #ECA9B2;
+
+  --ac-leaf: #88B98C;
+  --ac-rose: #DA93A9;
+  --ac-gold: #E4C898;
+  --ac-teal: #6FB9C4;
+  --ac-orchid: #C498D2;
+  --ac-peach: #FFA790;
 }
 
 /* ---- Icons ---- */
 
-// The app's own Tabler files, copied into assets/icons/ under the names it
-// uses, drawn through a mask so each takes the color of its place. A path
-// in `url()` is from the project's root: Quarto resolves it when it compiles
-// the sheet and carries the file over.
-$icons: download scroll github archive search book-open inbox terminal
-  tree-view git-branch microphone keyboard bot settings shield check
-  external-link arrow-right sparkles history info refresh hard-drive
-  file-text box eye circle-check palette typography list-numbers sun moon copy
-  chevron-right app-window play folder at gauge square-terminal claude
-  a-large-small list-bullets layout-dashboard devices;
+// The app's own files, Kubai's icons and the studio's in their hand, copied
+// into assets/icons/ under the names it uses, drawn through a mask so each
+// takes the color of its place. A path in `url()` is from the project's
+// root: Quarto resolves it when it compiles the sheet and carries the file
+// over.
+$icons: app-window archive book-open chart-bar claude copy devices
+  download file-export file-text files folder gauge git-branch github
+  hard-drive inbox info keyboard layout-dashboard list-details messages
+  pencil play refresh scroll search settings sparkles terminal typography;
 
 @each $i in $icons {
   .i-#{$i} { --icon: url("assets/icons/#{$i}.svg"); }
@@ -344,6 +361,8 @@ blockquote {
 }
 
 main h2 :is(kbd, .kbd) { vertical-align: 0.2em; }
+// Quarto's bar over a docs page on a narrow screen: its line is a hairline as every other.
+.quarto-secondary-nav { border-bottom-color: var(--border) !important; }
 #TOC :is(kbd, .kbd) { display: none; }
 
 // The landing page sets its own name in the hero, so it carries no `title`
@@ -561,9 +580,9 @@ body.quarto-dark #navbar-widgets .quarto-color-scheme-toggle .bi::before {
 // right; the links fold out under them. Quarto centers the name and puts
 // its tools on a second row, which read as two navbars.
 @media (max-width: 991.98px) {
-  #github-widget .gh-stats { display: none; }
-  // With its stars folded away the source is a square too.
-  .gh-widget-trigger { width: $tile; padding: 0; justify-content: center; }
+  #github-widget :is(.gh-stats, .gh-dropdown-arrow) { display: none; }
+  // With its stars and its arrow folded away the source is a square too.
+  #github-widget .gh-widget-trigger { width: $tile; padding: 0; justify-content: center; }
 
   .navbar .navbar-container {
     display: flex;
@@ -906,15 +925,18 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
   .emk-step { stroke: var(--ink); transition: stroke-opacity 160ms var(--ease); }
   .emk-quiet { stroke-opacity: 0.35; }
   .emk-swring { stroke: var(--hl-plate); }
+  .emk-swring.emk-pale { stroke: var(--ac-ink); }
   .emk-tilewash { fill: color-mix(in oklab, var(--accent) 9%, transparent); stroke: none; }
-  // Connected Devices: a value at a row's right, and what stands on the accent's fill or says a thing is on.
+  // Devices: a value at a row's right, and what stands on the accent's fill or says a thing is on.
   .emk-end { text-anchor: end; }
   .emk-text.emk-on-accent { fill: var(--on-accent); }
+  .emk-on-accent-ico { stroke: var(--on-accent); }
   .emk-text.emk-on { fill: var(--sk-sage); }
   .emk-text.emk-row { fill: var(--ink); }
   .emk-text.emk-aa-sans { font-family: var(--font-ui); font-weight: 400; fill: var(--ink); }
   .dot.emk-avatar { fill: color-mix(in oklab, var(--accent) 35%, var(--hl-plate)); stroke: none; }
   .emk-ctl { opacity: var(--fade); transition: --fade 200ms var(--ease); }
+  .emk-soft { --fade: 0.75; }
   .emk-off { --fade: 0.4; }
   .emk-hov :is(.emk-track, .emk-field) { fill: color-mix(in oklab, var(--ink) 14%, transparent); }
   .emk-hov :is(.emk-btnline, .emk-boxline, .emk-tileline) { stroke: var(--hl-edge); }
@@ -924,7 +946,7 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
   .emk-text.emk-cap-t { font-family: var(--font-ui); font-weight: 500; fill: var(--ink); }
   .emk-wait { fill: color-mix(in oklab, var(--accent) 8%, transparent); stroke: var(--accent); }
   .emk-text.emk-wait-t { fill: var(--accent); }
-  // Panels: the app's picture of the window, on the page's ground, its two side panels' grounds, the
+  // Conversation: the app's picture of the window, on the page's ground, its two side panels' grounds, the
   // conversation's bars, and the seams' knobs on the page's ground so the line does not run through them.
   .emk-pic { fill: var(--hl-plate); stroke: var(--hl-lo); }
   .emk-pic-side { fill: color-mix(in oklab, var(--ink) 4%, var(--hl-plate)); stroke: none; }
@@ -950,6 +972,16 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
   .emk-agtick { stroke: var(--ag); }
   .emk-text.emk-agset { fill: color-mix(in oklab, var(--ag) 80%, var(--ink)); font-weight: 600; }
   .emk-text.emk-agname { font-family: var(--font-words); font-weight: 400; }
+}
+
+// Usage (scripts/figures/emaki/usage.js): a bar a day in the accent, full under the pointer, which says its day over
+// the chart, and each row's share.
+.fig svg {
+  .emk-usebar { fill: color-mix(in oklab, var(--accent) 62%, var(--hl-plate)); stroke: none; transition: fill 160ms var(--ease); }
+  .emk-hov .emk-usebar { fill: var(--accent); }
+  .emk-said { display: none; }
+  .emk-hov .emk-said { display: inline; }
+  .emk-share { fill: color-mix(in oklab, var(--accent) 75%, var(--hl-plate)); stroke: none; }
 }
 
 /* ---- The layout ---- */
@@ -1007,6 +1039,8 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
 .fig svg {
   .emk-on .nf:not(.hi):not(.lo):not(.dash):not(.emk-lead) { stroke: var(--hl-edge); }
   .emk-guide { stroke: color-mix(in oklab, var(--part) 60%, transparent); }
+  // A panel's button is its icon alone, its plate seen only by its wash.
+  .emk-bare { stroke: none; }
   // A button or a seam's knob is a plate: filled with the ground, so it hides what it rides over (a seam's knob
   // sits on the edge of the drawer or the terminal while that shows), and tinted while its part shows.
   .emk-btn { fill: var(--hl-plate); transition: fill 160ms var(--ease); }
@@ -1040,7 +1074,8 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
   .emk-v-slate { fill: var(--sk-slate); }
   .emk-v-mauve { fill: var(--sk-mauve); }
   .emk-v-rose { fill: var(--sk-rose); }
-  .emk-ico { stroke: var(--hl-edge); }
+  .emk-ico { stroke: var(--hl-edge); transition: stroke 160ms var(--ease); }
+  .emk-lit-ico { stroke: var(--ink); }
   .emk-pill { fill: color-mix(in oklab, var(--hl-edge) 14%, var(--hl-plate)); transition: fill 160ms var(--ease); }
   .emk-open .emk-pill { fill: color-mix(in oklab, var(--hl-edge) 30%, var(--hl-plate)); }
   .emk-cur { fill: color-mix(in oklab, var(--ink) 8%, transparent); stroke: none; transition: fill-opacity 160ms var(--ease); }
@@ -1050,14 +1085,16 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
   .emk-plate { fill: color-mix(in oklab, var(--part) 10%, var(--hl-plate)); stroke: color-mix(in oklab, var(--part) 50%, transparent); }
   .emk-acc { stroke: var(--accent); }
   // The agents' marks, the app's own icons, filled in each agent's color; faint on the window's copy, gray in a muted part.
-  .emk-mark { stroke: none; }
-  // One of the app's stroked icons drawn as a mark: its stroke at the lines' weight whatever its size, its ends and corners round as Tabler draws them.
+  .emk-mark { stroke: none; transition: fill 160ms var(--ease); }
+  // One of the app's stroked icons drawn as a mark: its stroke at the lines' weight whatever its size, its ends and corners round as they are drawn.
   .emk-icon { fill: none; stroke-width: 1.2px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
   .emk-claude { fill: var(--claude); }
   .emk-codex { fill: var(--codex); }
   .emk-antigravity { fill: var(--antigravity); }
   .emk-pi { fill: var(--pi); }
   .emk-github { fill: var(--github); }
+  .emk-rest { fill: var(--hl-edge); }
+  .emk-dim { fill: var(--hl-mid); }
   .emk-mark.lo { fill: var(--hl-lo); }
   .emk-mute .emk-mark { fill: var(--hl-mid); }
   .emk-fill-accent { fill: var(--accent); stroke: none; }
@@ -1065,8 +1102,9 @@ pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
   .emk-fill-rose { fill: var(--sk-rose); }
   .emk-fill-ochre { fill: var(--sk-ochre); }
   .emk-fill-sage { fill: var(--sk-sage); }
-  .emk-fill-teal { fill: var(--ink-teal); }
   .emk-fill-slate { fill: var(--sk-slate); }
+  // The app's other six accents, at their swatches alone.
+  @each $a in leaf rose gold teal orchid peach { .emk-fill-ac-#{$a} { fill: var(--ac-#{$a}); } }
   .emk-fill-plate { fill: var(--hl-plate); }
   .emk-aa { font-family: var(--font-words); font-weight: 400; fill: var(--ink); }
   .emk-aa-mono { font-family: var(--font-mono); font-weight: 400; fill: var(--ink); }
@@ -1939,32 +1977,33 @@ body { overflow-x: clip; }
   p { margin: 0; }
 }
 
-// The kinds of file the pane opens (Files Panel): a tile a kind, six to
+// The kinds of file the pane opens (Files Panel): a tile a kind, seven to
 // a row, standing upright, the icon the tree gives that kind (the app's
-// Catppuccin files, in assets/catppuccin/) over its name. Each kind takes
-// a hue of the drawings' set by what it holds: tables sage, written words
-// slate, slides and pages ochre, code and pictures mauve, the PDF rose.
-// Under 600 wide, two to a row, each a short tile, its icon beside its
-// name.
+// own files, in assets/files/) over its name. An icon is two tones of one
+// color, the shape pale and the mark on it full, and the mask keeps both.
+// Each kind takes a hue of the drawings' set by what it holds: tables
+// sage, written words slate, slides and pages ochre, code, notebooks and
+// pictures mauve, the PDF rose. Under 600 wide, two to a row, each a
+// short tile, its icon beside its name.
 $types: (
-  code: (xml, mauve), markdown: (markdown, slate), latex: (latex, slate),
-  typst: (typst, slate), csv: (csv, sage), parquet: (database, sage), word: (ms-word, slate), excel: (ms-excel, sage),
-  powerpoint: (ms-powerpoint, ochre), pdf: (pdf, rose), html: (html, ochre),
-  pictures: (image, mauve),
+  markdown: (markdown, slate), quarto: (quarto, slate), latex: (latex, slate), typst: (typst, slate),
+  word: (ms-word, slate), excel: (ms-excel, sage), powerpoint: (ms-powerpoint, ochre),
+  pdf: (pdf, rose), csv: (csv, sage), parquet: (parquet, sage), jupyter: (jupyter, mauve),
+  code: (code, mauve), html: (html, ochre), pictures: (image, mauve),
 );
 @each $kind, $v in $types {
   .t-#{$kind} {
-    --icon: url("assets/catppuccin/#{nth($v, 1)}.svg");
+    --icon: url("assets/files/#{nth($v, 1)}.svg");
     --kind: var(--sk-#{nth($v, 2)});
   }
 }
 .types ul {
   list-style: none;
-  margin: 1rem 0 0;
+  margin: 1.25rem 0 1.75rem;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.625rem;
 }
 // The grid's gap is the air between tiles: the words' gap between a
 // list's items would lower every tile but the first.
@@ -2326,9 +2365,6 @@ html.js-rise .cards.rise.in > .card {
 
 @media (max-width: 599.98px) {
   .cards { grid-template-columns: minmax(0, 1fr); }
-  // The GitHub widget's icon alone, so the navbar stays one row.
-  #github-widget .gh-dropdown-arrow { display: none; }
-  .gh-widget-trigger { padding: 0 7px; }
   .hero { padding-top: 0.75rem; }
   .hero-lede { font-size: 1.15rem; }
   .person { grid-template-columns: 2.75rem 1fr; column-gap: 0.85rem; }

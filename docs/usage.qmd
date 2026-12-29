@@ -1,0 +1,22 @@
+---
+title: "Usage [⌘⇧U]{.kbd}"
+pagetitle: "Usage"
+subtitle: "The tokens your sessions used, and what they would cost at API prices."
+---
+
+::: {.fig .settings-fig data-figure="usage" aria-label="Emaki's Usage page: the tokens, their cost at API prices and the sessions; a bar for each week; the input, the output, and what was written to the cache and read from it; then the projects and the models, each with its share, its tokens and its cost. A click at the head chooses 7 days, 30 days or all time, and a bar under the pointer says its date, its tokens and its cost."}
+:::
+
+Emaki counts the tokens of every session from the agents' own transcripts, by day, by project and by model. It asks no model and sends nothing.
+
+## Projects {.i-folder}
+
+Click a project to see it alone. A folder with several projects in it adds them all up, and opens onto each. **Usage** in a project's right-click menu in the [sidebar](projects.qmd) goes straight to it.
+
+## Sessions {.i-scroll}
+
+The page lists the sessions that used the most. The tokens of the session you are in stand at the end of the [status line](chats.qmd#status-line); click them for the same numbers about that session.
+
+## Cost {.i-chart-bar}
+
+The dollars are what the same tokens would cost at the makers' API prices. On a subscription, that is what your plan covered. A model whose price is not known is left out, and the page says so.

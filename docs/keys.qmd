@@ -3,7 +3,7 @@ title: "Keys"
 subtitle: "A collection of all keyboard commands on Emaki."
 ---
 
-[⌘]{.kbd} on macOS, [Ctrl]{.kbd} elsewhere.
+[⌘]{.kbd} on macOS, [Ctrl]{.kbd} elsewhere, and [⌥]{.kbd} is [Alt]{.kbd}.
 
 ## Panels {.i-app-window}
 
@@ -17,34 +17,35 @@ Hold [⇧]{.kbd} with [⌘]{.kbd}, and the letter shows or hides something besid
 | [⌘⇧O]{.kbd} | the [Outline](outline.qmd)'s drawer |
 | [⌘⇧L]{.kbd} | the layout: the [Agent CLI](agent-cli.qmd) in the chat's place, or the chat |
 | [⌘⇧G]{.kbd} | git's [Changes](files.qmd#git) sheet |
-| [⌘⇧V]{.kbd} | [a file](files.qmd#file-view-editing), rendered or in the raw editor |
 
 : {.table-keys tbl-colwidths="[38,62]"}
 
 ## Pages {.i-keyboard}
 
-[⌘]{.kbd} and a letter opens a page or a sheet over the window.
-
 | | |
 |---|---|
 | [⌘⇧H]{.kbd} | the home page, and back |
-| [⌘K]{.kbd} | search every session |
+| [⌘K]{.kbd} | [search](projects.qmd#search) every session |
 | [⌘O]{.kbd} | open a project; [⌘N]{.kbd} too |
 | [⌘T]{.kbd} | new session in this project |
 | [⌘L]{.kbd} | All Sessions |
-| [⌘E]{.kbd} | Agents |
-| [⌘,]{.kbd} | Settings |
+| [⌘E]{.kbd} | [Agents](agents.qmd) |
+| [⌘⇧U]{.kbd} | [Usage](usage.qmd) |
+| [⌘,]{.kbd} | [Settings](settings.qmd) |
 
 : {.table-keys tbl-colwidths="[38,62]"}
 
-The rest of [⌘]{.kbd} each does one thing where you are.
+## Chat {.i-messages}
 
 | | |
 |---|---|
-| [⌘F]{.kbd} · [⌘G]{.kbd} | find in this chat, and the next hit; [⌘⇧G]{.kbd} is the previous while the find bar is open |
 | [⌘↩]{.kbd} | send, or commit in the Changes sheet |
-| [⌘P]{.kbd} | push, in the Changes sheet |
-| [⌘S]{.kbd} | save the file |
+| [↑]{.kbd} | in an empty composer, the message you sent before |
+| [⇧Tab]{.kbd} | the next mode |
+| [⌘F]{.kbd} | find in this chat |
+| [⌘G]{.kbd} · [⌘⇧G]{.kbd} | the next match and the one before, while the find is open |
+| [⌘+]{.kbd} · [⌘−]{.kbd} · [⌘0]{.kbd} | larger, smaller, and the size in Settings; in a file, the file |
+| [⌘⇧V]{.kbd} | paste as plain text |
 | [⌘1]{.kbd} to [⌘9]{.kbd} | tabs |
 | [⌘W]{.kbd} · [⌘⇧T]{.kbd} | close a tab, reopen the last |
 | [⌘⇧N]{.kbd} | new branch |
@@ -53,8 +54,45 @@ The rest of [⌘]{.kbd} each does one thing where you are.
 
 : {.table-keys tbl-colwidths="[38,62]"}
 
-In the terminal, [⌘T]{.kbd} or [⌘N]{.kbd} opens a tab, [⌘W]{.kbd} closes it and [⌘K]{.kbd} clears the screen.
+## Files {.i-files}
+
+| | |
+|---|---|
+| [⌘S]{.kbd} · [⌘⌥⇧S]{.kbd} | save, save as |
+| [⌘⌥S]{.kbd} | rendered or raw |
+| [⌘⌥N]{.kbd} | Navigation, the file's headings, pages or slides |
+| [⌘F]{.kbd} · [⌘⌥F]{.kbd} | find, replace; replace is [Ctrl H]{.kbd} on Windows and Linux |
+| [⌥Z]{.kbd} | wrap lines |
+| [⌘⇧E]{.kbd} · [⌘P]{.kbd} | export, print; with no file open, the chat |
+
+: {.table-keys tbl-colwidths="[38,62]"}
+
+### In a PDF
+
+| | |
+|---|---|
+| [⌥↓]{.kbd} · [⌥↑]{.kbd} | next page, previous page |
+| [⌘\[]{.kbd} · [⌘\]]{.kbd} | back, forward |
+| [⌘⌥G]{.kbd} | go to a page |
+| [⌘⌥0]{.kbd} · [⌘⌥2]{.kbd} | the whole page, two pages |
+| [⌘⌥L]{.kbd} · [⌘⌥R]{.kbd} | rotate left, right |
+| [⌘D]{.kbd} | bookmark this page |
+| [⌘⌥I]{.kbd} | dark pages |
+| [⌘⇧A]{.kbd} | the tools for marking up |
+| [⌘⇧Y]{.kbd} · [⌘⌥U]{.kbd} · [⌘⌥X]{.kbd} | highlight, underline, strike through |
+
+: {.table-keys tbl-colwidths="[38,62]"}
+
+## Terminal {.i-terminal}
+
+| | |
+|---|---|
+| [⌘T]{.kbd} · [⌘N]{.kbd} | new tab |
+| [⌘W]{.kbd} | close the tab |
+| [⌘K]{.kbd} | clear the screen |
+
+: {.table-keys tbl-colwidths="[38,62]"}
 
 ## Your own {.i-settings}
 
-[Settings, Shortcuts](settings.qmd#shortcuts), changes the keys of the window's commands above, and of the raw editor's Sublime Text commands. A key already taken is refused, and a button puts a changed key back.
+[Settings, Shortcuts](settings.qmd#shortcuts), changes most of these keys, and those of the raw editor. A key already taken is refused, and a button puts a changed key back.

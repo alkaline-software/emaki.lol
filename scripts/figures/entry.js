@@ -3,7 +3,8 @@
 // window with the six named around it, on Get Started, and the same window
 // at the head of each part's docs page, that part alone in color, the
 // settings' sections one by one on Settings (settings.js), the Agents page
-// and the page that builds one on Agents (agents.js), the composer's
+// and the page that builds one on Agents (agents.js), the page of what was
+// used on Usage (usage.js), the composer's
 // foot close up on Chats (composer.js), and the shift's two windows on the landing page,
 // the IDE's (ide.js) and Emaki's, each pane named in it.
 // scripts/figures/build.sh bundles this file into js/figures.js, which the
@@ -22,6 +23,7 @@ import { IDE_TOUR, ide } from "./emaki/ide.js";
 import { composer } from "./emaki/composer.js";
 import { settings } from "./emaki/settings.js";
 import { build, cards } from "./emaki/agents.js";
+import { usage } from "./emaki/usage.js";
 
 // Emaki's figures, each with the one number its engine takes at intensity
 // 0, 0.5 and 1, put into Hairline's table so its wrapper reads them as its
@@ -42,20 +44,21 @@ const OWN = {
   "layout-shell": { engine: layout({ focus: "shell" }), label: "Emaki's window with the terminal panel shown in color at the chat's right, the rest gray.", lift: [8, 12, 16] },
   "layout-agent": { engine: layout({ focus: "agent" }), label: "Emaki's window with the agent CLI in color in the chat's place, the rest gray.", lift: [8, 12, 16] },
   // Settings: each section's groups on their own, their controls worked by a click.
-  "settings-appearance": { engine: settings({ section: "appearance" }), label: "The Appearance section of Emaki's settings." },
-  "settings-fonts": { engine: settings({ section: "fonts" }), label: "The Fonts page of the Text section of Emaki's settings." },
-  "settings-size": { engine: settings({ section: "size" }), label: "The Size page of the Text section of Emaki's settings." },
-  "settings-conversation": { engine: settings({ section: "conversation" }), label: "The Conversation section of Emaki's settings." },
-  "settings-models": { engine: settings({ section: "models" }), label: "The Model calls section of Emaki's settings." },
-  "settings-sessions": { engine: settings({ section: "sessions" }), label: "The New sessions section of Emaki's settings." },
-  "settings-panels": { engine: settings({ section: "panels" }), label: "The Panels section of Emaki's settings." },
+  "settings-general": { engine: settings({ section: "general" }), label: "The General section of Emaki's settings." },
+  "settings-fonts": { engine: settings({ section: "fonts" }), label: "The Fonts page of the Fonts section of Emaki's settings." },
+  "settings-size": { engine: settings({ section: "size" }), label: "The Size page of the Fonts section of Emaki's settings." },
+  "settings-writing": { engine: settings({ section: "writing" }), label: "The Writing section of Emaki's settings." },
   "settings-files": { engine: settings({ section: "files" }), label: "The Files section of Emaki's settings." },
+  "settings-conversation": { engine: settings({ section: "conversation" }), label: "The Conversation section of Emaki's settings." },
+  "settings-agents": { engine: settings({ section: "agents" }), label: "The Agents section of Emaki's settings." },
   "settings-terminal": { engine: settings({ section: "terminal" }), label: "The Terminal section of Emaki's settings." },
-  "settings-remote": { engine: settings({ section: "remote" }), label: "The Connected Devices section of Emaki's settings." },
+  "settings-devices": { engine: settings({ section: "devices" }), label: "The Devices section of Emaki's settings." },
   "settings-shortcuts": { engine: settings({ section: "shortcuts" }), label: "The Shortcuts section of Emaki's settings." },
   // Agents: the app's page of them, and the page that builds one.
   agents: { engine: settings({ lay: cards }), label: "Emaki's Agents page." },
   "agents-build": { engine: settings({ lay: build }), label: "The page that builds an agent in Emaki." },
+  // Usage: the app's page of what was used.
+  usage: { engine: settings({ lay: usage }), label: "Emaki's Usage page." },
   // Chats: the composer's foot close up, the pills or the status line its own.
   "composer-pills": { engine: composer({ focus: "pills" }), label: "The foot of Emaki's composer, close up, with its mode, effort and model pills." },
   "composer-status": { engine: composer({ focus: "status" }), label: "The status line under Emaki's composer, close up." },

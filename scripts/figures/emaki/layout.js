@@ -1,7 +1,8 @@
 import { Cam, clamp, fit, lerp, open, poly, proj, rad, rrect } from "hairline/core/iso.ts";
 import { spring, stepS } from "hairline/core/motion.ts";
 import { disposer, mk, pointer, register } from "hairline/core/stage.ts";
-import { AGENTS, MARKS, REGIONS, SEAM_FOOT, SEAM_TOP, aim, circle, colWidth, draw, drawerW, element, outer, pen, place, seam } from "./window.js";
+import { AGENTS, MARKS, REGIONS, SEAM_FOOT, SEAM_TOP, aim, circle, colWidth, draw, drawerW, element, outer, panelButton, pen, place, seam } from "./window.js";
+import { PAGES } from "./icons.js";
 import { attr, raise, style } from "./write.js";
 
 /**
@@ -73,7 +74,7 @@ const PROJECTS = [5, 16, EDGE - 5, TOP - 13];
 /** Each panel: its side, and its button's left edge in the chrome, a hair in from the end of the chat pane's strip. */
 const PANELS = {
   files: { side: -1, btn: M0 + 1 },
-  shell: { side: 1, btn: M1 - 7 },
+  shell: { side: 1, btn: M1 - 7.8 },
 };
 /** Each thing a seam brings in, and the side its seam stands at. */
 const SEAMS = {
@@ -154,21 +155,24 @@ const SEAM_L = REST.seamL, SEAM_R = REST.seamR, SEAM_MID = (SEAM_TOP + SEAM_FOOT
 /** How far a seam's reach extends outward of its line, and the knob's way: toward the column it reaches halfway to the column's edge, so it is found near the line and not elsewhere in the margin. */
 const SEAM_REACH = 5;
 /** The shift's tour on a phone (`named`): the files' button, the outline's seam, the layout's seam, the terminal's button, the projects, the chat, then off. */
-export const ADE_TOUR = [[PANELS.files.btn + 3, H - 6.5], [SEAM_L, SEAM_MID], [SEAM_R, SEAM_MID], [PANELS.shell.btn + 3, H - 6.5], [27, 50], [146, 60]].map(([u, v]) => shiftAt(u, v)).concat([null]);
+export const ADE_TOUR = [[PANELS.files.btn + 3.4, H - 6.5], [SEAM_L, SEAM_MID], [SEAM_R, SEAM_MID], [PANELS.shell.btn + 3.4, H - 6.5], [27, 50], [146, 60]].map(([u, v]) => shiftAt(u, v)).concat([null]);
 /** The app's icon, from the site's root, which a page's offset names (`quarto:offset`). */
 const ICON = (document.querySelector('meta[name="quarto:offset"]')?.getAttribute("content") ?? "./") + "assets/emaki-icon.png";
 
 /**
  * The projects: the computer's band, its name and a hairline under it,
+ * GitHub's mark at its right, which pulls every project's new commits,
  * then the folders, the first open with its sessions along a guide line,
  * each led by its agent's mark (MARKS), `rows` folders in all; and at the
  * card's foot, unless `shelf` is off, the line of what is put away:
- * Archived, which takes the room, then the small buttons.
+ * Archived, which takes the room, then the three small buttons, Old,
+ * Temporary and the Trash.
  */
 function projectsDrawn(p, [a, b, c, d], rows = 3, shelf = true) {
   const wd = c - a;
   p.ring(a + 3.5, d - 7, a + 7.5, d - 4, 0.6);
-  p.text(a + 10, d - 5.5, "This computer", 4, "emk-text emk-small");
+  p.text(a + 10, d - 5.5, "This computer", 3.8, "emk-text emk-small");
+  p.mark(c - 5, d - 5.5, MARKS.github, 3.6, "emk-mark emk-dim");
   p.h(a + 1.5, c - 1.5, d - 10, "nf lo");
   let v = d - 16;
   [[0.5, [0.52, 0.38, 0.58, 0.44]], [0.36], [0.46]].slice(0, rows).forEach(([len, sessions], k) => {
@@ -189,9 +193,9 @@ function projectsDrawn(p, [a, b, c, d], rows = 3, shelf = true) {
   });
   if (!shelf) return;
   const pv = b + 5;
-  p.ring(a + 2, pv - 2.6, c - 18, pv + 2.6, 1.6);
-  p.text(a + 5, pv, "Archived", 3.6, "emk-text emk-small");
-  [c - 15.5, c - 8].forEach((u) => p.ring(u, pv - 2.6, u + 6, pv + 2.6, 1.6));
+  p.ring(a + 2, pv - 2.6, c - 21.5, pv + 2.6, 1.6);
+  p.text(a + 4.4, pv, "Archived", 3.6, "emk-text emk-small");
+  [c - 19.5, c - 13.25, c - 7].forEach((u) => p.ring(u, pv - 2.6, u + 5, pv + 2.6, 1.6));
 }
 
 /**
@@ -249,16 +253,15 @@ export function layout({ focus = null, named = false } = {}) {
     ch.image(24.5, H - 6.5, ICON, 6.5);
     ch.text(29, H - 6.5, "Emaki", 6.5, "emk-text emk-name");
     ch.line([[EDGE, 2], [EDGE, TOP + 2]], "nf lo");
-    // The line of entries: Open a Project, its plus in a ring, never lit; then All Sessions and Agents on a small card, the app's own icons, the scroll and the sparkles (MARKS).
-    const v1 = TOP - 7, cut = EDGE - 18;
+    // The line of entries: Open a Project, its plus in a ring, never lit; then All Sessions, Agents and Usage on a small card, the app's own icons, the scroll, the sparkles and the bars (PAGES).
+    const v1 = TOP - 7, cut = EDGE - 21;
     ch.ring(4, v1 - 3.6, cut, v1 + 3.6, 2.4);
-    ch.ring(5.6, v1 - 2.1, 9.8, v1 + 2.1, 2.1, "nf hi");
-    ch.line([[7.7, v1 - 1.1], [7.7, v1 + 1.1]], "nf hi");
-    ch.line([[6.6, v1], [8.8, v1]], "nf hi");
-    ch.text(11.4, v1, "Open a Project", 3.3, "emk-text");
+    ch.ring(5.4, v1 - 2.1, 9.6, v1 + 2.1, 2.1, "nf hi");
+    ch.line([[7.5, v1 - 1.1], [7.5, v1 + 1.1]], "nf hi");
+    ch.line([[6.4, v1], [8.6, v1]], "nf hi");
+    ch.text(11, v1, "Open a Project", 3.1, "emk-text");
     ch.ring(cut + 1.5, v1 - 3.6, EDGE - 4, v1 + 3.6, 2.4);
-    ch.mark(cut + 5.4, v1, MARKS.scroll, 4, "nf emk-icon");
-    ch.mark(cut + 11.1, v1, MARKS.sparkles, 4, "nf emk-icon");
+    PAGES.forEach((d, i) => ch.mark(cut + 4.6 + i * 4.85, v1, d, 3.7, "nf emk-icon"));
     // At the sidebar's foot the computer switcher, the computer showing and the sign of a list, and the person under it.
     ch.ring(4, 8.5, EDGE - 4, 13.5, 2);
     ch.ring(7, 10, 10, 12, 0.5);
@@ -333,7 +336,7 @@ export function layout({ focus = null, named = false } = {}) {
       const bg = mk("g", { class: "emk-p-" + k + (focus && k !== focus ? " emk-mute" : "") }, ctls);
       parts[k].bg = bg;
       const p = pen();
-      if (PANELS[k]) { const u = PANELS[k].btn; p.ring(u, H - 9.5, u + 6, H - 3.5, 1.4, "nf hi emk-btn"); }
+      if (PANELS[k]) panelButton(p, PANELS[k].btn, H - 6.5, k, "nf hi");
       else seam(p, k === "outline" ? SEAM_L : SEAM_R, k, "nf hi");
       keep(p.out);
       parts[k].ctl = p.out.map((q) => element(q, bg));
@@ -382,7 +385,7 @@ export function layout({ focus = null, named = false } = {}) {
      * part away.
      */
     const ctlRect = (k) => {
-      if (PANELS[k]) return [PANELS[k].btn - 1, TOP + 2, PANELS[k].btn + 7, H - 1];
+      if (PANELS[k]) return [PANELS[k].btn - 1, TOP + 2, PANELS[k].btn + 7.8, H - 1];
       if (k === "outline") return [geo.seamL - SEAM_REACH, SEAM_FOOT - 2, lerp((geo.seamL + geo.col[0]) / 2, geo.seamL + SEAM_REACH, parts.outline.vis.x), SEAM_TOP + 2];
       return [lerp((geo.col[2] + geo.seamR) / 2, geo.seamR - SEAM_REACH, parts.agent.vis.x), SEAM_FOOT - 2, geo.seamR + SEAM_REACH, SEAM_TOP + 2];
     };
@@ -400,7 +403,7 @@ export function layout({ focus = null, named = false } = {}) {
       return (u, v, w) => { const a = Pc(u, v, w + zc + PART), b = Po(u, v, w + zp); return [lerp(a[0], b[0], ov), lerp(a[1], b[1], ov)]; };
     };
     /** Where a leader meets a part's control: the button's dot, or the seam's top. */
-    const ctlPoint = (k) => PANELS[k] ? P2(PANELS[k].btn + 3, H - 3.5, 0) : P2(k === "outline" ? geo.seamL : geo.seamR, SEAM_TOP, 0);
+    const ctlPoint = (k) => PANELS[k] ? P2(PANELS[k].btn + 3.4, H - 3.1, 0) : P2(k === "outline" ? geo.seamL : geo.seamR, SEAM_TOP, 0);
 
     function frame() {
       C.az = rad(az.x); C.k = kk.x;
@@ -464,6 +467,8 @@ export function layout({ focus = null, named = false } = {}) {
       const under = 1 - parts.agent.vis.x;
       parts.chats.prims.forEach((q, i) => { if (i) fade(q, under); });
       parts.outline.ctl.forEach((q) => fade(q, under));
+      // Their leaders go with them, or each would point at what is not there.
+      for (const k of ["chats", "outline"]) style(parts[k].lg, "opacity", under);
     }
 
     const B = register(stage, (dt) => {

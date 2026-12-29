@@ -2,6 +2,7 @@ import { Cam, clamp, fit, poly, proj, rad, rrect } from "hairline/core/iso.ts";
 import { spring, stepS } from "hairline/core/motion.ts";
 import { disposer, mk, pointer, register } from "hairline/core/stage.ts";
 import { aim, draw, element, pen } from "./window.js";
+import { ICONS } from "./icons.js";
 import { attr, style } from "./write.js";
 
 /**
@@ -20,8 +21,8 @@ import { attr, style } from "./write.js";
  * makes room. Off the pill and its list, the list closes; off the figure,
  * the picks go back to the app's at rest.
  *
- * `status`: the context and the two windows, colored at the app's
- * thresholds. A part under the pointer stands forward on a plate and shows
+ * `status`: the context, the two windows, colored at the app's
+ * thresholds, and the tokens the session used. A part under the pointer stands forward on a plate and shows
  * a higher number in the color it takes there. The box is cut to the
  * composer's last row and the line.
  *
@@ -41,7 +42,7 @@ const REST_AZ = 0, REST_K = 0.05, NEAR = 0.006;
 const F = {
   Manual: 3.399, "Accept edits": 5.63, Plan: 1.97, Auto: 2.174, mode: 2.525,
   Low: 1.882, Medium: 3.732, High: 2.192, "Extra high": 4.578, Max: 1.949, effort: 2.343,
-  "Fable 5.1": 4.127, "Opus 5.5": 4.162, "Sonnet 5.5": 4.869, "Haiku 5.5": 4.46,
+  "Fable 5.2": 4.127, "Opus 5.6": 4.162, "Sonnet 5.6": 4.869, "Haiku 5.5": 4.46,
   Context: 3.475, "5h:": 1.45, "7d:": 1.45, pct: 2.172, "(2h41m)": 3.753, "(5d1h)": 2.9, M: 0.909, Ma: 1.429,
 };
 const wd = (str, s) => F[str] * s;
@@ -49,7 +50,7 @@ const wd = (str, s) => F[str] * s;
 const LISTS = {
   mode: { tail: "mode", cur: "auto", rows: [["manual", "Manual", "muted"], ["edits", "Accept edits", "mauve"], ["plan", "Plan", "slate"], ["auto", "Auto", "ochre"]] },
   effort: { tail: "effort", cur: "high", rows: [["low", "Low", "ochre"], ["medium", "Medium", "sage"], ["high", "High", "accent"], ["xhigh", "Extra high", "mauve"], ["max", "Max", "max"]] },
-  model: { tail: "", cur: "opus", rows: [["fable", "Fable 5.1", ""], ["opus", "Opus 5.5", ""], ["sonnet", "Sonnet 5.5", ""], ["haiku", "Haiku 5.5", ""]] },
+  model: { tail: "", cur: "opus", rows: [["fable", "Fable 5.2", ""], ["opus", "Opus 5.6", ""], ["sonnet", "Sonnet 5.6", ""], ["haiku", "Haiku 5.5", ""]] },
 };
 /** "mode" after a one-word mode, "effort" after any level, nothing after a model. */
 const tailOf = (k, word) => (k === "mode" && word.includes(" ") ? "" : LISTS[k].tail);
@@ -59,6 +60,8 @@ const PARTS = [
   { id: "context", x: 14, word: "Context", px: 39.6, rest: ["38%", "sage"], high: ["78%", "ochre"], tail: "", x1: 57 },
   { id: "five", x: 66, word: "5h:", px: 78.4, rest: ["34%", "slate"], high: ["93%", "rose"], tail: "(2h41m)", x1: 123 },
   { id: "seven", x: 132.2, word: "7d:", px: 144.6, rest: ["12%", "slate"], high: ["74%", "mauve"], tail: "(5d1h)", x1: 184 },
+  // What the session used, the last piece, which stands forward and says the same.
+  { id: "used", x: 192.4, word: "412k tokens", px: 192.4, rest: ["", ""], high: ["", ""], tail: "", x1: 228 },
 ];
 let shades = 0;
 
@@ -70,18 +73,8 @@ export function value(p, u, v, word, tint, s, w = 0) {
     p.text(u + wd("Ma", s), v, "x", s, "emk-text emk-v emk-v-sage", w);
   } else p.text(u, v, word, s, "emk-text emk-v" + (tint ? " emk-v-" + tint : ""), w);
 }
-/** A pill's icon at (u, v): the mode's shield, the effort's gauge, the model's cube. */
-export function icon(p, k, u, v) {
-  if (k === "mode") p.line([[u - 2.75, v + 2.5], [u, v + 3.9], [u + 2.75, v + 2.5], [u + 2.75, v - 0.5], [u, v - 3.1], [u - 2.75, v - 0.5], [u - 2.75, v + 2.5]], "nf emk-ico", 2.4);
-  else if (k === "effort") {
-    p.ring(u - 3, v - 3, u + 3, v + 3, 3, "nf emk-ico", 2.4);
-    p.line([[u, v], [u + 1.6, v + 1.6]], "nf emk-ico", 2.4);
-  } else {
-    p.line([[u, v + 3.3], [u + 2.9, v + 1.65], [u + 2.9, v - 1.65], [u, v - 3.3], [u - 2.9, v - 1.65], [u - 2.9, v + 1.65], [u, v + 3.3]], "nf emk-ico", 2.4);
-    p.line([[u - 2.9, v + 1.65], [u, v], [u + 2.9, v + 1.65]], "nf emk-ico", 2.4);
-    p.line([[u, v], [u, v - 3.3]], "nf emk-ico", 2.4);
-  }
-}
+/** A pill's icon at (u, v), the app's own: the mode's shield, the effort's gauge, the model's cube; and the settings' languages'. */
+export const icon = (p, k, u, v) => p.mark(u, v, ICONS[{ mode: "shield", effort: "gauge", model: "cube", language: "language" }[k]], 6.8, "nf emk-ico emk-icon", 2.4);
 
 export function composer({ focus = "pills" } = {}) {
   return ({ stage, svg, read }) => {
@@ -140,7 +133,7 @@ export function composer({ focus = "pills" } = {}) {
         if (t) lp.text(wd(word, PS) + 3, PV, t, PS, "emk-text emk-tail", 2.4);
         labels[key] = { prims: put(o, lp), offs: lp.out.map((q) => q.u) };
       }
-      pills[k] = { o, tile: face[0], icon: face.slice(1), iconU: face.slice(1).map((q) => q.t === "line" ? q.pts.map((pt) => pt[0]) : [q.r[0], q.r[2]]), labels, w: spring(pillW(k, LISTS[k].rows.find((r) => r[0] === picks[k])[1]), { k: 160, c: 22, eps: 0.02 }) };
+      pills[k] = { o, tile: face[0], icon: face.slice(1), labels, w: spring(pillW(k, LISTS[k].rows.find((r) => r[0] === picks[k])[1]), { k: 160, c: 22, eps: 0.02 }) };
       if (focus !== "pills") o.g.classList.add("emk-mute");
     }
     /** Where each pill stands now: the mode from the plus, the effort after it, the model against send. */
@@ -182,6 +175,7 @@ export function composer({ focus = "pills" } = {}) {
     const sp = pen();
     sp.line([[60, SV - 4], [60, SV + 4]], "nf lo");
     sp.line([[126, SV - 4], [126, SV + 4]], "nf lo");
+    sp.line([[186.8, SV - 4], [186.8, SV + 4]], "nf lo");
     put(sline, sp);
     for (const part of PARTS) {
       const o = group("", sline.g);
@@ -216,12 +210,7 @@ export function composer({ focus = "pills" } = {}) {
         const pl = pills[k], [u0, u1] = at[k];
         pl.tile.r = [u0, PV - PH / 2, u1, PV + PH / 2];
         draw(pl.tile, 0, front, P2);
-        pl.icon.forEach((q, i) => {
-          const d = u0 + 8;
-          if (q.t === "line") q.pts = q.pts.map((pt, j) => [pl.iconU[i][j] + d, pt[1]]);
-          else q.r = [pl.iconU[i][0] + d, q.r[1], pl.iconU[i][1] + d, q.r[3]];
-          draw(q, 0, front, P2);
-        });
+        pl.icon.forEach((q) => { q.u = u0 + 8; draw(q, 0, front, P2); });
         for (const key in pl.labels) {
           const lb = pl.labels[key], on = key === picks[k];
           const lu = k === "model" ? u1 - 7 - wd(LISTS.model.rows.find((r) => r[0] === key)[1], PS) : u0 + 14;

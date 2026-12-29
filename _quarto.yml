@@ -72,7 +72,7 @@ website:
     style: floating
     collapse-level: 2
     contents:
-      # Five groups with a line between: the way in, with the agents; Main System, the two
+      # Five groups with a line between: the way in, with the agents and what they used; Main System, the two
       # things always there, the sidebar and the chat; Panels, the two at
       # the chat's sides; Margins, the two in the chat's margins; and the
       # rest, a size down. A section is a group's label and nothing else:
@@ -81,6 +81,8 @@ website:
         href: docs/index.qmd
       - text: "Agents"
         href: docs/agents.qmd
+      - text: "Usage"
+        href: docs/usage.qmd
       - text: "---"
       - section: "Main System"
         contents:

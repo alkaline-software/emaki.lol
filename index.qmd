@@ -44,7 +44,7 @@ IDEs are made for hand crafting, with numerous panels and a steep learning curve
 <svg class="shift-arrow" viewBox="0 0 24 56" aria-hidden="true"><path d="M12 4 V50 M3 40 l9 10 l9 -10"/></svg>
 ```
 
-::: {.fig .shift-pane .shift-ade data-figure="shift-ade" aria-label="Emaki's window with its panes named: the sidebar with its sessions under their projects, and the agent chat in the middle. The files panel and the terminal slide in beside the chat when the pointer finds their buttons in the chrome, the outline slides out into the chat's left margin as a drawer from the seam there, and the agent CLI takes the chat's place from the seam in its right margin; the pane under the pointer stands forward."}
+::: {.fig .shift-pane .shift-ade data-figure="shift-ade" aria-label="Emaki's window with its panes named: the sidebar with its sessions under their projects, and the agent chat in the middle. The files panel and the terminal slide in beside the chat when the pointer finds their buttons in the chrome, the outline slides out into the chat's left margin as a drawer from the handle there, and the agent CLI takes the chat's place from the handle in its right margin; the pane under the pointer stands forward."}
 :::
 
 ::: {.shift-words}
@@ -133,7 +133,7 @@ All sessions on Emaki are project-based. Toggle on a project from your sidebar t
 ::: {.fig data-figure="chats" aria-label="Emaki's window with the chat standing forward of it: the transcript, and the composer under it. The pointer turns the window and brings the chat further forward."}
 :::
 ### [Chats](docs/chats.qmd)
-Agent responses are nicely rendered. The artifacts, subagents, Q&A sessions, and background tasks are all taken care of with a smooth UI. The composer supports grammar check, `@` and `/` commands, and instant toggling among your available models, modes, and efforts.
+Agent responses are nicely rendered. The artifacts, subagents, Q&A sessions, and background tasks are all taken care of with a smooth UI. The composer supports grammar check, `@` and `/` commands, and instant toggling among your available models, modes, and efforts, and it keeps what you haven't sent.
 :::
 
 :::
@@ -153,7 +153,7 @@ Two panels stand at the chat's sides, hidden until you need them, since they are
 ::: {.fig data-figure="files" aria-label="Emaki's window with the Files Panel standing forward of it at the chat's left: the tree with git's marks. The pointer turns the window and brings the panel further forward."}
 :::
 ### [Files](docs/files.qmd) [⌘⇧F]{.kbd}
-The Files Panel provides a file tree with Catppuccin icons. You can edit documents as they render, preview other files, and edit code. Most major file types are supported. With the git system, you can view git changes on the file tree and trigger git commands with an intuitive UI.
+The Files Panel provides a file tree and an editor for almost any file. You can write Markdown as it reads, edit Word, Excel and PowerPoint files, mark up PDFs, run notebooks, and edit code. With the git system, you can view git changes on the file tree and trigger git commands with an intuitive UI.
 :::
 
 ::: {.card}
@@ -184,7 +184,7 @@ In agent sessions, going through the history is a pain. Emaki's Outline is a dra
 ::: {.fig data-figure="agent" aria-label="Emaki's window with the Agent CLI standing forward of it, in the chat's place: the agent's own screen. The pointer turns the window and brings the terminal further forward."}
 :::
 ### [Agent CLI](docs/agent-cli.qmd) [⌘⇧L]{.kbd}
-If you need the original CLI of your agent session, this is it. The Agent CLI takes the chat's place, from a seam in the chat's right margin, with keyboard commands and mouse scrolling. Responding in it is equivalent to responding in the chat.
+If you need the original CLI of your agent session, this is it. The Agent CLI takes the chat's place, from a handle in the chat's right margin, with keyboard commands and mouse scrolling. Responding in it is equivalent to responding in the chat.
 :::
 
 :::
