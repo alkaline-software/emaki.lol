@@ -60,7 +60,7 @@ All sessions on Emaki are project-based. Toggle on a project from your sidebar t
 
 ### [Chats](docs/chats.llms.md)
 
-Agent responses are nicely rendered. The artifacts, subagents, Q&A sessions, and background tasks are all taken care of with a smooth UI. The composer supports grammar check, `@` and `/` commands, and instant toggling among your available models, modes, and efforts.
+Agent responses are nicely rendered. The artifacts, subagents, Q&A sessions, and background tasks are all taken care of with a smooth UI. The composer supports grammar check, `@` and `/` commands, and instant toggling among your available models, modes, and efforts, and it keeps what you haven’t sent.
 
 ## Panels
 
@@ -68,7 +68,7 @@ Two panels stand at the chat’s sides, hidden until you need them, since they a
 
 ### [Files](docs/files.llms.md) ⌘⇧F
 
-The Files Panel provides a file tree with Catppuccin icons. You can edit documents as they render, preview other files, and edit code. Most major file types are supported. With the git system, you can view git changes on the file tree and trigger git commands with an intuitive UI.
+The Files Panel provides a file tree and an editor for almost any file. You can write Markdown as it reads, edit Word, Excel and PowerPoint files, mark up PDFs, run notebooks, and edit code. With the git system, you can view git changes on the file tree and trigger git commands with an intuitive UI.
 
 ### [Terminal](docs/terminal.llms.md) ⌘⇧S
 
@@ -84,6 +84,6 @@ In agent sessions, going through the history is a pain. Emaki’s Outline is a d
 
 ### [Agent CLI](docs/agent-cli.llms.md) ⌘⇧L
 
-If you need the original CLI of your agent session, this is it. The Agent CLI takes the chat’s place, from a seam in the chat’s right margin, with keyboard commands and mouse scrolling. Responding in it is equivalent to responding in the chat.
+If you need the original CLI of your agent session, this is it. The Agent CLI takes the chat’s place, from a handle in the chat’s right margin, with keyboard commands and mouse scrolling. Responding in it is equivalent to responding in the chat.
 
 Back to top

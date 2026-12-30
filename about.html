@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -44,14 +44,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-1562915e16a7bb36b6a85835f6e478fd.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-3fa94827e3dc895fff3ce93c1207c1b4.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-1562915e16a7bb36b6a85835f6e478fd.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-29ea7b735fdd34293ae0ca1b10e795ea.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-ede2f53100ef0b49ed3bf8a7b87edd68.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-29ea7b735fdd34293ae0ca1b10e795ea.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-fd2c48a9566847149eacd090c2854837.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-4fc02e3832bd9a47b1f0d0b98ac5d0ce.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-fd2c48a9566847149eacd090c2854837.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-7bf235aa509f28caa8bc090ca868c5e2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-c25cd51de9603127d8fb0a716064c338.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-7bf235aa509f28caa8bc090ca868c5e2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -387,10 +387,10 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="app-structure" class="level2">
 <h2 class="anchored" data-anchor-id="app-structure">App structure</h2>
-<p>Emaki is written in Rust, with <a href="https://www.gpui.rs">GPUI</a>, the Zed editor’s UI framework, and <a href="https://github.com/longbridge/gpui-component">gpui-component</a> for the window.</p>
+<p>Emaki is written in Rust, with <a href="https://www.gpui.rs">GPUI</a>, the Zed editor’s UI framework, and <a href="https://github.com/longbridge/gpui-kit">GPUI Kit</a> for the window.</p>
 <pre><code>crates/emaki-core   core logic
 crates/emaki-app    the window
-vendor/             gpui, modified to meet our needs
+vendor/             gpui and other parts, modified to meet our needs
 docs/               how each part is built
 scripts/            miscellaneous</code></pre>
 </section>
@@ -408,13 +408,14 @@ scripts/            miscellaneous</code></pre>
 <h2 class="anchored" data-anchor-id="credits">Credits</h2>
 <ul>
 <li>Figures are based on the line-drawing manner of <a href="https://github.com/lucasmarkes/hairline">hairline</a>’s figures, with our own modifications.</li>
-<li>In-app icons are taken from <a href="https://tabler.io/icons">Tabler</a>’s outline set, with our own modifications.</li>
-<li>The file tree’s icons are from <a href="https://github.com/catppuccin/vscode-icons">Catppuccin</a>.</li>
+<li>The icons, the app’s and this site’s, are <a href="https://icons.kubai.design">Kubai</a>’s, with our own drawn in their hand. Which file wears which icon follows <a href="https://github.com/catppuccin/vscode-icons">Catppuccin</a>. The marks of macOS and Windows are from <a href="https://tabler.io/icons">Tabler</a>.</li>
+<li>Word, Excel and PowerPoint files are drawn by <a href="https://github.com/storytold/wordcraft">WordCraft</a>, <a href="https://github.com/storytold/gridcraft">GridCraft</a> and <a href="https://github.com/storytold/deckcraft">DeckCraft</a>, and PDFs by <a href="https://github.com/LaurenzV/hayro">hayro</a>, with <a href="https://github.com/anomalyco/darkline">Darkline</a> behind much of the reader.</li>
 <li>The code colors are <a href="https://rosepinetheme.com">Rosé Pine</a>’s hues, retinted for contrast.</li>
-<li>The terminal keeps <a href="https://github.com/kakuapp">Kaku</a>’s cream in the light appearance.</li>
+<li>The terminal keeps <a href="https://kaku.fun">Kaku</a>’s cream in the light appearance.</li>
 <li>Every face the app carries is under the SIL Open Font License, and so are this site’s: Source Serif 4, Source Sans 3, JetBrains Mono and Belleza.</li>
 <li>The site is made with <a href="https://quarto.org">Quarto</a>.</li>
 </ul>
+<p>The rest are in the app’s <a href="https://github.com/alkaline-software/emaki#acknowledgments">README</a>.</p>
 </section>
 <section id="license" class="level2">
 <h2 class="anchored" data-anchor-id="license">License</h2>

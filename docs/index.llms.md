@@ -28,7 +28,7 @@ The [Agents](../docs/agents.llms.md) page (⌘E) checks whether your agents and 
 
 ## Open a project
 
-Click **Open a Project** at the top of the sidebar, or press ⌘O, and choose a folder in Emaki’s own panel, on this computer or a [connected one](../docs/settings.llms.md#connected-devices). That starts a session in the folder, with a tab and a row in the sidebar. Pick an agent beside the composer and type your first prompt. To pick up an older session, find it in the sidebar: every session on this computer is listed under its project, whichever agent it is from.
+Click **Open a Project** at the top of the sidebar, or press ⌘O, and choose a folder in Emaki’s own panel, on this computer or a [connected one](../docs/settings.llms.md#devices). You can also drop a folder on Emaki’s Dock icon, or open it with Emaki from the Finder. That starts a session in the folder, with a tab and a row in the sidebar. Pick an agent beside the composer and type your first prompt. To pick up an older session, find it in the sidebar: every session on this computer is listed under its project, whichever agent it is from.
 
 Emaki opens on its home page, with your recent projects on each of your computers. The name at the top of the sidebar, or ⌘⇧H, goes home and back.
 
@@ -36,7 +36,7 @@ Emaki copies every Claude Code, Antigravity and Pi session into `~/.alkaline/ema
 
 ## Layout
 
-The sidebar and the chat are always there. Two panels are hidden until you need them: the Files Panel opens at the chat’s left and the Terminal Panel at its right, each from a button at an end of the strip over the chat. Two more things wait in the chat’s margins. The Outline is a drawer that slides out into the left margin, and the Agent CLI, your agent’s own screen, takes the chat’s place from the right margin and gives it back. Each has a seam in its margin, a line with a knob halfway, which shows when the pointer comes near. [Settings](../docs/settings.llms.md#panels) puts each on the side you choose.
+The sidebar and the chat are always there. Two panels are hidden until you need them: the Files Panel opens at the chat’s left and the Terminal Panel at its right, each from a button at an end of the strip over the chat. Two more things wait in the chat’s margins. The Outline is a drawer that slides out into the left margin, and the Agent CLI, your agent’s own screen, takes the chat’s place from the right margin and gives it back. Each has a handle in its margin, a line with a knob halfway, which shows when the pointer comes near. [Settings](../docs/settings.llms.md#conversation) puts each on the side you choose, and can open the two by buttons in place of the handles.
 
 [Projects](../docs/projects.llms.md)
 
@@ -58,10 +58,11 @@ Everything Emaki keeps is in `~/.alkaline/emaki`, beside the other apps of [Alka
 |----|----|
 | `archive/` | every Claude Code, Antigravity and Pi session, copied byte for byte |
 | `logs/` | each session rendered as markdown |
-| `search.db` | the full-text index |
+| `search.db` | the full-text index, and the [tokens](../docs/usage.llms.md) each session used |
 | `agents/` | the [agents you built](../docs/agents.llms.md#your-own-agents), a folder each |
 | `config.json` | your settings |
-| `remote/` | sessions copied from your [connected computers](../docs/settings.llms.md#connected-devices) |
+| `state/` | what the window remembers, with the messages you haven’t sent |
+| `remote/` | sessions copied from your [connected computers](../docs/settings.llms.md#devices) |
 | `remote-files/` | files you opened on them |
 
 Codex never deletes sessions by age, so Emaki reads them where Codex keeps them.

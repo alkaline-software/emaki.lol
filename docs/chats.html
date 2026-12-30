@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -45,14 +45,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1562915e16a7bb36b6a85835f6e478fd.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3fa94827e3dc895fff3ce93c1207c1b4.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1562915e16a7bb36b6a85835f6e478fd.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-29ea7b735fdd34293ae0ca1b10e795ea.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-ede2f53100ef0b49ed3bf8a7b87edd68.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-29ea7b735fdd34293ae0ca1b10e795ea.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-fd2c48a9566847149eacd090c2854837.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-4fc02e3832bd9a47b1f0d0b98ac5d0ce.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-fd2c48a9566847149eacd090c2854837.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7bf235aa509f28caa8bc090ca868c5e2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-c25cd51de9603127d8fb0a716064c338.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-7bf235aa509f28caa8bc090ca868c5e2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -345,6 +345,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Agents</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../docs/usage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Usage</span></a>
+  </div>
+</li>
         <li class="px-0"><hr class="sidebar-divider hi "></li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
@@ -432,6 +438,7 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#transcript" id="toc-transcript" class="nav-link active" data-scroll-target="#transcript">Transcript</a></li>
+  <li><a href="#find-and-export" id="toc-find-and-export" class="nav-link" data-scroll-target="#find-and-export">Find and export</a></li>
   <li><a href="#margins" id="toc-margins" class="nav-link" data-scroll-target="#margins">Margins</a></li>
   <li><a href="#composer" id="toc-composer" class="nav-link" data-scroll-target="#composer">Composer</a></li>
   <li><a href="#mode-model-and-effort" id="toc-mode-model-and-effort" class="nav-link" data-scroll-target="#mode-model-and-effort">Mode, model and effort</a></li>
@@ -471,15 +478,22 @@ ul.task-list li input[type="checkbox"] {
 <section id="transcript" class="level2 i-book-open">
 <h2 class="i-book-open anchored" data-anchor-id="transcript">Transcript</h2>
 <p>Chat transcripts are well-rendered with high-quality interface. Agent tool calls are stacked to release reading pressure. You can expand them and, for Claude Code and Codex, get summaries of each tool call to understand what happened. When the agent asks questions, the card over the composer has a tab for each. Artifacts, background jobs, subagents and important notifications are shown at the bottom right of the composer, and you can toggle them as you need. They work the same way for every agent.</p>
-<p>In a Claude Code session, each of your messages has a rewind button beside its copy button, and a rewind done in the Agent CLI is followed in the chat too. Code blocks have a copy button, and a right click on a link copies it.</p>
+<p>When you scroll up, a button over the composer takes you back to the end, or to what is new. <kbd>⌘+</kbd> and <kbd>⌘−</kbd> make the chat’s words larger and smaller, and <kbd>⌘0</kbd> puts them back.</p>
+<p>In a Claude Code session, each of your messages has a rewind button beside its copy button, and a rewind done in the Agent CLI is followed in the chat too. Code blocks have a copy button, and a right click on a link copies it. Click a file in the chat to open it beside the chat.</p>
+</section>
+<section id="find-and-export" class="level2 i-search">
+<h2 class="i-search anchored" data-anchor-id="find-and-export">Find and export</h2>
+<p><kbd>⌘F</kbd> finds words in the chat, inside tool calls too. It begins at the match nearest to where you are, and <kbd>↩︎</kbd> goes to the next. To look through every session, use the <a href="../docs/projects.html#search">search</a>.</p>
+<p><strong>Export…</strong> in a session’s right-click menu saves the chat as a PDF, a picture, a Word document, a web page or Markdown.</p>
 </section>
 <section id="margins" class="level2 i-layout-dashboard">
 <h2 class="i-layout-dashboard anchored" data-anchor-id="margins">Margins</h2>
-<p>The chat’s two margins each hold a seam, a line down the margin with a knob halfway, shown while the pointer is near. The left one slides out the <a href="../docs/outline.html">Outline</a>, a drawer of every round. The right one switches the chat for the <a href="../docs/agent-cli.html">Agent CLI</a>, your agent’s own screen, and back. <a href="../docs/settings.html#panels">Settings</a> puts each on the side you choose.</p>
+<p>The chat’s two margins each hold a handle, a line down the margin with a knob halfway, shown while the pointer is near. The left one slides out the <a href="../docs/outline.html">Outline</a>, a drawer of every round. The right one switches the chat for the <a href="../docs/agent-cli.html">Agent CLI</a>, your agent’s own screen, and back. <a href="../docs/settings.html#conversation">Settings</a> puts each on the side you choose. It can also show buttons in place of the handles, or neither, which leaves the keys.</p>
 </section>
 <section id="composer" class="level2 i-inbox">
 <h2 class="i-inbox anchored" data-anchor-id="composer">Composer</h2>
-<p>Attach files by pasting, dropping, or the <kbd>+</kbd> button. <strong><code>@</code></strong> picks a file or folder from the project, and <strong><code>/</code></strong> lists the agent’s slash commands and skills. A message that starts with <strong><code>!</code></strong> runs as a shell command in the project’s folder, whichever agent you use, and the chat shows it with its output. Spelling and grammar are checked as you type, and so are English words among Chinese, Japanese or Korean. The composer supports real-time markdown rendering and common keyboard shortcuts. What you’ve typed and attached moves to the <a href="../docs/agent-cli.html">Agent CLI</a>’s input when you switch to it, and back. Press <kbd>Esc</kbd> right after sending to take a message back into the composer.</p>
+<p>Attach files by pasting, dropping, or the <kbd>+</kbd> button. <strong><code>@</code></strong> picks a file or folder from the project, and <strong><code>/</code></strong> lists the agent’s slash commands and skills. A message that starts with <strong><code>!</code></strong> runs as a shell command in the project’s folder, whichever agent you use, and the chat shows it with its output. Spelling and grammar are checked as you type, in the language you write in, and so are English words among Chinese, Japanese or Korean. The composer supports real-time markdown rendering and common keyboard shortcuts. What you’ve typed and attached moves to the <a href="../docs/agent-cli.html">Agent CLI</a>’s input when you switch to it, and back. Press <kbd>Esc</kbd> right after sending to take a message back into the composer.</p>
+<p>What you type and don’t send is kept, and is there again after you quit or update. In an empty composer, <kbd>↑</kbd> brings back the messages you sent.</p>
 <div class="note">
 <p>We proudly recommend using <a href="https://github.com/alkaline-software/kotoba">Kotoba</a> as your dictation app on Emaki or any other composer on your machine. It supports light-weighted models for voice-to-text dictation and post-processing.</p>
 </div>
@@ -487,17 +501,18 @@ ul.task-list li input[type="checkbox"] {
 <section id="mode-model-and-effort" class="level2 i-sparkles">
 <h2 class="i-sparkles anchored" data-anchor-id="mode-model-and-effort">Mode, model and effort</h2>
 <p>By providing three pills under the composer, Emaki made it easy to toggle among different modes, models, and efforts without needing to trigger keyboard commands or <strong><code>/</code></strong> commands (though they are also supported). Each agent has its own lists. Pi has no modes, so its sessions have two pills.</p>
+<p>A new session begins in its agent’s automatic mode, or in the one you set in <a href="../docs/settings.html#agents">Settings</a>. A mode you pick is for that session alone.</p>
 <div class="layout layout-page">
-<div class="fig" data-figure="composer-pills" aria-label="The foot of Emaki's composer, close up: the plus, the mode pill reading Auto mode in amber, the effort pill reading High effort in the accent, the model pill reading Opus 5.5, and send. A pill under the pointer opens its list over it, each choice in its color with a line on what it does and the current one ticked, and a row under the pointer puts its value on the pill.">
+<div class="fig" data-figure="composer-pills" aria-label="The foot of Emaki's composer, close up: the plus, the mode pill reading Auto mode in amber, the effort pill reading High effort in the accent, the model pill reading Opus 5.6, and send. A pill under the pointer opens its list over it, each choice in its color with a line on what it does and the current one ticked, and a row under the pointer puts its value on the pill.">
 
 </div>
 </div>
 </section>
 <section id="status-line" class="level2 i-gauge">
 <h2 class="i-gauge anchored" data-anchor-id="status-line">Status line</h2>
-<p>The row under the composer shows how much of the context window is used and where the agent’s usage limits stand, such as the 5-hour and 7-day windows. Its colors change according to the thresholds. The status line logic is from the <a href="https://github.com/tw93/waza">Waza</a> plugin by <a href="https://github.com/tw93">tw93</a>.</p>
+<p>The row under the composer shows how much of the context window is used and where the agent’s usage limits stand, such as the 5-hour and 7-day windows. Its colors change according to the thresholds. At its end are the tokens the session has used; click them to see what they are and what they would cost (<a href="../docs/usage.html">Usage</a>). The status line logic is from the <a href="https://github.com/tw93/waza">Waza</a> plugin by <a href="https://github.com/tw93">tw93</a>.</p>
 <div class="layout layout-page">
-<div class="fig" data-figure="composer-status" aria-label="The status line under Emaki's composer, close up: Context 38% in green, 5h: 34% with 2h41m left in blue, 7d: 12% with 5d1h left in blue. A part under the pointer stands forward and shows a higher number in the color it takes there.">
+<div class="fig" data-figure="composer-status" aria-label="The status line under Emaki's composer, close up: Context 38% in green, 5h: 34% with 2h41m left in blue, 7d: 12% with 5d1h left in blue, and 412k tokens. A part under the pointer stands forward and shows a higher number in the color it takes there.">
 
 </div>
 </div>

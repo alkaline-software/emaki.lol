@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -45,14 +45,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1562915e16a7bb36b6a85835f6e478fd.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3fa94827e3dc895fff3ce93c1207c1b4.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1562915e16a7bb36b6a85835f6e478fd.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-29ea7b735fdd34293ae0ca1b10e795ea.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-ede2f53100ef0b49ed3bf8a7b87edd68.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-29ea7b735fdd34293ae0ca1b10e795ea.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-fd2c48a9566847149eacd090c2854837.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-4fc02e3832bd9a47b1f0d0b98ac5d0ce.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-fd2c48a9566847149eacd090c2854837.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7bf235aa509f28caa8bc090ca868c5e2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-c25cd51de9603127d8fb0a716064c338.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-7bf235aa509f28caa8bc090ca868c5e2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -345,6 +345,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Agents</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../docs/usage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Usage</span></a>
+  </div>
+</li>
         <li class="px-0"><hr class="sidebar-divider hi "></li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
@@ -432,7 +438,16 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#file-tree" id="toc-file-tree" class="nav-link active" data-scroll-target="#file-tree">File tree</a></li>
-  <li><a href="#file-view-editing" id="toc-file-view-editing" class="nav-link" data-scroll-target="#file-view-editing">File view &amp; editing</a></li>
+  <li><a href="#file-view-editing" id="toc-file-view-editing" class="nav-link" data-scroll-target="#file-view-editing">File view &amp; editing</a>
+  <ul class="collapse">
+  <li><a href="#documents" id="toc-documents" class="nav-link" data-scroll-target="#documents">Documents</a></li>
+  <li><a href="#office-files" id="toc-office-files" class="nav-link" data-scroll-target="#office-files">Office files</a></li>
+  <li><a href="#pdfs" id="toc-pdfs" class="nav-link" data-scroll-target="#pdfs">PDFs</a></li>
+  <li><a href="#notebooks" id="toc-notebooks" class="nav-link" data-scroll-target="#notebooks">Notebooks</a></li>
+  <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a></li>
+  </ul></li>
+  <li><a href="#suggestions" id="toc-suggestions" class="nav-link" data-scroll-target="#suggestions">Suggestions</a></li>
+  <li><a href="#export-and-print" id="toc-export-and-print" class="nav-link" data-scroll-target="#export-and-print">Export and print</a></li>
   <li><a href="#git" id="toc-git" class="nav-link" data-scroll-target="#git">Git</a></li>
   </ul>
 </nav>
@@ -466,31 +481,62 @@ ul.task-list li input[type="checkbox"] {
 
 </div>
 </div>
-<section id="file-tree" class="level2 i-tree-view">
-<h2 class="i-tree-view anchored" data-anchor-id="file-tree">File tree</h2>
-<p>The Files Panel opens from the button at the left end of the strip over the chat, and stays open or closed across launches. The file tree is shown with its root folder expanded. Folders and files are drawn with <a href="https://catppuccin.com">Catppuccin’s file icons</a>. If the project is a git repository, its changes are shown on the folders and files. The file tree supports mouse dragging and common keyboard shortcuts. Folders stick to the top as you scroll, and a folder under the pointer offers New File and New Folder.</p>
+<section id="file-tree" class="level2 i-files">
+<h2 class="i-files anchored" data-anchor-id="file-tree">File tree</h2>
+<p>The Files Panel opens from the button at the left end of the strip over the chat, and stays open or closed across launches. The file tree is shown with its root folder expanded. If the project is a git repository, its changes are shown on the folders and files. The file tree supports mouse dragging and common keyboard shortcuts. Folders stick to the top as you scroll, and a folder under the pointer offers New File and New Folder.</p>
+<p><strong>Navigation</strong>, at the panel’s foot (<kbd>⌘⌥N</kbd>), lists the headings, pages or slides of the file you have open.</p>
 </section>
 <section id="file-view-editing" class="level2 i-file-text">
 <h2 class="i-file-text anchored" data-anchor-id="file-view-editing">File view &amp; editing</h2>
-<p>Click a file to open it in a pane between the tree and the chat; click it again to close it. Markdown, Quarto, LaTeX and Typst documents open in the rendered editor, where you edit them as they read. Other documents, such as HTML, PDF and Word, open in a preview. <kbd>⌘⇧V</kbd> switches a file to the raw editor and back. The enlarge button gives the pane the chat’s room. A file stays where you left it while you work in another project’s tab. You can use common keyboard shortcuts to undo, redo, save, close, and find and replace. A spreadsheet’s preview keeps its row numbers and column letters beside the cells as you scroll.</p>
-<p>Emaki supports format on save for common languages. It is off by default and can be turned on in <a href="../docs/settings.html">Settings</a>: tick all the languages, or only the ones you want.</p>
-<p>Supported file types:</p>
+<p>Click a file to open it in a pane between the tree and the chat; click it again to close it. Its tools stand over it, and the words, the language and the zoom under it. The enlarge button gives the pane the chat’s room. A file stays where you left it while you work in another project’s tab.</p>
 <div class="types">
 <ul>
-<li><span class="t-code">Code</span></li>
 <li><span class="t-markdown">Markdown</span></li>
+<li><span class="t-quarto">Quarto</span></li>
 <li><span class="t-latex">LaTeX</span></li>
 <li><span class="t-typst">Typst</span></li>
-<li><span class="t-csv">CSV and TSV</span></li>
-<li><span class="t-parquet">Parquet</span></li>
 <li><span class="t-word">Word</span></li>
 <li><span class="t-excel">Excel</span></li>
 <li><span class="t-powerpoint">PowerPoint</span></li>
 <li><span class="t-pdf">PDF</span></li>
+<li><span class="t-csv">CSV and TSV</span></li>
+<li><span class="t-parquet">Parquet</span></li>
+<li><span class="t-jupyter">Notebooks</span></li>
+<li><span class="t-code">Code</span></li>
 <li><span class="t-html">HTML</span></li>
 <li><span class="t-pictures">Pictures</span></li>
 </ul>
 </div>
+<p>If another program changes a file while you edit it, Emaki asks which version to save. If the file is deleted, it stays open with your words.</p>
+<section id="documents" class="level3">
+<h3 class="anchored" data-anchor-id="documents">Documents</h3>
+<p>Markdown, Quarto, LaTeX and Typst documents open in the rendered editor, where you edit them as they read. <kbd>⌘⌥S</kbd> switches a file to the raw editor and back.</p>
+</section>
+<section id="office-files" class="level3">
+<h3 class="anchored" data-anchor-id="office-files">Office files</h3>
+<p>Word, Excel and PowerPoint files are laid out as Office does and edited with the tools you know from it. A deck can be presented. You don’t need Office installed.</p>
+</section>
+<section id="pdfs" class="level3">
+<h3 class="anchored" data-anchor-id="pdfs">PDFs</h3>
+<p>Highlight, draw, write, sign and fill in forms. You can also reorder the pages, take some out, and black out what others shouldn’t see.</p>
+</section>
+<section id="notebooks" class="level3">
+<h3 class="anchored" data-anchor-id="notebooks">Notebooks</h3>
+<p>A Jupyter notebook opens as it reads. <kbd>⌘↩︎</kbd> runs a cell in your own Jupyter kernel, and what it prints shows under it.</p>
+</section>
+<section id="code" class="level3">
+<h3 class="anchored" data-anchor-id="code">Code</h3>
+<p>Code is colored in hundreds of languages. <kbd>⌥</kbd> and a click adds a caret, so you can type in several places at once. Emaki supports format on save for common languages. It is off by default and can be turned on in <a href="../docs/settings.html#files">Settings</a>.</p>
+</section>
+</section>
+<section id="suggestions" class="level2 i-pencil">
+<h2 class="i-pencil anchored" data-anchor-id="suggestions">Suggestions</h2>
+<p>As you write in a file, the next words can show in gray after the caret: <kbd>⇥</kbd> takes them, and <kbd>Esc</kbd> puts them away. They come from an agent you already use, Claude Code, Codex or the Antigravity CLI. Turn them on in <a href="../docs/settings.html#writing">Settings</a>.</p>
+<p>The agent’s maker is sent the file’s name and the words around the caret. A file that may hold a secret, such as <code>.env</code> or a key, is never sent.</p>
+</section>
+<section id="export-and-print" class="level2 i-file-export">
+<h2 class="i-file-export anchored" data-anchor-id="export-and-print">Export and print</h2>
+<p><strong>Export…</strong> (<kbd>⌘⇧E</kbd>) makes the file into another kind: Markdown into a PDF, a Word document or a web page, a Word document into Markdown, slides into pictures. You see the pages before you save. <kbd>⌘P</kbd> prints.</p>
 </section>
 <section id="git" class="level2 i-git-branch">
 <h2 class="i-git-branch anchored" data-anchor-id="git">Git</h2>

@@ -49,348 +49,213 @@
     "text": "Margins\nOn each side of the agent chat, you can hover and toggle 2 more panels. The left margin gives you the outline panel with quick jumping and summarizing; the right margin lets you switch between the rendered UI and the original CLI."
   },
   {
-    "objectID": "docs/settings.html",
-    "href": "docs/settings.html",
-    "title": "Settings ⌘,",
+    "objectID": "docs/terminal.html",
+    "href": "docs/terminal.html",
+    "title": "Terminal Panel ⌘⇧S",
     "section": "",
-    "text": "Your avatar and name, the window’s theme, and its accent: Periwinkle, Orchid, Rose, Amber, Moss, Jade or Teal. The list at the right of the section’s name picks the window’s language, from eight. Under Power, a switch keeps the display on while a session works.",
+    "text": "Opening a terminal and cd-ing to the project is easy, but doing it again and again is a pain. Emaki solves it for you! The Terminal Panel gives you terminal tabs that open in the project’s folder, from the button at the right end of the strip over the chat. Use the + button or ⌘T to open a new tab, and ⌘W to close one. Inside the terminal, you can use your mouse, scrolling, keyboard shortcuts, and input methods for languages such as Chinese and Japanese; Esc and the Option keys go to the program. On Windows and Linux the keys are your system terminal’s: Ctrl with a letter goes to the shell, and the panel’s own keys add Shift (Ctrl⇧T, Ctrl⇧W, Ctrl⇧C, Ctrl⇧V).\nIts look is inspired by Kaku, in the window’s own colors and font.\n\n\n\n Back to top",
     "crumbs": [
       "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Settings"
+      "Panels",
+      "Terminal"
     ]
   },
   {
-    "objectID": "docs/settings.html#appearance",
-    "href": "docs/settings.html#appearance",
-    "title": "Settings ⌘,",
+    "objectID": "docs/projects.html#projects",
+    "href": "docs/projects.html#projects",
+    "title": "Projects",
+    "section": "Projects",
+    "text": "Projects\nAll sessions in Emaki are project-based, all listed in the sidebar. Open a Project at its top (⌘O) opens a folder in Emaki’s own panel and starts a session there; the folder moves to the top of your projects. You can also drop a folder on Emaki’s Dock icon, or open it with Emaki from the Finder. The panel shows a folder as a list, in columns or as icons, sorted as you like, with your usual folders pinned at its left. On your own computer, Settings can open the system’s dialog instead.\nTo start another session in a project, click the + on its row, or press ⌘T in the project you are in. Pinned projects stand first, and you can show or hide sessions.\nTwo buttons stand at the right of the computer’s name. The first folds every open project at once, and what is open or shut stays so after a relaunch. The second, Pull All Repos, pulls every project that is a git repository and has new commits to pull; it is pale while none has. A project’s right-click menu has Pull too, and Usage, the tokens it used.\nBeside Open a Project, a small card holds All Sessions (⌘L), Agents (⌘E) and Usage (⌘⇧U); a second click on the lit one closes its page. The name at the very top goes to the home page and back (⌘⇧H), where your recent projects on each computer stand two to a row.\nWhat you put away is a line of buttons at the foot of your projects: Archived, Old (projects whose folder is gone), Temporary, Hidden, and the Trash. Each opens its list over the line. If you rename or move a project’s folder, its sessions follow it.\nThe projects belong to one computer, named at the top of their card: This computer, or a device you saved in Settings, Devices. The switcher at the foot of the sidebar lists your computers and opens one; Connect a Device… under them adds another. The network icon beside a computer’s name is green while it is connected. One that isn’t shows why (Asleep, Out of reach, Disconnected) and a button for each of its addresses to connect by.\nA session on another computer runs there, with that computer’s files, terminal and git. Its Antigravity and Pi sessions are not listed yet.\nPut away (⌘⇧B), the sidebar folds to a rail of icons: search, Open a Project, All Sessions, Agents, Usage, and Projects, which opens your projects beside the rail until you choose one.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Main System",
+      "Projects"
+    ]
+  },
+  {
+    "objectID": "docs/projects.html#sessions",
+    "href": "docs/projects.html#sessions",
+    "title": "Projects",
+    "section": "Sessions",
+    "text": "Sessions\n\nIn the sidebar\nSessions are managed under their projects. A session’s leading logo tells you which agent it belongs to and lights up while the agent runs. A dot shows where the session stands: orange while a question waits for you, blue while the agent works or something it started still runs, green for half an hour after it finishes. A project’s folder shows the most urgent of these colors. A bar at the left marks a session that is open in a tab. A session you open from anywhere, such as the search, is shown in its place in the sidebar. Claude Code, Codex, Antigravity and Pi sessions sit side by side, each read from the agent’s own files.\n\n\nAll Sessions\nAll Sessions (⌘L) lists every project and session with the day it was last used. This page provides plenty of ways of easily managing your existing sessions.\n\n\nWhile you are away\nThe Dock icon counts the sessions that finished or need you while you were in another app. Settings turns on a notification for each; click it to open the session.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Main System",
+      "Projects"
+    ]
+  },
+  {
+    "objectID": "docs/projects.html#search",
+    "href": "docs/projects.html#search",
+    "title": "Projects",
+    "section": "Search",
+    "text": "Search\n⌘K searches the words of every session, live and archived. Each result shows its best matches and who said them. ↑ and ↓ go through the results, and ↩︎ opens the session at the match.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Main System",
+      "Projects"
+    ]
+  },
+  {
+    "objectID": "docs/projects.html#archiving",
+    "href": "docs/projects.html#archiving",
+    "title": "Projects",
+    "section": "Archiving",
+    "text": "Archiving\nClaude Code deletes its transcripts after 30 days. Emaki copies each one into ~/.alkaline/emaki/archive, and each Antigravity and Pi transcript too. Codex never deletes sessions by age, so Emaki reads them in place.\nAn archived session is kept but not continued until you unarchive it. You can archive and unarchive Claude Code, Codex and Pi sessions yourself; the Antigravity CLI keeps its conversations itself. An unarchived Claude Code session goes back to Claude Code dated now, so its thirty days start again.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Main System",
+      "Projects"
+    ]
+  },
+  {
+    "objectID": "docs/projects.html#tabs",
+    "href": "docs/projects.html#tabs",
+    "title": "Projects",
+    "section": "Tabs",
+    "text": "Tabs\nEach open session is a tab, grouped by project. ⌘1 to ⌘9 switch tabs, ⌘W closes one, ⌘⇧T reopens the last one closed, and you can drag tabs to reorder them. If you quit while sessions are working, Emaki asks first.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Main System",
+      "Projects"
+    ]
+  },
+  {
+    "objectID": "docs/keys.html",
+    "href": "docs/keys.html",
+    "title": "Keys",
     "section": "",
-    "text": "Your avatar and name, the window’s theme, and its accent: Periwinkle, Orchid, Rose, Amber, Moss, Jade or Teal. The list at the right of the section’s name picks the window’s language, from eight. Under Power, a switch keeps the display on while a session works.",
+    "text": "⌘ on macOS, Ctrl elsewhere, and ⌥ is Alt.",
     "crumbs": [
       "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Settings"
+      "Keys"
     ]
   },
   {
-    "objectID": "docs/settings.html#text",
-    "href": "docs/settings.html#text",
-    "title": "Settings ⌘,",
-    "section": "Text",
-    "text": "Text\nTwo pages, Fonts and Size, chosen at the right of the section’s name.\n\nFonts\n\n\n\nEight faces for the chat, four for CJK text, and four monospace faces for code and the terminals. Custom uses any font on your computer.\n\n\nSize\n\n\n\nSmall, Medium and Large set every place at once. Custom is your own set: each place’s size, stepped a point at a time or typed. The rendered editor’s size is the previews’ too.",
-    "crumbs": [
-      "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Settings"
-    ]
-  },
-  {
-    "objectID": "docs/settings.html#conversation",
-    "href": "docs/settings.html#conversation",
-    "title": "Settings ⌘,",
-    "section": "Conversation",
-    "text": "Conversation\n\n\n\nHow the chat draws the agent’s work: three or more tool calls in a row fold into one row that opens, and the Outline can be turned off. Then the composer: the key that sends, auto-capitalization, live markdown, and spelling and grammar checked as you type, in US or UK English, Spanish, French or German. Spanish, French and German are checked on a Mac only.",
-    "crumbs": [
-      "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Settings"
-    ]
-  },
-  {
-    "objectID": "docs/settings.html#model-calls",
-    "href": "docs/settings.html#model-calls",
-    "title": "Settings ⌘,",
-    "section": "Model calls",
-    "text": "Model calls\n\n\n\nEverything Emaki asks a small model for, each a call on your account: the plain-word explanations of tool calls, and the Outline’s labels and summaries. Each has a switch, and Claude Code and Codex each have a model to choose for them, from their own lists.",
-    "crumbs": [
-      "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Settings"
-    ]
-  },
-  {
-    "objectID": "docs/settings.html#new-sessions",
-    "href": "docs/settings.html#new-sessions",
-    "title": "Settings ⌘,",
-    "section": "New sessions",
-    "text": "New sessions\n\n\n\nEach agent’s permission mode, model and effort for a new session. Pi has no permission modes. The pills under the composer change them for one session (Chats).",
-    "crumbs": [
-      "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Settings"
-    ]
-  },
-  {
-    "objectID": "docs/settings.html#panels",
-    "href": "docs/settings.html#panels",
-    "title": "Settings ⌘,",
+    "objectID": "docs/keys.html#panels",
+    "href": "docs/keys.html#panels",
+    "title": "Keys",
     "section": "Panels",
-    "text": "Panels\n\n\n\nWhich side each goes on: the Files Panel and the Terminal Panel, one at each side of the chat, and in its margins the Outline’s seam and the layout’s, which brings in the Agent CLI. Each pair is one choice, in the order they stand from left to right.",
+    "text": "Panels\nHold ⇧ with ⌘, and the letter shows or hides something beside the chat, or switches what shows. The letter is the thing’s first, and B is the sidebar’s.\n\n\n\n\n\n\n\n⌘⇧B\nthe sidebar, with your projects and their sessions; ⌘B too\n\n\n⌘⇧F\nFiles Panel\n\n\n⌘⇧S\nTerminal Panel\n\n\n⌘⇧O\nthe Outline’s drawer\n\n\n⌘⇧L\nthe layout: the Agent CLI in the chat’s place, or the chat\n\n\n⌘⇧G\ngit’s Changes sheet",
     "crumbs": [
       "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Settings"
+      "Keys"
     ]
   },
   {
-    "objectID": "docs/settings.html#files",
-    "href": "docs/settings.html#files",
-    "title": "Settings ⌘,",
+    "objectID": "docs/keys.html#pages",
+    "href": "docs/keys.html#pages",
+    "title": "Keys",
+    "section": "Pages",
+    "text": "Pages\n\n\n\n\n\n\n\n⌘⇧H\nthe home page, and back\n\n\n⌘K\nsearch every session\n\n\n⌘O\nopen a project; ⌘N too\n\n\n⌘T\nnew session in this project\n\n\n⌘L\nAll Sessions\n\n\n⌘E\nAgents\n\n\n⌘⇧U\nUsage\n\n\n⌘,\nSettings",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Keys"
+    ]
+  },
+  {
+    "objectID": "docs/keys.html#chat",
+    "href": "docs/keys.html#chat",
+    "title": "Keys",
+    "section": "Chat",
+    "text": "Chat\n\n\n\n\n\n\n\n⌘↩︎\nsend, or commit in the Changes sheet\n\n\n↑\nin an empty composer, the message you sent before\n\n\n⇧Tab\nthe next mode\n\n\n⌘F\nfind in this chat\n\n\n⌘G · ⌘⇧G\nthe next match and the one before, while the find is open\n\n\n⌘+ · ⌘− · ⌘0\nlarger, smaller, and the size in Settings; in a file, the file\n\n\n⌘⇧V\npaste as plain text\n\n\n⌘1 to ⌘9\ntabs\n\n\n⌘W · ⌘⇧T\nclose a tab, reopen the last\n\n\n⌘⇧N\nnew branch\n\n\n⌘R\nrefresh\n\n\nEsc\nstop, or close what is open",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Keys"
+    ]
+  },
+  {
+    "objectID": "docs/keys.html#files",
+    "href": "docs/keys.html#files",
+    "title": "Keys",
     "section": "Files",
-    "text": "Files\n\n\n\nWhether a file opens rendered or in the raw editor, whether Open a Project uses Emaki’s panel or, on your own computer, the system’s dialog, and format on save with the languages it covers, each with its own formatter. Reset puts back the folders Open a Project had pinned at first.",
+    "text": "Files\n\n\n\n\n\n\n\n⌘S · ⌘⌥⇧S\nsave, save as\n\n\n⌘⌥S\nrendered or raw\n\n\n⌘⌥N\nNavigation, the file’s headings, pages or slides\n\n\n⌘F · ⌘⌥F\nfind, replace; replace is Ctrl H on Windows and Linux\n\n\n⌥Z\nwrap lines\n\n\n⌘⇧E · ⌘P\nexport, print; with no file open, the chat\n\n\n\n\nIn a PDF\n\n\n\n\n\n\n\n⌥↓ · ⌥↑\nnext page, previous page\n\n\n⌘[ · ⌘]\nback, forward\n\n\n⌘⌥G\ngo to a page\n\n\n⌘⌥0 · ⌘⌥2\nthe whole page, two pages\n\n\n⌘⌥L · ⌘⌥R\nrotate left, right\n\n\n⌘D\nbookmark this page\n\n\n⌘⌥I\ndark pages\n\n\n⌘⇧A\nthe tools for marking up\n\n\n⌘⇧Y · ⌘⌥U · ⌘⌥X\nhighlight, underline, strike through",
     "crumbs": [
       "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Settings"
+      "Keys"
     ]
   },
   {
-    "objectID": "docs/settings.html#terminal",
-    "href": "docs/settings.html#terminal",
-    "title": "Settings ⌘,",
+    "objectID": "docs/keys.html#terminal",
+    "href": "docs/keys.html#terminal",
+    "title": "Keys",
     "section": "Terminal",
-    "text": "Terminal\n\n\n\nThe terminal’s theme, its cursor, ligatures and copy on select. Its face is set in Fonts and its size in Size.",
+    "text": "Terminal\n\n\n\n\n\n\n\n⌘T · ⌘N\nnew tab\n\n\n⌘W\nclose the tab\n\n\n⌘K\nclear the screen",
     "crumbs": [
       "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Settings"
+      "Keys"
     ]
   },
   {
-    "objectID": "docs/settings.html#connected-devices",
-    "href": "docs/settings.html#connected-devices",
-    "title": "Settings ⌘,",
-    "section": "Connected Devices",
-    "text": "Connected Devices\n\n\n\nIn this section, you can connect to another computer in your local network, or other networks (which needs online service like Tailscale).\n\n\nTurn on Remote Login\nOn the target computer, in System Settings, Sharing (for Linux, start its ssh server).\n\n\nConnect\nFill in the address and password of the target computer.\n\n\nSign in\nThe sign-in credentials don’t work cross-computer, so you need to sign in from your controlling computer. Click Credentials beside the computer’s name, then the mark of an agent or GitHub that isn’t signed in. The Antigravity CLI signs in on that computer’s own screen.",
+    "objectID": "docs/keys.html#your-own",
+    "href": "docs/keys.html#your-own",
+    "title": "Keys",
+    "section": "Your own",
+    "text": "Your own\nSettings, Shortcuts, changes most of these keys, and those of the raw editor. A key already taken is refused, and a button puts a changed key back.",
     "crumbs": [
       "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Settings"
+      "Keys"
     ]
   },
   {
-    "objectID": "docs/settings.html#shortcuts",
-    "href": "docs/settings.html#shortcuts",
-    "title": "Settings ⌘,",
-    "section": "Shortcuts",
-    "text": "Shortcuts\n\n\n\nThe keys of the window’s commands, in two lists: the window’s, Sessions and Panels, and the raw editor’s Sublime Text commands, Lines and Text. Click a command’s keys and press new ones; a key already taken is refused, and a button puts a changed key back. The Keys page lists them as they begin.",
+    "objectID": "docs/files.html#file-tree",
+    "href": "docs/files.html#file-tree",
+    "title": "Files Panel ⌘⇧F",
+    "section": "File tree",
+    "text": "File tree\nThe Files Panel opens from the button at the left end of the strip over the chat, and stays open or closed across launches. The file tree is shown with its root folder expanded. If the project is a git repository, its changes are shown on the folders and files. The file tree supports mouse dragging and common keyboard shortcuts. Folders stick to the top as you scroll, and a folder under the pointer offers New File and New Folder.\nNavigation, at the panel’s foot (⌘⌥N), lists the headings, pages or slides of the file you have open.",
     "crumbs": [
       "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Settings"
+      "Panels",
+      "Files"
     ]
   },
   {
-    "objectID": "docs/settings.html#about",
-    "href": "docs/settings.html#about",
-    "title": "Settings ⌘,",
-    "section": "About",
-    "text": "About\nWho makes Emaki, the version, and updates: Emaki checks once a day, and installs nothing without you.",
+    "objectID": "docs/files.html#file-view-editing",
+    "href": "docs/files.html#file-view-editing",
+    "title": "Files Panel ⌘⇧F",
+    "section": "File view & editing",
+    "text": "File view & editing\nClick a file to open it in a pane between the tree and the chat; click it again to close it. Its tools stand over it, and the words, the language and the zoom under it. The enlarge button gives the pane the chat’s room. A file stays where you left it while you work in another project’s tab.\n\n\nMarkdown\nQuarto\nLaTeX\nTypst\nWord\nExcel\nPowerPoint\nPDF\nCSV and TSV\nParquet\nNotebooks\nCode\nHTML\nPictures\n\n\nIf another program changes a file while you edit it, Emaki asks which version to save. If the file is deleted, it stays open with your words.\n\nDocuments\nMarkdown, Quarto, LaTeX and Typst documents open in the rendered editor, where you edit them as they read. ⌘⌥S switches a file to the raw editor and back.\n\n\nOffice files\nWord, Excel and PowerPoint files are laid out as Office does and edited with the tools you know from it. A deck can be presented. You don’t need Office installed.\n\n\nPDFs\nHighlight, draw, write, sign and fill in forms. You can also reorder the pages, take some out, and black out what others shouldn’t see.\n\n\nNotebooks\nA Jupyter notebook opens as it reads. ⌘↩︎ runs a cell in your own Jupyter kernel, and what it prints shows under it.\n\n\nCode\nCode is colored in hundreds of languages. ⌥ and a click adds a caret, so you can type in several places at once. Emaki supports format on save for common languages. It is off by default and can be turned on in Settings.",
     "crumbs": [
       "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Settings"
+      "Panels",
+      "Files"
     ]
   },
   {
-    "objectID": "docs/outline.html",
-    "href": "docs/outline.html",
-    "title": "Outline ⌘⇧O",
-    "section": "",
-    "text": "Going back through a long session is a pain. The Outline lists every round of the chat under its day, each with its time and a short label of what came of it, written by a small model of your agent’s, the one Settings, Model calls names for it. Click an entry to scroll back to its round. In an Antigravity or Pi session, each entry is your message’s own words, with no labels or summaries.",
+    "objectID": "docs/files.html#suggestions",
+    "href": "docs/files.html#suggestions",
+    "title": "Files Panel ⌘⇧F",
+    "section": "Suggestions",
+    "text": "Suggestions\nAs you write in a file, the next words can show in gray after the caret: ⇥ takes them, and Esc puts them away. They come from an agent you already use, Claude Code, Codex or the Antigravity CLI. Turn them on in Settings.\nThe agent’s maker is sent the file’s name and the words around the caret. A file that may hold a secret, such as .env or a key, is never sent.",
     "crumbs": [
       "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Margins",
-      "Outline"
+      "Panels",
+      "Files"
     ]
   },
   {
-    "objectID": "docs/outline.html#the-drawer",
-    "href": "docs/outline.html#the-drawer",
-    "title": "Outline ⌘⇧O",
-    "section": "The drawer",
-    "text": "The drawer\nThe Outline lives in the chat’s left margin. Move the pointer there and a seam appears, a line down the margin with a knob halfway. Click the knob, or press ⌘⇧O, and the drawer slides out, the chat moving over for it; click again to put it away. It belongs to the chat: switching to the Agent CLI folds it away, and the chat brings it back as it was.",
+    "objectID": "docs/files.html#export-and-print",
+    "href": "docs/files.html#export-and-print",
+    "title": "Files Panel ⌘⇧F",
+    "section": "Export and print",
+    "text": "Export and print\nExport… (⌘⇧E) makes the file into another kind: Markdown into a PDF, a Word document or a web page, a Word document into Markdown, slides into pictures. You see the pages before you save. ⌘P prints.",
     "crumbs": [
       "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Margins",
-      "Outline"
+      "Panels",
+      "Files"
     ]
   },
   {
-    "objectID": "docs/outline.html#summaries",
-    "href": "docs/outline.html#summaries",
-    "title": "Outline ⌘⇧O",
-    "section": "Summaries",
-    "text": "Summaries\nSummarize session, under the entries, writes a summary of the session in bullets and heads the entries with sections. Update brings it up to date from the new rounds alone, and Hide puts it away. The Outline summaries switch in Settings, Model calls turns the labels and summaries off while keeping the Outline.\nEach label and summary is a call to a small model of your agent’s, on your account. Settings turns them off, which keeps the Outline without them, and chooses the model for each agent. Settings, Conversation, turns the Outline itself off.",
+    "objectID": "docs/files.html#git",
+    "href": "docs/files.html#git",
+    "title": "Files Panel ⌘⇧F",
+    "section": "Git",
+    "text": "Git\nIf the project is a git repository, the git buttons appear in the Files Panel’s header. Click the branch name to switch branches or create a new one (⌘⇧N). You can also fetch, pull, and push from there, and the branch button shows a dot while there are commits to pull. A pull blocked by your local changes offers to stash them and continue.\nThe Changes pill (⌘⇧G) opens the Changes sheet. There you can review your changes, write a commit message, commit (⌘↩︎), and push (⌘P). The sheet’s History side lists your past commits.",
     "crumbs": [
       "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Margins",
-      "Outline"
+      "Panels",
+      "Files"
     ]
-  },
-  {
-    "objectID": "docs/index.html",
-    "href": "docs/index.html",
-    "title": "Get Started",
-    "section": "",
-    "text": "For macOS, Windows and Linux.\n\n\nDownload \n\nmacOS Apple silicon macOS Intel Windows x64 Windows ARM Linux x64 .deb Linux ARM .deb Linux x64 AppImage Linux ARM AppImage Other systems\n\n\n\n\n\nEmaki works with Claude Code, Codex, the Antigravity CLI and Pi.\n\nClaude Code Codex Antigravity Pi\n\n\n\n\nInstall Git and the GitHub CLI to commit, branch and push from Emaki.\n\nGit GitHub\n\n\n\nThe Agents page (⌘E) checks whether your agents and Git are installed and walks you through installing them.",
-    "crumbs": [
-      "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Get Started"
-    ]
-  },
-  {
-    "objectID": "docs/index.html#install",
-    "href": "docs/index.html#install",
-    "title": "Get Started",
-    "section": "",
-    "text": "For macOS, Windows and Linux.\n\n\nDownload \n\nmacOS Apple silicon macOS Intel Windows x64 Windows ARM Linux x64 .deb Linux ARM .deb Linux x64 AppImage Linux ARM AppImage Other systems\n\n\n\n\n\nEmaki works with Claude Code, Codex, the Antigravity CLI and Pi.\n\nClaude Code Codex Antigravity Pi\n\n\n\n\nInstall Git and the GitHub CLI to commit, branch and push from Emaki.\n\nGit GitHub\n\n\n\nThe Agents page (⌘E) checks whether your agents and Git are installed and walks you through installing them.",
-    "crumbs": [
-      "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Get Started"
-    ]
-  },
-  {
-    "objectID": "docs/index.html#open-a-project",
-    "href": "docs/index.html#open-a-project",
-    "title": "Get Started",
-    "section": "Open a project",
-    "text": "Open a project\nClick Open a Project at the top of the sidebar, or press ⌘O, and choose a folder in Emaki’s own panel, on this computer or a connected one. That starts a session in the folder, with a tab and a row in the sidebar. Pick an agent beside the composer and type your first prompt. To pick up an older session, find it in the sidebar: every session on this computer is listed under its project, whichever agent it is from.\nEmaki opens on its home page, with your recent projects on each of your computers. The name at the top of the sidebar, or ⌘⇧H, goes home and back.\nEmaki copies every Claude Code, Antigravity and Pi session into ~/.alkaline/emaki/archive, and keeps catching up, so a session the agent has deleted is still here. See Projects.",
-    "crumbs": [
-      "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Get Started"
-    ]
-  },
-  {
-    "objectID": "docs/index.html#layout",
-    "href": "docs/index.html#layout",
-    "title": "Get Started",
-    "section": "Layout",
-    "text": "Layout\nThe sidebar and the chat are always there. Two panels are hidden until you need them: the Files Panel opens at the chat’s left and the Terminal Panel at its right, each from a button at an end of the strip over the chat. Two more things wait in the chat’s margins. The Outline is a drawer that slides out into the left margin, and the Agent CLI, your agent’s own screen, takes the chat’s place from the right margin and gives it back. Each has a seam in its margin, a line with a knob halfway, which shows when the pointer comes near. Settings puts each on the side you choose.\n\n\n\n\n\nProjects\n\n\nChats\n\n\nFiles ⌘⇧F\n\n\nOutline ⌘⇧O\n\n\nTerminal ⌘⇧S\n\n\nAgent CLI ⌘⇧L",
-    "crumbs": [
-      "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Get Started"
-    ]
-  },
-  {
-    "objectID": "docs/index.html#what-emaki-keeps",
-    "href": "docs/index.html#what-emaki-keeps",
-    "title": "Get Started",
-    "section": "What Emaki keeps",
-    "text": "What Emaki keeps\nEverything Emaki keeps is in ~/.alkaline/emaki, beside the other apps of Alkaline Software. An older ~/.emaki moves there by itself.\n\n\n\n\n\n\n\narchive/\nevery Claude Code, Antigravity and Pi session, copied byte for byte\n\n\nlogs/\neach session rendered as markdown\n\n\nsearch.db\nthe full-text index\n\n\nagents/\nthe agents you built, a folder each\n\n\nconfig.json\nyour settings\n\n\nremote/\nsessions copied from your connected computers\n\n\nremote-files/\nfiles you opened on them\n\n\n\nCodex never deletes sessions by age, so Emaki reads them where Codex keeps them.\nEmaki changes one setting in Claude Code: its status line, which feeds Emaki’s own status line under the composer. To put yours back, run emaki-core statusline restore.",
-    "crumbs": [
-      "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Get Started"
-    ]
-  },
-  {
-    "objectID": "docs/chats.html#transcript",
-    "href": "docs/chats.html#transcript",
-    "title": "Chats",
-    "section": "Transcript",
-    "text": "Transcript\nChat transcripts are well-rendered with high-quality interface. Agent tool calls are stacked to release reading pressure. You can expand them and, for Claude Code and Codex, get summaries of each tool call to understand what happened. When the agent asks questions, the card over the composer has a tab for each. Artifacts, background jobs, subagents and important notifications are shown at the bottom right of the composer, and you can toggle them as you need. They work the same way for every agent.\nIn a Claude Code session, each of your messages has a rewind button beside its copy button, and a rewind done in the Agent CLI is followed in the chat too. Code blocks have a copy button, and a right click on a link copies it.",
-    "crumbs": [
-      "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Main System",
-      "Chats"
-    ]
-  },
-  {
-    "objectID": "docs/chats.html#margins",
-    "href": "docs/chats.html#margins",
-    "title": "Chats",
-    "section": "Margins",
-    "text": "Margins\nThe chat’s two margins each hold a seam, a line down the margin with a knob halfway, shown while the pointer is near. The left one slides out the Outline, a drawer of every round. The right one switches the chat for the Agent CLI, your agent’s own screen, and back. Settings puts each on the side you choose.",
-    "crumbs": [
-      "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Main System",
-      "Chats"
-    ]
-  },
-  {
-    "objectID": "docs/chats.html#composer",
-    "href": "docs/chats.html#composer",
-    "title": "Chats",
-    "section": "Composer",
-    "text": "Composer\nAttach files by pasting, dropping, or the + button. @ picks a file or folder from the project, and / lists the agent’s slash commands and skills. A message that starts with ! runs as a shell command in the project’s folder, whichever agent you use, and the chat shows it with its output. Spelling and grammar are checked as you type, and so are English words among Chinese, Japanese or Korean. The composer supports real-time markdown rendering and common keyboard shortcuts. What you’ve typed and attached moves to the Agent CLI’s input when you switch to it, and back. Press Esc right after sending to take a message back into the composer.\n\nWe proudly recommend using Kotoba as your dictation app on Emaki or any other composer on your machine. It supports light-weighted models for voice-to-text dictation and post-processing.",
-    "crumbs": [
-      "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Main System",
-      "Chats"
-    ]
-  },
-  {
-    "objectID": "docs/chats.html#mode-model-and-effort",
-    "href": "docs/chats.html#mode-model-and-effort",
-    "title": "Chats",
-    "section": "Mode, model and effort",
-    "text": "Mode, model and effort\nBy providing three pills under the composer, Emaki made it easy to toggle among different modes, models, and efforts without needing to trigger keyboard commands or / commands (though they are also supported). Each agent has its own lists. Pi has no modes, so its sessions have two pills.",
-    "crumbs": [
-      "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Main System",
-      "Chats"
-    ]
-  },
-  {
-    "objectID": "docs/chats.html#status-line",
-    "href": "docs/chats.html#status-line",
-    "title": "Chats",
-    "section": "Status line",
-    "text": "Status line\nThe row under the composer shows how much of the context window is used and where the agent’s usage limits stand, such as the 5-hour and 7-day windows. Its colors change according to the thresholds. The status line logic is from the Waza plugin by tw93.",
-    "crumbs": [
-      "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Main System",
-      "Chats"
-    ]
-  },
-  {
-    "objectID": "docs/agent-cli.html",
-    "href": "docs/agent-cli.html",
-    "title": "Agent CLI ⌘⇧L",
-    "section": "",
-    "text": "If you want your agent’s original CLI, this is it. The Agent CLI is your agent’s own screen (Claude Code, Codex, the Antigravity CLI or Pi), running the same session, and it takes the chat’s place. Move the pointer to the chat’s right margin and a seam appears, a line down the margin with a knob halfway. Click the knob, or press ⌘⇧L, and the terminal slides in over the chat; the same seam switches back. The app calls the two the CLI layout and the rendered layout, and each tab keeps the one you chose for it.\nSwitching never restarts the session. A message sent in either shows in the other, and what you’ve typed but not sent comes with you when you switch, so you can continue in whichever you like. As in the Terminal Panel, you can use your mouse, scrolling, keyboard shortcuts, and input methods. The Outline folds away with the chat and comes back with it.\n\n\n\n Back to top",
-    "crumbs": [
-      "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Margins",
-      "Agent CLI"
-    ]
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
-    "section": "",
-    "text": "絵 巻"
-  },
-  {
-    "objectID": "about.html#the-name",
-    "href": "about.html#the-name",
-    "title": "About",
-    "section": "The name",
-    "text": "The name\nAn emaki (絵巻) is a Japanese picture handscroll: a long painted scene held between two rolls, read by winding it from one to the other. It is colorful, enchanting, and easy to handle.\nOur aim with Emaki is to give you the same experience: a colorful, enchanting, and easy-to-use studio for your agent sessions, with clear guidance, supportive panels, and small, versatile features for a smooth development experience."
-  },
-  {
-    "objectID": "about.html#our-motivation",
-    "href": "about.html#our-motivation",
-    "title": "About",
-    "section": "Our motivation",
-    "text": "Our motivation\nEmaki started with the pain of managing numerous agent sessions.\nWorking with agents has become the way many of us develop software. But as sessions pile up, managing them becomes a pain, especially with several agents, each storing its sessions its own way on your computer. Emaki helps you manage them: you can create, continue, archive, and delete sessions in one place.\nClaude Code silently deletes its sessions after 30 days. Emaki archives them automatically, and you can continue one by unarchiving it.\nFrom there, we made Emaki much more versatile. It has grown into an ADE, an agentic development environment, because we believe it is a better way to work with agents than the traditional IDE."
-  },
-  {
-    "objectID": "about.html#app-structure",
-    "href": "about.html#app-structure",
-    "title": "About",
-    "section": "App structure",
-    "text": "App structure\nEmaki is written in Rust, with GPUI, the Zed editor’s UI framework, and gpui-component for the window.\ncrates/emaki-core   core logic\ncrates/emaki-app    the window\nvendor/             gpui, modified to meet our needs\ndocs/               how each part is built\nscripts/            miscellaneous"
-  },
-  {
-    "objectID": "about.html#meet-the-team",
-    "href": "about.html#meet-the-team",
-    "title": "About",
-    "section": "Meet the team",
-    "text": "Meet the team\n\n\n\nAlkaline Software\nAlkaline Software is a development team of two engineers and data scientists, John Paul Helveston and Pingfan Hu, who enjoy building “basic” software. Alkaline means “basic” (a high pH), and basic is what our software is meant to be: things that should plainly exist. Emaki is one of them, a development environment for the agentic era that anyone who works with agents can use."
-  },
-  {
-    "objectID": "about.html#credits",
-    "href": "about.html#credits",
-    "title": "About",
-    "section": "Credits",
-    "text": "Credits\n\nFigures are based on the line-drawing manner of hairline’s figures, with our own modifications.\nIn-app icons are taken from Tabler’s outline set, with our own modifications.\nThe file tree’s icons are from Catppuccin.\nThe code colors are Rosé Pine’s hues, retinted for contrast.\nThe terminal keeps Kaku’s cream in the light appearance.\nEvery face the app carries is under the SIL Open Font License, and so are this site’s: Source Serif 4, Source Sans 3, JetBrains Mono and Belleza.\nThe site is made with Quarto."
-  },
-  {
-    "objectID": "about.html#license",
-    "href": "about.html#license",
-    "title": "About",
-    "section": "License",
-    "text": "License\nMIT. © 2026 John Paul Helveston, Pingfan Hu, and Alkaline Software.\nThe source is at github.com/alkaline-software/emaki, and this site’s at github.com/alkaline-software/emaki.lol."
   },
   {
     "objectID": "docs/agents.html",
@@ -437,143 +302,392 @@
     ]
   },
   {
-    "objectID": "docs/files.html#file-tree",
-    "href": "docs/files.html#file-tree",
-    "title": "Files Panel ⌘⇧F",
-    "section": "File tree",
-    "text": "File tree\nThe Files Panel opens from the button at the left end of the strip over the chat, and stays open or closed across launches. The file tree is shown with its root folder expanded. Folders and files are drawn with Catppuccin’s file icons. If the project is a git repository, its changes are shown on the folders and files. The file tree supports mouse dragging and common keyboard shortcuts. Folders stick to the top as you scroll, and a folder under the pointer offers New File and New Folder.",
-    "crumbs": [
-      "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Panels",
-      "Files"
-    ]
-  },
-  {
-    "objectID": "docs/files.html#file-view-editing",
-    "href": "docs/files.html#file-view-editing",
-    "title": "Files Panel ⌘⇧F",
-    "section": "File view & editing",
-    "text": "File view & editing\nClick a file to open it in a pane between the tree and the chat; click it again to close it. Markdown, Quarto, LaTeX and Typst documents open in the rendered editor, where you edit them as they read. Other documents, such as HTML, PDF and Word, open in a preview. ⌘⇧V switches a file to the raw editor and back. The enlarge button gives the pane the chat’s room. A file stays where you left it while you work in another project’s tab. You can use common keyboard shortcuts to undo, redo, save, close, and find and replace. A spreadsheet’s preview keeps its row numbers and column letters beside the cells as you scroll.\nEmaki supports format on save for common languages. It is off by default and can be turned on in Settings: tick all the languages, or only the ones you want.\nSupported file types:\n\n\nCode\nMarkdown\nLaTeX\nTypst\nCSV and TSV\nParquet\nWord\nExcel\nPowerPoint\nPDF\nHTML\nPictures",
-    "crumbs": [
-      "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Panels",
-      "Files"
-    ]
-  },
-  {
-    "objectID": "docs/files.html#git",
-    "href": "docs/files.html#git",
-    "title": "Files Panel ⌘⇧F",
-    "section": "Git",
-    "text": "Git\nIf the project is a git repository, the git buttons appear in the Files Panel’s header. Click the branch name to switch branches or create a new one (⌘⇧N). You can also fetch, pull, and push from there, and the branch button shows a dot while there are commits to pull. A pull blocked by your local changes offers to stash them and continue.\nThe Changes pill (⌘⇧G) opens the Changes sheet. There you can review your changes, write a commit message, commit (⌘↩︎), and push (⌘P). The sheet’s History side lists your past commits.",
-    "crumbs": [
-      "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Panels",
-      "Files"
-    ]
-  },
-  {
-    "objectID": "docs/keys.html",
-    "href": "docs/keys.html",
-    "title": "Keys",
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
     "section": "",
-    "text": "⌘ on macOS, Ctrl elsewhere.",
+    "text": "絵 巻"
+  },
+  {
+    "objectID": "about.html#the-name",
+    "href": "about.html#the-name",
+    "title": "About",
+    "section": "The name",
+    "text": "The name\nAn emaki (絵巻) is a Japanese picture handscroll: a long painted scene held between two rolls, read by winding it from one to the other. It is colorful, enchanting, and easy to handle.\nOur aim with Emaki is to give you the same experience: a colorful, enchanting, and easy-to-use studio for your agent sessions, with clear guidance, supportive panels, and small, versatile features for a smooth development experience."
+  },
+  {
+    "objectID": "about.html#our-motivation",
+    "href": "about.html#our-motivation",
+    "title": "About",
+    "section": "Our motivation",
+    "text": "Our motivation\nEmaki started with the pain of managing numerous agent sessions.\nWorking with agents has become the way many of us develop software. But as sessions pile up, managing them becomes a pain, especially with several agents, each storing its sessions its own way on your computer. Emaki helps you manage them: you can create, continue, archive, and delete sessions in one place.\nClaude Code silently deletes its sessions after 30 days. Emaki archives them automatically, and you can continue one by unarchiving it.\nFrom there, we made Emaki much more versatile. It has grown into an ADE, an agentic development environment, because we believe it is a better way to work with agents than the traditional IDE."
+  },
+  {
+    "objectID": "about.html#app-structure",
+    "href": "about.html#app-structure",
+    "title": "About",
+    "section": "App structure",
+    "text": "App structure\nEmaki is written in Rust, with GPUI, the Zed editor’s UI framework, and GPUI Kit for the window.\ncrates/emaki-core   core logic\ncrates/emaki-app    the window\nvendor/             gpui and other parts, modified to meet our needs\ndocs/               how each part is built\nscripts/            miscellaneous"
+  },
+  {
+    "objectID": "about.html#meet-the-team",
+    "href": "about.html#meet-the-team",
+    "title": "About",
+    "section": "Meet the team",
+    "text": "Meet the team\n\n\n\nAlkaline Software\nAlkaline Software is a development team of two engineers and data scientists, John Paul Helveston and Pingfan Hu, who enjoy building “basic” software. Alkaline means “basic” (a high pH), and basic is what our software is meant to be: things that should plainly exist. Emaki is one of them, a development environment for the agentic era that anyone who works with agents can use."
+  },
+  {
+    "objectID": "about.html#credits",
+    "href": "about.html#credits",
+    "title": "About",
+    "section": "Credits",
+    "text": "Credits\n\nFigures are based on the line-drawing manner of hairline’s figures, with our own modifications.\nThe icons, the app’s and this site’s, are Kubai’s, with our own drawn in their hand. Which file wears which icon follows Catppuccin. The marks of macOS and Windows are from Tabler.\nWord, Excel and PowerPoint files are drawn by WordCraft, GridCraft and DeckCraft, and PDFs by hayro, with Darkline behind much of the reader.\nThe code colors are Rosé Pine’s hues, retinted for contrast.\nThe terminal keeps Kaku’s cream in the light appearance.\nEvery face the app carries is under the SIL Open Font License, and so are this site’s: Source Serif 4, Source Sans 3, JetBrains Mono and Belleza.\nThe site is made with Quarto.\n\nThe rest are in the app’s README."
+  },
+  {
+    "objectID": "about.html#license",
+    "href": "about.html#license",
+    "title": "About",
+    "section": "License",
+    "text": "License\nMIT. © 2026 John Paul Helveston, Pingfan Hu, and Alkaline Software.\nThe source is at github.com/alkaline-software/emaki, and this site’s at github.com/alkaline-software/emaki.lol."
+  },
+  {
+    "objectID": "docs/agent-cli.html",
+    "href": "docs/agent-cli.html",
+    "title": "Agent CLI ⌘⇧L",
+    "section": "",
+    "text": "If you want your agent’s original CLI, this is it. The Agent CLI is your agent’s own screen (Claude Code, Codex, the Antigravity CLI or Pi), running the same session, and it takes the chat’s place. Move the pointer to the chat’s right margin and a handle appears, a line down the margin with your agent’s mark halfway. Click the mark, or press ⌘⇧L, and the terminal slides in over the chat; the same handle switches back. The app calls the two the CLI layout and the rendered layout, and each tab keeps the one you chose for it.\nSwitching never restarts the session. A message sent in either shows in the other, and what you’ve typed but not sent comes with you when you switch, so you can continue in whichever you like. As in the Terminal Panel, you can use your mouse, scrolling, keyboard shortcuts, and input methods. The Outline folds away with the chat and comes back with it.\n\n\n\n Back to top",
     "crumbs": [
       "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Keys"
+      "Margins",
+      "Agent CLI"
     ]
   },
   {
-    "objectID": "docs/keys.html#panels",
-    "href": "docs/keys.html#panels",
-    "title": "Keys",
-    "section": "Panels",
-    "text": "Panels\nHold ⇧ with ⌘, and the letter shows or hides something beside the chat, or switches what shows. The letter is the thing’s first, and B is the sidebar’s.\n\n\n\n\n\n\n\n⌘⇧B\nthe sidebar, with your projects and their sessions; ⌘B too\n\n\n⌘⇧F\nFiles Panel\n\n\n⌘⇧S\nTerminal Panel\n\n\n⌘⇧O\nthe Outline’s drawer\n\n\n⌘⇧L\nthe layout: the Agent CLI in the chat’s place, or the chat\n\n\n⌘⇧G\ngit’s Changes sheet\n\n\n⌘⇧V\na file, rendered or in the raw editor",
+    "objectID": "docs/chats.html#transcript",
+    "href": "docs/chats.html#transcript",
+    "title": "Chats",
+    "section": "Transcript",
+    "text": "Transcript\nChat transcripts are well-rendered with high-quality interface. Agent tool calls are stacked to release reading pressure. You can expand them and, for Claude Code and Codex, get summaries of each tool call to understand what happened. When the agent asks questions, the card over the composer has a tab for each. Artifacts, background jobs, subagents and important notifications are shown at the bottom right of the composer, and you can toggle them as you need. They work the same way for every agent.\nWhen you scroll up, a button over the composer takes you back to the end, or to what is new. ⌘+ and ⌘− make the chat’s words larger and smaller, and ⌘0 puts them back.\nIn a Claude Code session, each of your messages has a rewind button beside its copy button, and a rewind done in the Agent CLI is followed in the chat too. Code blocks have a copy button, and a right click on a link copies it. Click a file in the chat to open it beside the chat.",
     "crumbs": [
       "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Keys"
+      "Main System",
+      "Chats"
     ]
   },
   {
-    "objectID": "docs/keys.html#pages",
-    "href": "docs/keys.html#pages",
-    "title": "Keys",
-    "section": "Pages",
-    "text": "Pages\n⌘ and a letter opens a page or a sheet over the window.\n\n\n\n\n\n\n\n⌘⇧H\nthe home page, and back\n\n\n⌘K\nsearch every session\n\n\n⌘O\nopen a project; ⌘N too\n\n\n⌘T\nnew session in this project\n\n\n⌘L\nAll Sessions\n\n\n⌘E\nAgents\n\n\n⌘,\nSettings\n\n\n\nThe rest of ⌘ each does one thing where you are.\n\n\n\n\n\n\n\n⌘F · ⌘G\nfind in this chat, and the next hit; ⌘⇧G is the previous while the find bar is open\n\n\n⌘↩︎\nsend, or commit in the Changes sheet\n\n\n⌘P\npush, in the Changes sheet\n\n\n⌘S\nsave the file\n\n\n⌘1 to ⌘9\ntabs\n\n\n⌘W · ⌘⇧T\nclose a tab, reopen the last\n\n\n⌘⇧N\nnew branch\n\n\n⌘R\nrefresh\n\n\nEsc\nstop, or close what is open\n\n\n\nIn the terminal, ⌘T or ⌘N opens a tab, ⌘W closes it and ⌘K clears the screen.",
+    "objectID": "docs/chats.html#find-and-export",
+    "href": "docs/chats.html#find-and-export",
+    "title": "Chats",
+    "section": "Find and export",
+    "text": "Find and export\n⌘F finds words in the chat, inside tool calls too. It begins at the match nearest to where you are, and ↩︎ goes to the next. To look through every session, use the search.\nExport… in a session’s right-click menu saves the chat as a PDF, a picture, a Word document, a web page or Markdown.",
     "crumbs": [
       "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Keys"
+      "Main System",
+      "Chats"
     ]
   },
   {
-    "objectID": "docs/keys.html#your-own",
-    "href": "docs/keys.html#your-own",
-    "title": "Keys",
-    "section": "Your own",
-    "text": "Your own\nSettings, Shortcuts, changes the keys of the window’s commands above, and of the raw editor’s Sublime Text commands. A key already taken is refused, and a button puts a changed key back.",
+    "objectID": "docs/chats.html#margins",
+    "href": "docs/chats.html#margins",
+    "title": "Chats",
+    "section": "Margins",
+    "text": "Margins\nThe chat’s two margins each hold a handle, a line down the margin with a knob halfway, shown while the pointer is near. The left one slides out the Outline, a drawer of every round. The right one switches the chat for the Agent CLI, your agent’s own screen, and back. Settings puts each on the side you choose. It can also show buttons in place of the handles, or neither, which leaves the keys.",
     "crumbs": [
       "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Keys"
+      "Main System",
+      "Chats"
     ]
   },
   {
-    "objectID": "docs/projects.html#projects",
-    "href": "docs/projects.html#projects",
-    "title": "Projects",
+    "objectID": "docs/chats.html#composer",
+    "href": "docs/chats.html#composer",
+    "title": "Chats",
+    "section": "Composer",
+    "text": "Composer\nAttach files by pasting, dropping, or the + button. @ picks a file or folder from the project, and / lists the agent’s slash commands and skills. A message that starts with ! runs as a shell command in the project’s folder, whichever agent you use, and the chat shows it with its output. Spelling and grammar are checked as you type, in the language you write in, and so are English words among Chinese, Japanese or Korean. The composer supports real-time markdown rendering and common keyboard shortcuts. What you’ve typed and attached moves to the Agent CLI’s input when you switch to it, and back. Press Esc right after sending to take a message back into the composer.\nWhat you type and don’t send is kept, and is there again after you quit or update. In an empty composer, ↑ brings back the messages you sent.\n\nWe proudly recommend using Kotoba as your dictation app on Emaki or any other composer on your machine. It supports light-weighted models for voice-to-text dictation and post-processing.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Main System",
+      "Chats"
+    ]
+  },
+  {
+    "objectID": "docs/chats.html#mode-model-and-effort",
+    "href": "docs/chats.html#mode-model-and-effort",
+    "title": "Chats",
+    "section": "Mode, model and effort",
+    "text": "Mode, model and effort\nBy providing three pills under the composer, Emaki made it easy to toggle among different modes, models, and efforts without needing to trigger keyboard commands or / commands (though they are also supported). Each agent has its own lists. Pi has no modes, so its sessions have two pills.\nA new session begins in its agent’s automatic mode, or in the one you set in Settings. A mode you pick is for that session alone.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Main System",
+      "Chats"
+    ]
+  },
+  {
+    "objectID": "docs/chats.html#status-line",
+    "href": "docs/chats.html#status-line",
+    "title": "Chats",
+    "section": "Status line",
+    "text": "Status line\nThe row under the composer shows how much of the context window is used and where the agent’s usage limits stand, such as the 5-hour and 7-day windows. Its colors change according to the thresholds. At its end are the tokens the session has used; click them to see what they are and what they would cost (Usage). The status line logic is from the Waza plugin by tw93.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Main System",
+      "Chats"
+    ]
+  },
+  {
+    "objectID": "docs/index.html",
+    "href": "docs/index.html",
+    "title": "Get Started",
+    "section": "",
+    "text": "For macOS, Windows and Linux.\n\n\nDownload \n\nmacOS Apple silicon macOS Intel Windows x64 Windows ARM Linux x64 .deb Linux ARM .deb Linux x64 AppImage Linux ARM AppImage Other systems\n\n\n\n\n\nEmaki works with Claude Code, Codex, the Antigravity CLI and Pi.\n\nClaude Code Codex Antigravity Pi\n\n\n\n\nInstall Git and the GitHub CLI to commit, branch and push from Emaki.\n\nGit GitHub\n\n\n\nThe Agents page (⌘E) checks whether your agents and Git are installed and walks you through installing them.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Get Started"
+    ]
+  },
+  {
+    "objectID": "docs/index.html#install",
+    "href": "docs/index.html#install",
+    "title": "Get Started",
+    "section": "",
+    "text": "For macOS, Windows and Linux.\n\n\nDownload \n\nmacOS Apple silicon macOS Intel Windows x64 Windows ARM Linux x64 .deb Linux ARM .deb Linux x64 AppImage Linux ARM AppImage Other systems\n\n\n\n\n\nEmaki works with Claude Code, Codex, the Antigravity CLI and Pi.\n\nClaude Code Codex Antigravity Pi\n\n\n\n\nInstall Git and the GitHub CLI to commit, branch and push from Emaki.\n\nGit GitHub\n\n\n\nThe Agents page (⌘E) checks whether your agents and Git are installed and walks you through installing them.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Get Started"
+    ]
+  },
+  {
+    "objectID": "docs/index.html#open-a-project",
+    "href": "docs/index.html#open-a-project",
+    "title": "Get Started",
+    "section": "Open a project",
+    "text": "Open a project\nClick Open a Project at the top of the sidebar, or press ⌘O, and choose a folder in Emaki’s own panel, on this computer or a connected one. You can also drop a folder on Emaki’s Dock icon, or open it with Emaki from the Finder. That starts a session in the folder, with a tab and a row in the sidebar. Pick an agent beside the composer and type your first prompt. To pick up an older session, find it in the sidebar: every session on this computer is listed under its project, whichever agent it is from.\nEmaki opens on its home page, with your recent projects on each of your computers. The name at the top of the sidebar, or ⌘⇧H, goes home and back.\nEmaki copies every Claude Code, Antigravity and Pi session into ~/.alkaline/emaki/archive, and keeps catching up, so a session the agent has deleted is still here. See Projects.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Get Started"
+    ]
+  },
+  {
+    "objectID": "docs/index.html#layout",
+    "href": "docs/index.html#layout",
+    "title": "Get Started",
+    "section": "Layout",
+    "text": "Layout\nThe sidebar and the chat are always there. Two panels are hidden until you need them: the Files Panel opens at the chat’s left and the Terminal Panel at its right, each from a button at an end of the strip over the chat. Two more things wait in the chat’s margins. The Outline is a drawer that slides out into the left margin, and the Agent CLI, your agent’s own screen, takes the chat’s place from the right margin and gives it back. Each has a handle in its margin, a line with a knob halfway, which shows when the pointer comes near. Settings puts each on the side you choose, and can open the two by buttons in place of the handles.\n\n\n\n\n\nProjects\n\n\nChats\n\n\nFiles ⌘⇧F\n\n\nOutline ⌘⇧O\n\n\nTerminal ⌘⇧S\n\n\nAgent CLI ⌘⇧L",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Get Started"
+    ]
+  },
+  {
+    "objectID": "docs/index.html#what-emaki-keeps",
+    "href": "docs/index.html#what-emaki-keeps",
+    "title": "Get Started",
+    "section": "What Emaki keeps",
+    "text": "What Emaki keeps\nEverything Emaki keeps is in ~/.alkaline/emaki, beside the other apps of Alkaline Software. An older ~/.emaki moves there by itself.\n\n\n\n\n\n\n\narchive/\nevery Claude Code, Antigravity and Pi session, copied byte for byte\n\n\nlogs/\neach session rendered as markdown\n\n\nsearch.db\nthe full-text index, and the tokens each session used\n\n\nagents/\nthe agents you built, a folder each\n\n\nconfig.json\nyour settings\n\n\nstate/\nwhat the window remembers, with the messages you haven’t sent\n\n\nremote/\nsessions copied from your connected computers\n\n\nremote-files/\nfiles you opened on them\n\n\n\nCodex never deletes sessions by age, so Emaki reads them where Codex keeps them.\nEmaki changes one setting in Claude Code: its status line, which feeds Emaki’s own status line under the composer. To put yours back, run emaki-core statusline restore.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Get Started"
+    ]
+  },
+  {
+    "objectID": "docs/outline.html",
+    "href": "docs/outline.html",
+    "title": "Outline ⌘⇧O",
+    "section": "",
+    "text": "Going back through a long session is a pain. The Outline lists every round of the chat under its day, each with its time and a short label of what came of it, written by a small model of your agent’s, the one Settings names for it. Click an entry to scroll back to its round. In an Antigravity or Pi session, each entry is your message’s own words, with no labels or summaries.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Margins",
+      "Outline"
+    ]
+  },
+  {
+    "objectID": "docs/outline.html#the-drawer",
+    "href": "docs/outline.html#the-drawer",
+    "title": "Outline ⌘⇧O",
+    "section": "The drawer",
+    "text": "The drawer\nThe Outline lives in the chat’s left margin. Move the pointer there and a handle appears, a line down the margin with a knob halfway. Click the knob, or press ⌘⇧O, and the drawer slides out, the chat moving over for it; click again to put it away. It belongs to the chat: switching to the Agent CLI folds it away, and the chat brings it back as it was.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Margins",
+      "Outline"
+    ]
+  },
+  {
+    "objectID": "docs/outline.html#summaries",
+    "href": "docs/outline.html#summaries",
+    "title": "Outline ⌘⇧O",
+    "section": "Summaries",
+    "text": "Summaries\nSummarize session, under the entries, writes a summary of the session in bullets and heads the entries with sections. Update brings it up to date from the new rounds alone, and Hide puts it away.\nEach label and summary is a call to a small model of your agent’s, on your account. Settings, Agents, turns them off, which keeps the Outline without them, and chooses the model for each agent. Settings, Conversation, turns the Outline itself off.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Margins",
+      "Outline"
+    ]
+  },
+  {
+    "objectID": "docs/settings.html",
+    "href": "docs/settings.html",
+    "title": "Settings ⌘,",
+    "section": "",
+    "text": "Your picture and name, shared by all the apps of Alkaline Software, then the window’s theme and its accent: Periwinkle, Leaf, Rose, Gold, Teal, Orchid or Peach. The list at the right of the section’s name picks the window’s language, from eight.\nUnder App, choose whether folders and files are picked in Emaki’s own panel or the system’s dialog, keep the display on while a session works, and be told when a session is done or needs you.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Settings"
+    ]
+  },
+  {
+    "objectID": "docs/settings.html#general",
+    "href": "docs/settings.html#general",
+    "title": "Settings ⌘,",
+    "section": "",
+    "text": "Your picture and name, shared by all the apps of Alkaline Software, then the window’s theme and its accent: Periwinkle, Leaf, Rose, Gold, Teal, Orchid or Peach. The list at the right of the section’s name picks the window’s language, from eight.\nUnder App, choose whether folders and files are picked in Emaki’s own panel or the system’s dialog, keep the display on while a session works, and be told when a session is done or needs you.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Settings"
+    ]
+  },
+  {
+    "objectID": "docs/settings.html#fonts",
+    "href": "docs/settings.html#fonts",
+    "title": "Settings ⌘,",
+    "section": "Fonts",
+    "text": "Fonts\nTwo pages, Fonts and Size, chosen at the right of the section’s name.\n\nFonts\n\n\n\nEight faces for the chat, four for CJK text, and four monospace faces for code and the terminals. A face with an arrow is downloaded when you pick it. Custom uses any font on your computer. Office fonts brings Aptos, and free faces that stand in for the others, so documents look right without Office.\n\n\nSize\n\n\n\nSmall, Medium and Large set every place at once. Custom is your own set: each place’s size, stepped a point at a time or typed.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Settings"
+    ]
+  },
+  {
+    "objectID": "docs/settings.html#writing",
+    "href": "docs/settings.html#writing",
+    "title": "Settings ⌘,",
+    "section": "Writing",
+    "text": "Writing\n\n\n\nSpelling and grammar are checked in the composer and in files. Automatic tells the language from the text, American or British English too; you can also pick one: English, Spanish, French or German. Spanish, French and German are checked on a Mac only.\nUnder Suggestions, an agent you already use writes what comes next as you write in a file. It is off until you turn it on.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Settings"
+    ]
+  },
+  {
+    "objectID": "docs/settings.html#files",
+    "href": "docs/settings.html#files",
+    "title": "Settings ⌘,",
+    "section": "Files",
+    "text": "Files\n\n\n\nWhether a file opens rendered or raw, and format on save with the languages it covers. A language whose formatter you don’t have shows a button that brings it.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Settings"
+    ]
+  },
+  {
+    "objectID": "docs/settings.html#conversation",
+    "href": "docs/settings.html#conversation",
+    "title": "Settings ⌘,",
+    "section": "Conversation",
+    "text": "Conversation\n\n\n\nThree or more tool calls in a row fold into one row that opens. Then the key that sends, and what stands around the chat.\nSide panels puts the Files Panel and the Terminal Panel on the sides you choose, and Margins does the same for the Outline and the layout, which brings in the Agent CLI. The last row chooses what opens those two: the handles in the margins, buttons at the ends of the path over the chat, or the keys alone.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Settings"
+    ]
+  },
+  {
+    "objectID": "docs/settings.html#agents",
+    "href": "docs/settings.html#agents",
+    "title": "Settings ⌘,",
+    "section": "Agents",
+    "text": "Agents\n\n\n\nWhat a new session of each agent begins with. The mode starts at the agent’s automatic one, and Pi has no modes. The pills under the composer change these for one session (Chats).\nModel calls is what Emaki asks a small model for, each a call on your account: explaining tool calls in plain words, and the Outline’s labels and summaries. Each has a switch, and each agent has a model to choose.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Settings"
+    ]
+  },
+  {
+    "objectID": "docs/settings.html#terminal",
+    "href": "docs/settings.html#terminal",
+    "title": "Settings ⌘,",
+    "section": "Terminal",
+    "text": "Terminal\n\n\n\nThe terminal’s theme, its cursor, ligatures and copy on select. Its font and size are set in Fonts.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Settings"
+    ]
+  },
+  {
+    "objectID": "docs/settings.html#devices",
+    "href": "docs/settings.html#devices",
+    "title": "Settings ⌘,",
+    "section": "Devices",
+    "text": "Devices\n\n\n\nIn this section, you can connect to another computer in your local network, or other networks (which needs online service like Tailscale).\n\n\nTurn on Remote Login\nOn the target computer, in System Settings, Sharing (for Linux, start its ssh server).\n\n\nConnect\nFill in the address and password of the target computer.\n\n\nSign in\nThe sign-in credentials don’t work cross-computer, so you need to sign in from your controlling computer. Click Credentials beside the computer’s name, then the mark of an agent or GitHub that isn’t signed in. The Antigravity CLI signs in on that computer’s own screen.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Settings"
+    ]
+  },
+  {
+    "objectID": "docs/settings.html#shortcuts",
+    "href": "docs/settings.html#shortcuts",
+    "title": "Settings ⌘,",
+    "section": "Shortcuts",
+    "text": "Shortcuts\n\n\n\nThe keys of the commands, in three lists: the window’s, those of a file and a PDF, and the raw editor’s, which are Sublime Text’s. Click a command’s keys and press new ones; a key already taken is refused, and a button puts a changed key back. The Keys page lists them as they begin.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Settings"
+    ]
+  },
+  {
+    "objectID": "docs/settings.html#about",
+    "href": "docs/settings.html#about",
+    "title": "Settings ⌘,",
+    "section": "About",
+    "text": "About\nWho makes Emaki, the version, the licenses, and updates. Emaki checks for a new version once a day. If sessions are working when you update, it waits for them to finish.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Settings"
+    ]
+  },
+  {
+    "objectID": "docs/usage.html",
+    "href": "docs/usage.html",
+    "title": "Usage ⌘⇧U",
+    "section": "",
+    "text": "Emaki counts the tokens of every session from the agents’ own transcripts, by day, by project and by model. It asks no model and sends nothing.",
+    "crumbs": [
+      "<span id='nav-version' class='nav-version'>Releases</span>",
+      "Usage"
+    ]
+  },
+  {
+    "objectID": "docs/usage.html#projects",
+    "href": "docs/usage.html#projects",
+    "title": "Usage ⌘⇧U",
     "section": "Projects",
-    "text": "Projects\nAll sessions in Emaki are project-based, all listed in the sidebar. Open a Project at its top (⌘O) opens a folder in Emaki’s own panel and starts a session there; the folder moves to the top of your projects. The panel shows a folder as a list, in columns or as icons, and keeps your home, Documents and, on a Mac, iCloud Drive pinned at its left, and you can pin any folder you like. On your own computer, Settings can open the system’s dialog instead. To start another session in a project, click the + on its row, or press ⌘T in the project you are in. Pinned projects stand first, and you can show or hide sessions. Two buttons stand at the right of the computer’s name. The first folds every open project at once, and what is open or shut stays so after a relaunch. The second, Pull All Repos, pulls every project that is a git repository and has new commits to pull; it is pale while none has. A project’s right-click menu has Pull too.\nBeside Open a Project, a small card holds All Sessions (⌘L) and Agents (⌘E); a second click on the lit one closes its page. The name at the very top goes to the home page and back (⌘⇧H), where your recent projects on each computer stand two to a row.\nWhat you put away is a line of buttons at the foot of your projects: Archived, Old (projects whose folder is gone), Temporary, Hidden, and the Trash. Each opens its list over the line. If you rename or move a project’s folder, its sessions follow it.\nThe projects belong to one computer, named at the top of their card: This computer, or a device you saved in Connected Devices. The switcher at the foot of the sidebar lists your computers and opens one; Connect a Device… under them adds another. The network icon beside a computer’s name is green while it is connected. One that isn’t shows why (Asleep, Out of reach, Disconnected) and a button for each of its addresses to connect by.\nA session on another computer runs there, with that computer’s files, terminal and git. Its Antigravity and Pi sessions are not listed yet.\nPut away (⌘⇧B), the sidebar folds to a rail of icons: search, Open a Project, All Sessions, Agents, and Projects, which opens your projects beside the rail until you choose one.",
+    "text": "Projects\nClick a project to see it alone. A folder with several projects in it adds them all up, and opens onto each. Usage in a project’s right-click menu in the sidebar goes straight to it.",
     "crumbs": [
       "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Main System",
-      "Projects"
+      "Usage"
     ]
   },
   {
-    "objectID": "docs/projects.html#sessions",
-    "href": "docs/projects.html#sessions",
-    "title": "Projects",
+    "objectID": "docs/usage.html#sessions",
+    "href": "docs/usage.html#sessions",
+    "title": "Usage ⌘⇧U",
     "section": "Sessions",
-    "text": "Sessions\n\nIn the sidebar\nSessions are managed under their projects. A session’s leading logo tells you which agent it belongs to and lights up while the agent runs. A dot shows where the session stands: orange while a question waits for you, blue while the agent works or something it started still runs, green for half an hour after it finishes. A project’s folder shows the most urgent of these colors. A bar at the left marks a session that is open in a tab. Claude Code, Codex, Antigravity and Pi sessions sit side by side, each read from the agent’s own files.\n\n\nAll Sessions\nAll Sessions (⌘L) lists every project and session with the day it was last used. This page provides plenty of ways of easily managing your existing sessions.",
+    "text": "Sessions\nThe page lists the sessions that used the most. The tokens of the session you are in stand at the end of the status line; click them for the same numbers about that session.",
     "crumbs": [
       "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Main System",
-      "Projects"
+      "Usage"
     ]
   },
   {
-    "objectID": "docs/projects.html#archiving",
-    "href": "docs/projects.html#archiving",
-    "title": "Projects",
-    "section": "Archiving",
-    "text": "Archiving\nClaude Code deletes its transcripts after 30 days. Emaki copies each one into ~/.alkaline/emaki/archive, and each Antigravity and Pi transcript too. Codex never deletes sessions by age, so Emaki reads them in place.\nAn archived session is kept but not continued until you unarchive it. You can archive and unarchive Claude Code, Codex and Pi sessions yourself; the Antigravity CLI keeps its conversations itself. An unarchived Claude Code session goes back to Claude Code dated now, so its thirty days start again.",
+    "objectID": "docs/usage.html#cost",
+    "href": "docs/usage.html#cost",
+    "title": "Usage ⌘⇧U",
+    "section": "Cost",
+    "text": "Cost\nThe dollars are what the same tokens would cost at the makers’ API prices. On a subscription, that is what your plan covered. A model whose price is not known is left out, and the page says so.",
     "crumbs": [
       "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Main System",
-      "Projects"
-    ]
-  },
-  {
-    "objectID": "docs/projects.html#tabs",
-    "href": "docs/projects.html#tabs",
-    "title": "Projects",
-    "section": "Tabs",
-    "text": "Tabs\nEach open session is a tab, grouped by project. ⌘1 to ⌘9 switch tabs, ⌘W closes one, ⌘⇧T reopens the last one closed, and you can drag tabs to reorder them.",
-    "crumbs": [
-      "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Main System",
-      "Projects"
-    ]
-  },
-  {
-    "objectID": "docs/terminal.html",
-    "href": "docs/terminal.html",
-    "title": "Terminal Panel ⌘⇧S",
-    "section": "",
-    "text": "Opening a terminal and cd-ing to the project is easy, but doing it again and again is a pain. Emaki solves it for you! The Terminal Panel gives you terminal tabs that open in the project’s folder, from the button at the right end of the strip over the chat. Use the + button or ⌘T to open a new tab, and ⌘W to close one. Inside the terminal, you can use your mouse, scrolling, keyboard shortcuts, and input methods for languages such as Chinese and Japanese; Esc and the Option keys go to the program. On Windows and Linux the keys are your system terminal’s: Ctrl with a letter goes to the shell, and the panel’s own keys add Shift (Ctrl⇧T, Ctrl⇧W, Ctrl⇧C, Ctrl⇧V).\nIts look is inspired by Kaku, in the window’s own colors and font.\n\n\n\n Back to top",
-    "crumbs": [
-      "<span id='nav-version' class='nav-version'>Releases</span>",
-      "Panels",
-      "Terminal"
+      "Usage"
     ]
   }
 ]

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -45,14 +45,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1562915e16a7bb36b6a85835f6e478fd.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3fa94827e3dc895fff3ce93c1207c1b4.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1562915e16a7bb36b6a85835f6e478fd.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-29ea7b735fdd34293ae0ca1b10e795ea.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-ede2f53100ef0b49ed3bf8a7b87edd68.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-29ea7b735fdd34293ae0ca1b10e795ea.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-fd2c48a9566847149eacd090c2854837.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-4fc02e3832bd9a47b1f0d0b98ac5d0ce.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-fd2c48a9566847149eacd090c2854837.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7bf235aa509f28caa8bc090ca868c5e2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-c25cd51de9603127d8fb0a716064c338.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-7bf235aa509f28caa8bc090ca868c5e2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -345,6 +345,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Agents</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../docs/usage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Usage</span></a>
+  </div>
+</li>
         <li class="px-0"><hr class="sidebar-divider hi "></li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
@@ -433,6 +439,12 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#panels" id="toc-panels" class="nav-link active" data-scroll-target="#panels">Panels</a></li>
   <li><a href="#pages" id="toc-pages" class="nav-link" data-scroll-target="#pages">Pages</a></li>
+  <li><a href="#chat" id="toc-chat" class="nav-link" data-scroll-target="#chat">Chat</a></li>
+  <li><a href="#files" id="toc-files" class="nav-link" data-scroll-target="#files">Files</a>
+  <ul class="collapse">
+  <li><a href="#in-a-pdf" id="toc-in-a-pdf" class="nav-link" data-scroll-target="#in-a-pdf">In a PDF</a></li>
+  </ul></li>
+  <li><a href="#terminal" id="toc-terminal" class="nav-link" data-scroll-target="#terminal">Terminal</a></li>
   <li><a href="#your-own" id="toc-your-own" class="nav-link" data-scroll-target="#your-own">Your own</a></li>
   </ul>
 </nav>
@@ -461,7 +473,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><kbd>⌘</kbd> on macOS, <kbd>Ctrl</kbd> elsewhere.</p>
+<p><kbd>⌘</kbd> on macOS, <kbd>Ctrl</kbd> elsewhere, and <kbd>⌥</kbd> is <kbd>Alt</kbd>.</p>
 <section id="panels" class="level2 i-app-window">
 <h2 class="i-app-window anchored" data-anchor-id="panels">Panels</h2>
 <p>Hold <kbd>⇧</kbd> with <kbd>⌘</kbd>, and the letter shows or hides something beside the chat, or switches what shows. The letter is the thing’s first, and B is the sidebar’s.</p>
@@ -495,16 +507,11 @@ ul.task-list li input[type="checkbox"] {
 <td><kbd>⌘⇧G</kbd></td>
 <td>git’s <a href="../docs/files.html#git">Changes</a> sheet</td>
 </tr>
-<tr class="odd">
-<td><kbd>⌘⇧V</kbd></td>
-<td><a href="../docs/files.html#file-view-editing">a file</a>, rendered or in the raw editor</td>
-</tr>
 </tbody>
 </table>
 </section>
 <section id="pages" class="level2 i-keyboard">
 <h2 class="i-keyboard anchored" data-anchor-id="pages">Pages</h2>
-<p><kbd>⌘</kbd> and a letter opens a page or a sheet over the window.</p>
 <table class="table-keys caption-top table">
 <colgroup>
 <col style="width: 38%">
@@ -517,7 +524,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td><kbd>⌘K</kbd></td>
-<td>search every session</td>
+<td><a href="../docs/projects.html#search">search</a> every session</td>
 </tr>
 <tr class="odd">
 <td><kbd>⌘O</kbd></td>
@@ -533,15 +540,21 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td><kbd>⌘E</kbd></td>
-<td>Agents</td>
+<td><a href="../docs/agents.html">Agents</a></td>
 </tr>
 <tr class="odd">
+<td><kbd>⌘⇧U</kbd></td>
+<td><a href="../docs/usage.html">Usage</a></td>
+</tr>
+<tr class="even">
 <td><kbd>⌘,</kbd></td>
-<td>Settings</td>
+<td><a href="../docs/settings.html">Settings</a></td>
 </tr>
 </tbody>
 </table>
-<p>The rest of <kbd>⌘</kbd> each does one thing where you are.</p>
+</section>
+<section id="chat" class="level2 i-messages">
+<h2 class="i-messages anchored" data-anchor-id="chat">Chat</h2>
 <table class="table-keys caption-top table">
 <colgroup>
 <col style="width: 38%">
@@ -549,48 +562,164 @@ ul.task-list li input[type="checkbox"] {
 </colgroup>
 <tbody>
 <tr class="odd">
-<td><kbd>⌘F</kbd> · <kbd>⌘G</kbd></td>
-<td>find in this chat, and the next hit; <kbd>⌘⇧G</kbd> is the previous while the find bar is open</td>
-</tr>
-<tr class="even">
 <td><kbd>⌘↩︎</kbd></td>
 <td>send, or commit in the Changes sheet</td>
 </tr>
+<tr class="even">
+<td><kbd>↑</kbd></td>
+<td>in an empty composer, the message you sent before</td>
+</tr>
 <tr class="odd">
-<td><kbd>⌘P</kbd></td>
-<td>push, in the Changes sheet</td>
+<td><kbd>⇧Tab</kbd></td>
+<td>the next mode</td>
 </tr>
 <tr class="even">
-<td><kbd>⌘S</kbd></td>
-<td>save the file</td>
+<td><kbd>⌘F</kbd></td>
+<td>find in this chat</td>
 </tr>
 <tr class="odd">
+<td><kbd>⌘G</kbd> · <kbd>⌘⇧G</kbd></td>
+<td>the next match and the one before, while the find is open</td>
+</tr>
+<tr class="even">
+<td><kbd>⌘+</kbd> · <kbd>⌘−</kbd> · <kbd>⌘0</kbd></td>
+<td>larger, smaller, and the size in Settings; in a file, the file</td>
+</tr>
+<tr class="odd">
+<td><kbd>⌘⇧V</kbd></td>
+<td>paste as plain text</td>
+</tr>
+<tr class="even">
 <td><kbd>⌘1</kbd> to <kbd>⌘9</kbd></td>
 <td>tabs</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><kbd>⌘W</kbd> · <kbd>⌘⇧T</kbd></td>
 <td>close a tab, reopen the last</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><kbd>⌘⇧N</kbd></td>
 <td>new branch</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><kbd>⌘R</kbd></td>
 <td>refresh</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><kbd>Esc</kbd></td>
 <td>stop, or close what is open</td>
 </tr>
 </tbody>
 </table>
-<p>In the terminal, <kbd>⌘T</kbd> or <kbd>⌘N</kbd> opens a tab, <kbd>⌘W</kbd> closes it and <kbd>⌘K</kbd> clears the screen.</p>
+</section>
+<section id="files" class="level2 i-files">
+<h2 class="i-files anchored" data-anchor-id="files">Files</h2>
+<table class="table-keys caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 62%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><kbd>⌘S</kbd> · <kbd>⌘⌥⇧S</kbd></td>
+<td>save, save as</td>
+</tr>
+<tr class="even">
+<td><kbd>⌘⌥S</kbd></td>
+<td>rendered or raw</td>
+</tr>
+<tr class="odd">
+<td><kbd>⌘⌥N</kbd></td>
+<td>Navigation, the file’s headings, pages or slides</td>
+</tr>
+<tr class="even">
+<td><kbd>⌘F</kbd> · <kbd>⌘⌥F</kbd></td>
+<td>find, replace; replace is <kbd>Ctrl H</kbd> on Windows and Linux</td>
+</tr>
+<tr class="odd">
+<td><kbd>⌥Z</kbd></td>
+<td>wrap lines</td>
+</tr>
+<tr class="even">
+<td><kbd>⌘⇧E</kbd> · <kbd>⌘P</kbd></td>
+<td>export, print; with no file open, the chat</td>
+</tr>
+</tbody>
+</table>
+<section id="in-a-pdf" class="level3">
+<h3 class="anchored" data-anchor-id="in-a-pdf">In a PDF</h3>
+<table class="table-keys caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 62%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><kbd>⌥↓</kbd> · <kbd>⌥↑</kbd></td>
+<td>next page, previous page</td>
+</tr>
+<tr class="even">
+<td><kbd>⌘[</kbd> · <kbd>⌘]</kbd></td>
+<td>back, forward</td>
+</tr>
+<tr class="odd">
+<td><kbd>⌘⌥G</kbd></td>
+<td>go to a page</td>
+</tr>
+<tr class="even">
+<td><kbd>⌘⌥0</kbd> · <kbd>⌘⌥2</kbd></td>
+<td>the whole page, two pages</td>
+</tr>
+<tr class="odd">
+<td><kbd>⌘⌥L</kbd> · <kbd>⌘⌥R</kbd></td>
+<td>rotate left, right</td>
+</tr>
+<tr class="even">
+<td><kbd>⌘D</kbd></td>
+<td>bookmark this page</td>
+</tr>
+<tr class="odd">
+<td><kbd>⌘⌥I</kbd></td>
+<td>dark pages</td>
+</tr>
+<tr class="even">
+<td><kbd>⌘⇧A</kbd></td>
+<td>the tools for marking up</td>
+</tr>
+<tr class="odd">
+<td><kbd>⌘⇧Y</kbd> · <kbd>⌘⌥U</kbd> · <kbd>⌘⌥X</kbd></td>
+<td>highlight, underline, strike through</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="terminal" class="level2 i-terminal">
+<h2 class="i-terminal anchored" data-anchor-id="terminal">Terminal</h2>
+<table class="table-keys caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 62%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><kbd>⌘T</kbd> · <kbd>⌘N</kbd></td>
+<td>new tab</td>
+</tr>
+<tr class="even">
+<td><kbd>⌘W</kbd></td>
+<td>close the tab</td>
+</tr>
+<tr class="odd">
+<td><kbd>⌘K</kbd></td>
+<td>clear the screen</td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="your-own" class="level2 i-settings">
 <h2 class="i-settings anchored" data-anchor-id="your-own">Your own</h2>
-<p><a href="../docs/settings.html#shortcuts">Settings, Shortcuts</a>, changes the keys of the window’s commands above, and of the raw editor’s Sublime Text commands. A key already taken is refused, and a button puts a changed key back.</p>
+<p><a href="../docs/settings.html#shortcuts">Settings, Shortcuts</a>, changes most of these keys, and those of the raw editor. A key already taken is refused, and a button puts a changed key back.</p>
 
 
 </section>

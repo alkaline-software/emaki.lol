@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -43,14 +43,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-1562915e16a7bb36b6a85835f6e478fd.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-3fa94827e3dc895fff3ce93c1207c1b4.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-1562915e16a7bb36b6a85835f6e478fd.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-29ea7b735fdd34293ae0ca1b10e795ea.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-ede2f53100ef0b49ed3bf8a7b87edd68.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-29ea7b735fdd34293ae0ca1b10e795ea.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-fd2c48a9566847149eacd090c2854837.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-4fc02e3832bd9a47b1f0d0b98ac5d0ce.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-fd2c48a9566847149eacd090c2854837.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-7bf235aa509f28caa8bc090ca868c5e2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-c25cd51de9603127d8fb0a716064c338.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-7bf235aa509f28caa8bc090ca868c5e2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -374,7 +374,7 @@ ul.task-list li input[type="checkbox"] {
 <p>IDEs are made for hand crafting, with numerous panels and a steep learning curve. In agentic workflows, the chat does most of the work, yet the editor still takes the middle of the screen and the chat gets a narrow pane at the edge.</p>
 </div>
 <svg class="shift-arrow" viewbox="0 0 24 56" aria-hidden="true"><path d="M12 4 V50 M3 40 l9 10 l9 -10"></path></svg>
-<div class="fig shift-pane shift-ade" data-figure="shift-ade" aria-label="Emaki's window with its panes named: the sidebar with its sessions under their projects, and the agent chat in the middle. The files panel and the terminal slide in beside the chat when the pointer finds their buttons in the chrome, the outline slides out into the chat's left margin as a drawer from the seam there, and the agent CLI takes the chat's place from the seam in its right margin; the pane under the pointer stands forward.">
+<div class="fig shift-pane shift-ade" data-figure="shift-ade" aria-label="Emaki's window with its panes named: the sidebar with its sessions under their projects, and the agent chat in the middle. The files panel and the terminal slide in beside the chat when the pointer finds their buttons in the chrome, the outline slides out into the chat's left margin as a drawer from the handle there, and the agent CLI takes the chat's place from the handle in its right margin; the pane under the pointer stands forward.">
 
 </div>
 <div class="shift-words">
@@ -451,7 +451,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="chats" class="level3">
 <h3 data-anchor-id="chats"><a href="./docs/chats.html">Chats</a></h3>
-<p>Agent responses are nicely rendered. The artifacts, subagents, Q&amp;A sessions, and background tasks are all taken care of with a smooth UI. The composer supports grammar check, <code>@</code> and <code>/</code> commands, and instant toggling among your available models, modes, and efforts.</p>
+<p>Agent responses are nicely rendered. The artifacts, subagents, Q&amp;A sessions, and background tasks are all taken care of with a smooth UI. The composer supports grammar check, <code>@</code> and <code>/</code> commands, and instant toggling among your available models, modes, and efforts, and it keeps what you haven’t sent.</p>
 </section>
 </div>
 </div>
@@ -469,7 +469,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="files-f" class="level3">
 <h3 data-anchor-id="files-f"><a href="./docs/files.html">Files</a> <kbd>⌘⇧F</kbd></h3>
-<p>The Files Panel provides a file tree with Catppuccin icons. You can edit documents as they render, preview other files, and edit code. Most major file types are supported. With the git system, you can view git changes on the file tree and trigger git commands with an intuitive UI.</p>
+<p>The Files Panel provides a file tree and an editor for almost any file. You can write Markdown as it reads, edit Word, Excel and PowerPoint files, mark up PDFs, run notebooks, and edit code. With the git system, you can view git changes on the file tree and trigger git commands with an intuitive UI.</p>
 </section>
 </div>
 <div class="card">
@@ -502,7 +502,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="agent-cli-l" class="level3">
 <h3 data-anchor-id="agent-cli-l"><a href="./docs/agent-cli.html">Agent CLI</a> <kbd>⌘⇧L</kbd></h3>
-<p>If you need the original CLI of your agent session, this is it. The Agent CLI takes the chat’s place, from a seam in the chat’s right margin, with keyboard commands and mouse scrolling. Responding in it is equivalent to responding in the chat.</p>
+<p>If you need the original CLI of your agent session, this is it. The Agent CLI takes the chat’s place, from a handle in the chat’s right margin, with keyboard commands and mouse scrolling. Responding in it is equivalent to responding in the chat.</p>
 </section>
 </div>
 </div>
